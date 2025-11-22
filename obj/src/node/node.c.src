@@ -1,0 +1,4200 @@
+	section	.text,"ax",@progbits
+	assume	adl = 1
+	file	0 "/Users/evan/ti-workspace/builds/cetype" "src/node/node.c" md5 0x4855f6ff04df69b5c555d16b85e1a532
+	file	1 "src/node" "node.h" md5 0x3fd1f55565346690369a823d804768e1
+	section	.text,"ax",@progbits
+	public	_newNode
+_newNode:
+	private	func_begin0
+func_begin0:
+	loc	0 20 0
+	cfi_sections .debug_frame
+	cfi_startproc
+	ld	hl, -9
+	call	__frameset
+	private	tmp0
+tmp0:
+	cfi_def_cfa ix, 6
+	cfi_offset ix, -6
+	ld	hl, 15
+	private	tmp1
+tmp1:
+	loc	0 22 26 prologue_end
+	push	hl
+	call	_malloc
+	private	tmp2
+tmp2:
+	pop	de
+	private	tmp3
+tmp3:
+	loc	0 24 9
+	add	hl, bc
+	private	tmp4
+tmp4:
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB0_3
+	private	tmp5
+tmp5:
+	loc	0 0 9 is_stmt 0
+	ld	de, (ix + 6)
+	private	tmp6
+tmp6:
+	loc	0 29 18 is_stmt 1
+	push	de
+	ld	(ix - 3), hl
+	call	_strlen
+	private	tmp7
+tmp7:
+	pop	de
+	private	tmp8
+tmp8:
+	loc	0 0 18 is_stmt 0
+	ld	(ix - 6), hl
+	private	tmp9
+tmp9:
+	loc	0 30 37 is_stmt 1
+	inc	hl
+	ld	(ix - 9), hl
+	loc	0 30 26 is_stmt 0
+	push	hl
+	call	_malloc
+	private	tmp10
+tmp10:
+	loc	0 0 26
+	ld	iy, (ix - 3)
+	loc	0 30 26
+	pop	de
+	loc	0 30 16
+	ld	(iy), hl
+	loc	0 31 9 is_stmt 1
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB0_4
+	private	tmp11
+tmp11:
+	loc	0 31 24 is_stmt 0
+	push	iy
+	call	_free
+	private	tmp12
+tmp12:
+	pop	hl
+	private	tmp13
+tmp13:
+BB0_3:
+	loc	0 0 24
+	ld	hl, 0
+	jp	BB0_5
+BB0_4:
+	private	tmp14
+tmp14:
+	loc	0 32 5 is_stmt 1
+	ld	de, (ix - 9)
+	push	de
+	ld	de, (ix + 6)
+	push	de
+	push	hl
+	call	_memcpy
+	private	tmp15
+tmp15:
+	pop	hl
+	pop	hl
+	pop	hl
+	loc	0 33 22
+	ld	hl, (ix - 6)
+	ld	iy, (ix - 3)
+	ld	(iy + 3), hl
+	loc	0 35 16
+	ld	hl, 0
+	ld	(iy + 12), hl
+	lea	hl, iy
+	private	tmp16
+tmp16:
+BB0_5:
+	loc	0 39 1
+	ld	sp, ix
+	pop	ix
+	cfi_def_cfa sp, 3
+	cfi_restore ix
+	ret
+	private	tmp17
+tmp17:
+	section	.text,"ax",@progbits
+	private	func_end0
+func_end0:
+	cfi_endproc
+
+	section	.text,"ax",@progbits
+	public	_appendNode
+_appendNode:
+	private	func_begin1
+func_begin1:
+	loc	0 41 0
+	cfi_startproc
+	ld	hl, -12
+	call	__frameset
+	private	tmp18
+tmp18:
+	cfi_def_cfa ix, 6
+	cfi_offset ix, -6
+	ld	hl, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	de, 0
+	xor	a, a
+	private	tmp19
+tmp19:
+	push	hl
+	pop	bc
+	private	tmp20
+tmp20:
+	loc	0 43 9 prologue_end
+	ld	hl, (hl)
+	private	tmp21
+tmp21:
+	loc	0 43 9 is_stmt 0
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB1_2
+	private	tmp22
+tmp22:
+	loc	0 45 23 is_stmt 1
+	ld	(iy + 6), de
+	loc	0 46 22
+	ld	(iy + 9), de
+	push	bc
+	pop	hl
+	loc	0 48 15
+	ld	(hl), iy
+	jp	BB1_17
+	private	tmp23
+tmp23:
+BB1_2:
+	loc	0 0 15 is_stmt 0
+	ld	de, -1
+	ld	(ix - 3), de
+	private	tmp24
+tmp24:
+BB1_3:
+	push	hl
+	pop	iy
+	private	tmp25
+tmp25:
+	loc	0 56 25 is_stmt 1
+	ld	hl, (iy + 12)
+	loc	0 56 9 is_stmt 0
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB1_3
+	private	tmp26
+tmp26:
+	loc	0 62 46 is_stmt 1
+	ld	hl, (iy + 6)
+	loc	0 62 61 is_stmt 0
+	ld	(ix - 6), hl
+	ld	bc, (iy + 9)
+	private	tmp27
+tmp27:
+	loc	0 0 61
+	ld	(ix - 9), iy
+	loc	0 62 75
+	ld	hl, (iy + 3)
+	loc	0 62 96
+	ld	iy, (ix + 9)
+	private	tmp28
+tmp28:
+	ld	de, (iy + 3)
+	private	tmp29
+tmp29:
+	loc	0 85 20 is_stmt 1
+	add	hl, bc
+	private	tmp30
+tmp30:
+	loc	0 0 20 is_stmt 0
+	ld	(ix - 12), hl
+	loc	0 85 36
+	add	hl, de
+	loc	0 85 53
+	ld	bc, 35
+	private	tmp31
+tmp31:
+	or	a, a
+	sbc	hl, bc
+	call	pe, __setflag
+	private	tmp32
+tmp32:
+	jp	m, BB1_6
+	private	tmp33
+tmp33:
+	loc	0 0 53
+	ld	a, 0
+	jp	BB1_7
+	private	tmp34
+tmp34:
+BB1_6:
+	ld	a, -1
+	private	tmp35
+tmp35:
+BB1_7:
+	loc	0 85 9
+	ld	bc, 2
+	ld	de, (ix - 6)
+	private	tmp36
+tmp36:
+	push	de
+	pop	hl
+	or	a, a
+	sbc	hl, bc
+	call	pe, __setflag
+	private	tmp37
+tmp37:
+	jp	p, BB1_9
+	private	tmp38
+tmp38:
+	loc	0 0 9
+	push	de
+	pop	hl
+	inc	hl
+	ld	(ix - 3), hl
+	private	tmp39
+tmp39:
+BB1_9:
+	loc	0 85 9
+	bit	0, a
+	jp	nz, BB1_11
+	private	tmp40
+tmp40:
+	loc	0 0 9
+	ld	de, (ix - 3)
+BB1_11:
+	loc	0 62 23 is_stmt 1
+	ld	iy, (ix + 9)
+	ld	(iy + 6), de
+	private	tmp41
+tmp41:
+	loc	0 97 9
+	bit	0, a
+	jr	nz, BB1_13
+	private	tmp42
+tmp42:
+	loc	0 0 9 is_stmt 0
+	ld	bc, 0
+	jr	BB1_14
+BB1_13:
+	ld	bc, (ix - 12)
+	inc	bc
+BB1_14:
+	xor	a, a
+	ld	iy, (ix + 9)
+	loc	0 63 22 is_stmt 1
+	ld	(iy + 9), bc
+	loc	0 65 13
+	ld	bc, -1
+	ex	de, hl
+	sbc	hl, bc
+	jr	nz, BB1_16
+	loc	0 0 13 is_stmt 0
+	ld	hl, (ix + 9)
+	private	tmp43
+tmp43:
+	loc	0 67 27 is_stmt 1
+	ld	hl, (hl)
+	loc	0 67 13 is_stmt 0
+	push	hl
+	call	_free
+	private	tmp44
+tmp44:
+	pop	hl
+	loc	0 68 13 is_stmt 1
+	ld	hl, (ix + 9)
+	push	hl
+	call	_free
+	private	tmp45
+tmp45:
+	pop	hl
+	ld	a, 1
+	jr	BB1_17
+	private	tmp46
+tmp46:
+BB1_16:
+	loc	0 73 23
+	ld	hl, (ix + 9)
+	ld	iy, (ix - 9)
+	ld	(iy + 12), hl
+	private	tmp47
+tmp47:
+BB1_17:
+	loc	0 81 1
+	ld	sp, ix
+	pop	ix
+	cfi_def_cfa sp, 3
+	cfi_restore ix
+	ret
+	private	tmp48
+tmp48:
+	section	.text,"ax",@progbits
+	private	func_end1
+func_end1:
+	cfi_endproc
+
+	section	.text,"ax",@progbits
+	public	_newWordLine
+_newWordLine:
+	private	func_begin2
+func_begin2:
+	loc	0 83 0
+	cfi_startproc
+	ld	hl, -3
+	call	__frameset
+	private	tmp49
+tmp49:
+	cfi_def_cfa ix, 6
+	cfi_offset ix, -6
+	ld	de, (ix + 6)
+	ld	bc, (ix + 9)
+	ld	iy, (ix + 12)
+	ld	hl, (ix + 15)
+	private	tmp50
+tmp50:
+	loc	0 85 20 prologue_end
+	add	iy, bc
+	private	tmp51
+tmp51:
+	loc	0 0 20 is_stmt 0
+	push	hl
+	pop	bc
+	private	tmp52
+tmp52:
+	loc	0 85 36
+	add	iy, bc
+	private	tmp53
+tmp53:
+	loc	0 85 9
+	ld	bc, 2
+	private	tmp54
+tmp54:
+	push	de
+	pop	hl
+	or	a, a
+	sbc	hl, bc
+	call	pe, __setflag
+	private	tmp55
+tmp55:
+	jp	m, BB2_2
+	private	tmp56
+tmp56:
+	loc	0 0 9
+	scf
+	sbc	hl, hl
+	jp	BB2_3
+	private	tmp57
+tmp57:
+BB2_2:
+	push	de
+	pop	hl
+	inc	hl
+	private	tmp58
+tmp58:
+BB2_3:
+	ld	(ix - 3), hl
+	loc	0 85 9
+	lea	hl, iy
+	ld	bc, 35
+	or	a, a
+	sbc	hl, bc
+	call	pe, __setflag
+	private	tmp59
+tmp59:
+	jp	m, BB2_5
+	private	tmp60
+tmp60:
+	loc	0 0 9
+	ld	de, (ix - 3)
+	private	tmp61
+tmp61:
+BB2_5:
+	loc	0 93 1 is_stmt 1
+	ex	de, hl
+	ld	sp, ix
+	pop	ix
+	cfi_def_cfa sp, 3
+	cfi_restore ix
+	ret
+	private	tmp62
+tmp62:
+	section	.text,"ax",@progbits
+	private	func_end2
+func_end2:
+	cfi_endproc
+
+	section	.text,"ax",@progbits
+	public	_newWordCol
+_newWordCol:
+	private	func_begin3
+func_begin3:
+	loc	0 95 0
+	cfi_startproc
+	call	__frameset0
+	private	tmp63
+tmp63:
+	cfi_def_cfa ix, 6
+	cfi_offset ix, -6
+	ld	bc, (ix + 6)
+	ld	iy, (ix + 9)
+	ld	de, (ix + 12)
+	private	tmp64
+tmp64:
+	loc	0 97 20 prologue_end
+	add	iy, bc
+	private	tmp65
+tmp65:
+	loc	0 97 36 is_stmt 0
+	lea	hl, iy
+	add	hl, de
+	private	tmp66
+tmp66:
+	loc	0 97 9
+	ld	de, 35
+	private	tmp67
+tmp67:
+	or	a, a
+	sbc	hl, de
+	call	pe, __setflag
+	private	tmp68
+tmp68:
+	jp	m, BB3_2
+	private	tmp69
+tmp69:
+	loc	0 0 9
+	ld	iy, 0
+	jp	BB3_3
+	private	tmp70
+tmp70:
+BB3_2:
+	inc	iy
+	private	tmp71
+tmp71:
+BB3_3:
+	loc	0 105 1 is_stmt 1
+	lea	hl, iy
+	pop	ix
+	cfi_def_cfa sp, 3
+	cfi_restore ix
+	ret
+	private	tmp72
+tmp72:
+	section	.text,"ax",@progbits
+	private	func_end3
+func_end3:
+	cfi_endproc
+
+	section	.text,"ax",@progbits
+	public	_clearNodeLine
+_clearNodeLine:
+	private	func_begin4
+func_begin4:
+	loc	0 107 0
+	cfi_startproc
+	ld	hl, -9
+	call	__frameset
+	private	tmp73
+tmp73:
+	cfi_def_cfa ix, 6
+	cfi_offset ix, -6
+	ld	hl, (ix + 6)
+	private	tmp74
+tmp74:
+	loc	0 109 8 prologue_end
+	ld	hl, (hl)
+	private	tmp75
+tmp75:
+	loc	0 109 8 is_stmt 0
+	add	hl, bc
+	private	tmp76
+tmp76:
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB4_11
+	loc	0 0 8
+	ex	de, hl
+	ld	iy, 0
+BB4_2:
+	lea	hl, iy
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	ld	hl, (ix + 6)
+	jr	z, BB4_4
+	lea	hl, iy + 12
+BB4_4:
+	ld	(ix - 3), hl
+	push	de
+	pop	iy
+BB4_5:
+	private	tmp77
+tmp77:
+	loc	0 114 5 is_stmt 1
+	lea	hl, iy
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB4_8
+	private	tmp78
+tmp78:
+	loc	0 116 23
+	ld	hl, (iy + 6)
+	push	hl
+	pop	de
+	dec	de
+	ld	(iy + 6), de
+	loc	0 0 0 is_stmt 0
+	ld	de, (iy + 12)
+	private	tmp79
+tmp79:
+	loc	0 118 13 is_stmt 1
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB4_2
+	private	tmp80
+tmp80:
+	loc	0 0 0 is_stmt 0
+	ld	hl, (ix - 3)
+	ld	(hl), de
+	private	tmp81
+tmp81:
+	loc	0 134 26 is_stmt 1
+	ld	hl, (iy)
+	loc	0 134 13 is_stmt 0
+	push	hl
+	ld	(ix - 9), iy
+	private	tmp82
+tmp82:
+	loc	0 0 13
+	ld	(ix - 6), de
+	private	tmp83
+tmp83:
+	loc	0 134 13
+	call	_free
+	private	tmp84
+tmp84:
+	pop	hl
+	loc	0 135 13 is_stmt 1
+	ld	hl, (ix - 9)
+	private	tmp85
+tmp85:
+	push	hl
+	call	_free
+	private	tmp86
+tmp86:
+	pop	hl
+	ld	iy, (ix - 6)
+	private	tmp87
+tmp87:
+	loc	0 0 13 is_stmt 0
+	jp	BB4_5
+	private	tmp88
+tmp88:
+BB4_8:
+	loc	0 145 38 is_stmt 1
+	call	_randomWord
+	private	tmp89
+tmp89:
+	loc	0 145 30 is_stmt 0
+	push	hl
+	call	_newNode
+	private	tmp90
+tmp90:
+	pop	de
+	loc	0 145 13
+	push	hl
+	ld	hl, (ix + 6)
+	push	hl
+	call	_appendNode
+	private	tmp91
+tmp91:
+	pop	hl
+	pop	hl
+	loc	0 145 5
+	or	a, a
+	jr	z, BB4_8
+	loc	0 0 5
+	ld	hl, (ix + 6)
+	loc	0 147 16 is_stmt 1
+	ld	hl, (hl)
+	loc	0 147 5 is_stmt 0
+	ld	de, 0
+	push	de
+	push	hl
+	call	_lineColMax
+	private	tmp92
+tmp92:
+	pop	hl
+	pop	hl
+	loc	0 148 16 is_stmt 1
+	ld	hl, (ix + 6)
+	ld	hl, (hl)
+	loc	0 148 5 is_stmt 0
+	ld	de, 1
+	push	de
+	push	hl
+	call	_lineColMax
+	private	tmp93
+tmp93:
+	pop	hl
+	pop	hl
+	loc	0 149 16 is_stmt 1
+	ld	hl, (ix + 6)
+	ld	hl, (hl)
+	loc	0 149 5 is_stmt 0
+	ld	de, 2
+	push	de
+	push	hl
+	call	_lineColMax
+	private	tmp94
+tmp94:
+	pop	hl
+	pop	hl
+	private	tmp95
+tmp95:
+	loc	0 151 9 is_stmt 1
+	ld	de, (_selectionLine)
+	private	tmp96
+tmp96:
+	loc	0 151 9 is_stmt 0
+	ld	bc, 1
+	push	de
+	pop	hl
+	or	a, a
+	sbc	hl, bc
+	call	pe, __setflag
+	private	tmp97
+tmp97:
+	jp	m, BB4_11
+	private	tmp98
+tmp98:
+	loc	0 151 42
+	dec	de
+	ld	(_selectionLine), de
+	private	tmp99
+tmp99:
+BB4_11:
+	loc	0 153 1 is_stmt 1
+	ld	sp, ix
+	pop	ix
+	cfi_def_cfa sp, 3
+	cfi_restore ix
+	ret
+	private	tmp100
+tmp100:
+	section	.text,"ax",@progbits
+	private	func_end4
+func_end4:
+	cfi_endproc
+
+	section	.text,"ax",@progbits
+	public	_lineColMax
+_lineColMax:
+	private	func_begin5
+func_begin5:
+	loc	0 320 0
+	cfi_startproc
+	call	__frameset0
+	private	tmp101
+tmp101:
+	cfi_def_cfa ix, 6
+	cfi_offset ix, -6
+	ld	iy, (ix + 6)
+	ld	de, 0
+	private	tmp102
+tmp102:
+BB5_1:
+	loc	0 326 5 prologue_end
+	lea	hl, iy
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB5_5
+	private	tmp103
+tmp103:
+	loc	0 328 21
+	ld	hl, (iy + 6)
+	private	tmp104
+tmp104:
+	loc	0 328 12 is_stmt 0
+	ld	bc, (ix + 9)
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB5_4
+	private	tmp105
+tmp105:
+	loc	0 330 31 is_stmt 1
+	ld	bc, (iy + 3)
+	ex	de, hl
+	private	tmp106
+tmp106:
+	loc	0 330 42 is_stmt 0
+	inc	hl
+	loc	0 330 19
+	add	hl, bc
+	private	tmp107
+tmp107:
+	loc	0 0 19
+	ex	de, hl
+	private	tmp108
+tmp108:
+BB5_4:
+	loc	0 334 28 is_stmt 1
+	ld	iy, (iy + 12)
+	private	tmp109
+tmp109:
+	loc	0 0 28 is_stmt 0
+	jp	BB5_1
+	private	tmp110
+tmp110:
+BB5_5:
+	loc	0 338 25 is_stmt 1
+	dec	de
+	private	tmp111
+tmp111:
+	loc	0 0 25 is_stmt 0
+	ld	bc, 3
+	loc	0 338 5
+	ld	hl, (ix + 9)
+	call	__imulu
+	private	tmp112
+tmp112:
+	push	hl
+	pop	bc
+	ld	hl, _lcMax
+	add	hl, bc
+	loc	0 338 17
+	ld	(hl), de
+	loc	0 340 1 is_stmt 1
+	pop	ix
+	cfi_def_cfa sp, 3
+	cfi_restore ix
+	ret
+	private	tmp113
+tmp113:
+	section	.text,"ax",@progbits
+	private	func_end5
+func_end5:
+	cfi_endproc
+
+	section	.text,"ax",@progbits
+	public	_printNodes
+_printNodes:
+	private	func_begin6
+func_begin6:
+	loc	0 155 0
+	cfi_startproc
+	ld	hl, -6
+	call	__frameset
+	private	tmp114
+tmp114:
+	cfi_def_cfa ix, 6
+	cfi_offset ix, -6
+	ld	hl, (ix + 9)
+	private	tmp115
+tmp115:
+	loc	0 157 5 prologue_end
+	ld	l, (hl)
+	private	tmp116
+tmp116:
+	push	hl
+	call	_gfx_SetTextBGColor
+	private	tmp117
+tmp117:
+	pop	hl
+	private	tmp118
+tmp118:
+	loc	0 158 5
+	ld	iy, (ix + 9)
+	ld	l, (iy + 2)
+	push	hl
+	call	_gfx_SetTextFGColor
+	private	tmp119
+tmp119:
+	loc	0 0 5 is_stmt 0
+	ld	iy, (ix + 6)
+	private	tmp120
+tmp120:
+	loc	0 158 5
+	pop	hl
+	private	tmp121
+tmp121:
+BB6_1:
+	loc	0 162 5 is_stmt 1
+	lea	hl, iy
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB6_3
+	private	tmp122
+tmp122:
+	loc	0 164 36
+	ld	hl, (iy)
+	loc	0 164 84 is_stmt 0
+	ld	(ix - 6), hl
+	ld	hl, (iy + 9)
+	loc	0 164 73
+	ld	c, 3
+	call	__ishl
+	private	tmp123
+tmp123:
+	loc	0 0 73
+	ld	(ix - 3), iy
+	loc	0 164 54
+	ld	bc, 16
+	add	hl, bc
+	ex	de, hl
+	loc	0 164 144
+	ld	iy, (ix - 3)
+	private	tmp124
+tmp124:
+	ld	hl, (iy + 6)
+	loc	0 164 133
+	ld	c, 4
+	call	__ishl
+	private	tmp125
+tmp125:
+	loc	0 164 97
+	ld	bc, 102
+	add	hl, bc
+	loc	0 164 9
+	push	hl
+	push	de
+	ld	hl, (ix - 6)
+	push	hl
+	call	_gfx_PrintStringXY
+	private	tmp126
+tmp126:
+	loc	0 0 9
+	ld	iy, (ix - 3)
+	loc	0 164 9
+	pop	hl
+	pop	hl
+	pop	hl
+	loc	0 166 28 is_stmt 1
+	ld	iy, (iy + 12)
+	private	tmp127
+tmp127:
+	loc	0 0 28 is_stmt 0
+	jp	BB6_1
+	private	tmp128
+tmp128:
+BB6_3:
+	loc	0 170 1 is_stmt 1
+	ld	sp, ix
+	pop	ix
+	cfi_def_cfa sp, 3
+	cfi_restore ix
+	ret
+	private	tmp129
+tmp129:
+	section	.text,"ax",@progbits
+	private	func_end6
+func_end6:
+	cfi_endproc
+	file	2 "/Users/evan/ti-workspace" "CEdev/include/graphx.h" md5 0xa6405b9849ea907feac355573c3087d0
+	file	3 "/Users/evan/ti-workspace" "CEdev/include/stdint.h" md5 0xd46c4243fca6ffea12b12d8fdd8d926b
+
+	section	.text,"ax",@progbits
+	public	_printChar
+_printChar:
+	private	func_begin7
+func_begin7:
+	loc	0 172 0
+	cfi_startproc
+	ld	hl, -26
+	call	__frameset
+	private	tmp130
+tmp130:
+	cfi_def_cfa ix, 6
+	cfi_offset ix, -6
+	ld	iy, (ix + 6)
+	ld	hl, _selectionCol
+	ld	(ix - 17), hl
+	ld	hl, 1
+	private	tmp131
+tmp131:
+	loc	0 0 0 is_stmt 0
+	ld	(ix - 11), hl
+	dec	hl
+	lea	bc, ix - 2
+	private	tmp132
+tmp132:
+	ld	(ix - 20), bc
+	ld	bc, (_selectionLine)
+	ld	(ix - 14), bc
+	ld	bc, (_selectionCol)
+	ld	(ix - 23), bc
+	ld	(ix - 26), iy
+	private	tmp133
+tmp133:
+	ld	(ix - 8), hl
+	private	tmp134
+tmp134:
+BB7_1:
+	loc	0 179 5 prologue_end is_stmt 1
+	lea	hl, iy
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	ld	(ix - 5), iy
+	private	tmp135
+tmp135:
+	jp	z, BB7_9
+	private	tmp136
+tmp136:
+	loc	0 181 22
+	ld	hl, (iy + 6)
+	private	tmp137
+tmp137:
+	loc	0 181 13 is_stmt 0
+	ld	de, (ix - 14)
+	or	a, a
+	sbc	hl, de
+	jp	nz, BB7_4
+	private	tmp138
+tmp138:
+	loc	0 183 29 is_stmt 1
+	ld	de, (iy + 3)
+	ld	hl, (ix - 8)
+	loc	0 183 40 is_stmt 0
+	inc	hl
+	loc	0 183 17
+	add	hl, de
+	ld	(ix - 8), hl
+	loc	0 185 17 is_stmt 1
+	ld	hl, (ix - 23)
+	ld	bc, (ix - 8)
+	or	a, a
+	sbc	hl, bc
+	call	pe, __setflag
+	private	tmp139
+tmp139:
+	jp	m, BB7_5
+	private	tmp140
+tmp140:
+BB7_4:
+	loc	0 0 17 is_stmt 0
+	ld	hl, (ix - 8)
+	private	tmp141
+tmp141:
+	ld	(ix - 8), hl
+	private	tmp142
+tmp142:
+	ld	iy, (ix - 5)
+	loc	0 196 28 is_stmt 1
+	ld	iy, (iy + 12)
+	private	tmp143
+tmp143:
+	loc	0 0 28 is_stmt 0
+	jp	BB7_1
+	private	tmp144
+tmp144:
+BB7_5:
+	loc	0 187 40 is_stmt 1
+	ld	hl, (iy)
+	loc	0 187 87 is_stmt 0
+	ld	(ix - 14), hl
+	ld	bc, (ix - 23)
+	push	bc
+	pop	hl
+	inc	hl
+	add	hl, de
+	loc	0 187 65
+	ld	de, (ix - 8)
+	or	a, a
+	sbc	hl, de
+	push	hl
+	pop	de
+	ld	hl, (ix - 14)
+	loc	0 187 31
+	add	hl, de
+	ld	a, (hl)
+	loc	0 187 29
+	ld	(ix - 2), a
+	loc	0 188 29 is_stmt 1
+	ld	(ix - 1), 0
+	private	tmp145
+tmp145:
+	loc	0 202 43
+	ld	de, (iy + 9)
+	private	tmp146
+tmp146:
+	loc	0 204 22
+	push	bc
+	pop	hl
+	or	a, a
+	sbc	hl, de
+	jp	nz, BB7_8
+	private	tmp147
+tmp147:
+	loc	0 204 25 is_stmt 0
+	ld	hl, _.str
+	push	hl
+	ld	hl, (ix + 12)
+	push	hl
+	call	_strcmp
+	private	tmp148
+tmp148:
+	pop	de
+	pop	de
+	private	tmp149
+tmp149:
+	loc	0 204 13
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB7_8
+	private	tmp150
+tmp150:
+	loc	0 206 23 is_stmt 1
+	ld	hl, (_wordsTyped)
+	inc	hl
+	ld	(_wordsTyped), hl
+	private	tmp151
+tmp151:
+BB7_8:
+	loc	0 0 23 is_stmt 0
+	ld	iy, (ix - 5)
+	private	tmp152
+tmp152:
+BB7_9:
+	ld	bc, (ix + 12)
+	private	tmp153
+tmp153:
+	loc	0 212 15 is_stmt 1
+	ld	hl, (_selectionCol)
+	loc	0 212 28 is_stmt 0
+	call	__inot
+	private	tmp154
+tmp154:
+	push	hl
+	pop	de
+	ld	hl, (ix - 8)
+	add	hl, de
+	loc	0 212 44
+	ld	de, (iy + 3)
+	loc	0 212 55
+	or	a, a
+	sbc	hl, de
+	jp	nz, BB7_11
+	private	tmp155
+tmp155:
+	loc	0 212 59
+	ld	hl, _.str
+	push	hl
+	push	bc
+	call	_strcmp
+	private	tmp156
+tmp156:
+	pop	de
+	pop	de
+	private	tmp157
+tmp157:
+	loc	0 212 9
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB7_43
+	private	tmp158
+tmp158:
+BB7_11:
+	loc	0 0 9
+	ld	hl, (ix + 9)
+	loc	0 218 5 is_stmt 1
+	ld	l, (hl)
+	push	hl
+	call	_gfx_SetTextBGColor
+	private	tmp159
+tmp159:
+	pop	hl
+	loc	0 219 5
+	ld	iy, (ix + 9)
+	ld	l, (iy + 3)
+	push	hl
+	call	_gfx_SetTextFGColor
+	private	tmp160
+tmp160:
+	pop	hl
+	private	tmp161
+tmp161:
+	loc	0 0 5 is_stmt 0
+	or	a, a
+	sbc	hl, hl
+	ld	(ix - 11), hl
+	push	hl
+	pop	bc
+	private	tmp162
+tmp162:
+BB7_12:
+	loc	0 223 25 is_stmt 1
+	ld	hl, (_selectionCol)
+	loc	0 223 49 is_stmt 0
+	ld	iy, (ix - 5)
+	ld	de, (iy + 9)
+	push	hl
+	pop	iy
+	loc	0 223 38
+	or	a, a
+	sbc	hl, de
+	push	hl
+	pop	de
+	private	tmp163
+tmp163:
+	loc	0 223 5
+	push	bc
+	pop	hl
+	or	a, a
+	sbc	hl, de
+	call	pe, __setflag
+	private	tmp164
+tmp164:
+	jp	p, BB7_14
+	private	tmp165
+tmp165:
+	loc	0 225 52 is_stmt 1
+	ld	hl, (ix - 5)
+	ld	hl, (hl)
+	loc	0 225 43 is_stmt 0
+	add	hl, bc
+	loc	0 225 26
+	ld	l, (hl)
+	push	hl
+	ld	(ix - 14), bc
+	call	_gfx_GetCharWidth
+	private	tmp166
+tmp166:
+	loc	0 0 26
+	ld	bc, (ix - 14)
+	loc	0 225 26
+	pop	de
+	loc	0 225 23
+	ld	de, (ix - 11)
+	add	hl, de
+	private	tmp167
+tmp167:
+	loc	0 223 55 is_stmt 1
+	inc	bc
+	private	tmp168
+tmp168:
+	loc	0 0 55 is_stmt 0
+	ld	(ix - 11), hl
+	private	tmp169
+tmp169:
+	jp	BB7_12
+	private	tmp170
+tmp170:
+BB7_14:
+	ld	c, 3
+	loc	0 229 51 is_stmt 1
+	ex	de, hl
+	call	__ishl
+	private	tmp171
+tmp171:
+	loc	0 229 56 is_stmt 0
+	ld	de, (ix - 11)
+	or	a, a
+	sbc	hl, de
+	loc	0 229 18
+	ld	(_nonMonoShift), hl
+	private	tmp172
+tmp172:
+	loc	0 231 28 is_stmt 1
+	lea	bc, iy
+	inc	bc
+	ld	hl, (ix - 8)
+	push	hl
+	pop	de
+	loc	0 231 37 is_stmt 0
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB7_18
+	private	tmp173
+tmp173:
+	loc	0 231 41
+	ld	hl, _.str
+	push	hl
+	ld	hl, (ix + 12)
+	push	hl
+	call	_strcmp
+	private	tmp174
+tmp174:
+	pop	de
+	pop	de
+	private	tmp175
+tmp175:
+	loc	0 231 9
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB7_17
+	private	tmp176
+tmp176:
+	loc	0 235 9 is_stmt 1
+	ld	hl, (ix + 9)
+	ld	l, (hl)
+	push	hl
+	call	_gfx_SetTextFGColor
+	private	tmp177
+tmp177:
+	pop	hl
+	loc	0 237 65
+	ld	hl, (_selectionCol)
+	ld	c, 3
+	loc	0 237 63 is_stmt 0
+	call	__ishl
+	private	tmp178
+tmp178:
+	loc	0 237 44
+	ld	de, 16
+	add	hl, de
+	loc	0 237 81
+	ld	de, (_nonMonoShift)
+	loc	0 237 79
+	or	a, a
+	sbc	hl, de
+	push	hl
+	pop	de
+	loc	0 237 140
+	ld	hl, (_selectionLine)
+	inc	c
+	loc	0 237 138
+	call	__ishl
+	private	tmp179
+tmp179:
+	loc	0 237 102
+	ld	bc, 102
+	add	hl, bc
+	loc	0 237 9
+	push	hl
+	push	de
+	ld	hl, _.str.1
+	jp	BB7_36
+	private	tmp180
+tmp180:
+BB7_17:
+	loc	0 239 22 is_stmt 1
+	ld	iy, (_selectionCol)
+	loc	0 239 35 is_stmt 0
+	lea	bc, iy
+	inc	bc
+	ld	de, (ix - 8)
+	private	tmp181
+tmp181:
+BB7_18:
+	loc	0 0 35
+	push	de
+	pop	hl
+	loc	0 239 44
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB7_21
+	private	tmp182
+tmp182:
+	loc	0 239 47
+	ld	hl, _.str
+	push	hl
+	ld	hl, (ix + 12)
+	push	hl
+	call	_strcmp
+	private	tmp183
+tmp183:
+	pop	de
+	pop	de
+	private	tmp184
+tmp184:
+	loc	0 239 16
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB7_35
+	private	tmp185
+tmp185:
+	loc	0 247 22 is_stmt 1
+	ld	iy, (_selectionCol)
+	ld	de, (ix - 8)
+	private	tmp186
+tmp186:
+BB7_21:
+	loc	0 247 35 is_stmt 0
+	lea	hl, iy
+	call	__inot
+	private	tmp187
+tmp187:
+	push	hl
+	pop	bc
+	ex	de, hl
+	add	hl, bc
+	loc	0 247 43
+	ld	de, 1
+	or	a, a
+	sbc	hl, de
+	call	pe, __setflag
+	private	tmp188
+tmp188:
+	loc	0 0 43
+	ld	bc, (ix + 12)
+	loc	0 247 43
+	jp	m, BB7_29
+	private	tmp189
+tmp189:
+	loc	0 247 47
+	ld	hl, _.str
+	push	hl
+	push	bc
+	call	_strcmp
+	private	tmp190
+tmp190:
+	loc	0 0 47
+	ld	bc, (ix + 12)
+	loc	0 247 47
+	pop	de
+	pop	de
+	private	tmp191
+tmp191:
+	loc	0 247 16
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB7_29
+	private	tmp192
+tmp192:
+	loc	0 251 9 is_stmt 1
+	ld	iy, (ix + 9)
+	ld	l, (iy + 2)
+	push	hl
+	call	_gfx_SetTextFGColor
+	private	tmp193
+tmp193:
+	pop	hl
+	loc	0 253 74
+	ld	hl, (_selectionCol)
+	ld	c, 3
+	loc	0 253 72 is_stmt 0
+	call	__ishl
+	private	tmp194
+tmp194:
+	loc	0 253 53
+	ld	de, 16
+	add	hl, de
+	loc	0 253 90
+	ld	de, (_nonMonoShift)
+	loc	0 253 88
+	or	a, a
+	sbc	hl, de
+	push	hl
+	pop	de
+	loc	0 253 149
+	ld	hl, (_selectionLine)
+	inc	c
+	loc	0 253 147
+	call	__ishl
+	private	tmp195
+tmp195:
+	loc	0 253 111
+	ld	bc, 102
+	add	hl, bc
+	loc	0 253 9
+	push	hl
+	push	de
+	ld	hl, (ix - 20)
+	push	hl
+	call	_gfx_PrintStringXY
+	private	tmp196
+tmp196:
+	pop	hl
+	pop	hl
+	pop	hl
+	private	tmp197
+tmp197:
+	loc	0 0 9
+	ld	bc, (_selectionLine)
+	ld	hl, (_selectionCol)
+	loc	0 257 9 is_stmt 1
+	ld	(ix - 5), hl
+	private	tmp198
+tmp198:
+BB7_24:
+	loc	0 0 9 is_stmt 0
+	ld	iy, (ix - 26)
+	private	tmp199
+tmp199:
+	loc	0 257 9
+	lea	hl, iy
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB7_37
+	private	tmp200
+tmp200:
+	loc	0 259 43 is_stmt 1
+	ld	de, (iy + 6)
+	loc	0 259 48 is_stmt 0
+	push	bc
+	pop	hl
+	or	a, a
+	sbc	hl, de
+	jp	nz, BB7_27
+	private	tmp201
+tmp201:
+	loc	0 259 74
+	ld	de, (iy + 9)
+	loc	0 259 79
+	ld	hl, (ix - 5)
+	or	a, a
+	sbc	hl, de
+	call	pe, __setflag
+	private	tmp202
+tmp202:
+	jp	m, BB7_44
+	jp	BB7_28
+	private	tmp203
+tmp203:
+BB7_27:
+	loc	0 259 17
+	push	bc
+	pop	hl
+	ld	(ix - 8), de
+	or	a, a
+	sbc	hl, de
+	call	pe, __setflag
+	private	tmp204
+tmp204:
+	jp	m, BB7_45
+	private	tmp205
+tmp205:
+BB7_28:
+	loc	0 268 30 is_stmt 1
+	ld	iy, (iy + 12)
+	private	tmp206
+tmp206:
+	loc	0 0 30 is_stmt 0
+	ld	(ix - 26), iy
+	private	tmp207
+tmp207:
+	jp	BB7_24
+	private	tmp208
+tmp208:
+BB7_29:
+	loc	0 274 13 is_stmt 1
+	push	bc
+	ld	hl, (ix - 20)
+	push	hl
+	call	_strcmp
+	private	tmp209
+tmp209:
+	pop	de
+	pop	de
+	private	tmp210
+tmp210:
+	loc	0 274 13 is_stmt 0
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB7_31
+	private	tmp211
+tmp211:
+	loc	0 278 13 is_stmt 1
+	ld	iy, (ix + 9)
+	ld	l, (iy + 4)
+	push	hl
+	call	_gfx_SetTextFGColor
+	private	tmp212
+tmp212:
+	pop	hl
+	private	tmp213
+tmp213:
+BB7_31:
+	loc	0 284 74
+	ld	hl, (_selectionCol)
+	ld	c, 3
+	loc	0 284 72 is_stmt 0
+	call	__ishl
+	private	tmp214
+tmp214:
+	loc	0 284 53
+	ld	de, 16
+	add	hl, de
+	loc	0 284 90
+	ld	de, (_nonMonoShift)
+	loc	0 284 88
+	or	a, a
+	sbc	hl, de
+	push	hl
+	pop	de
+	loc	0 284 149
+	ld	hl, (_selectionLine)
+	inc	c
+	loc	0 284 147
+	call	__ishl
+	private	tmp215
+tmp215:
+	loc	0 284 111
+	ld	bc, 102
+	add	hl, bc
+	loc	0 284 9
+	push	hl
+	push	de
+	ld	hl, (ix - 20)
+	push	hl
+	call	_gfx_PrintStringXY
+	private	tmp216
+tmp216:
+	pop	hl
+	pop	hl
+	pop	hl
+	private	tmp217
+tmp217:
+	loc	0 0 9
+	or	a, a
+	sbc	hl, hl
+	ld	(ix - 8), hl
+	push	hl
+	pop	bc
+	ld	iy, (ix - 5)
+	private	tmp218
+tmp218:
+BB7_32:
+	loc	0 288 29 is_stmt 1
+	ld	hl, (_selectionCol)
+	loc	0 288 53 is_stmt 0
+	ld	de, (iy + 9)
+	loc	0 288 42
+	or	a, a
+	sbc	hl, de
+	push	hl
+	pop	de
+	private	tmp219
+tmp219:
+	loc	0 288 9
+	or	a, a
+	sbc	hl, bc
+	call	pe, __setflag
+	private	tmp220
+tmp220:
+	jp	m, BB7_34
+	private	tmp221
+tmp221:
+	loc	0 290 56 is_stmt 1
+	ld	hl, (iy)
+	loc	0 290 47 is_stmt 0
+	add	hl, bc
+	loc	0 290 30
+	ld	l, (hl)
+	push	hl
+	ld	(ix - 11), bc
+	call	_gfx_GetCharWidth
+	private	tmp222
+tmp222:
+	loc	0 0 30
+	ld	iy, (ix - 5)
+	ld	bc, (ix - 11)
+	loc	0 290 30
+	pop	de
+	loc	0 290 27
+	ld	de, (ix - 8)
+	add	hl, de
+	private	tmp223
+tmp223:
+	loc	0 288 63 is_stmt 1
+	inc	bc
+	private	tmp224
+tmp224:
+	loc	0 0 63 is_stmt 0
+	ld	(ix - 8), hl
+	private	tmp225
+tmp225:
+	jp	BB7_32
+	private	tmp226
+tmp226:
+BB7_34:
+	ld	c, 3
+	loc	0 294 58 is_stmt 1
+	ex	de, hl
+	call	__ishl
+	private	tmp227
+tmp227:
+	push	hl
+	pop	de
+	ld	hl, 8
+	ld	bc, (ix - 8)
+	or	a, a
+	sbc	hl, bc
+	loc	0 294 63 is_stmt 0
+	add	hl, de
+	loc	0 294 21
+	ld	(_cursorShift), hl
+	jp	BB7_37
+	private	tmp228
+tmp228:
+BB7_35:
+	loc	0 243 9 is_stmt 1
+	ld	iy, (ix + 9)
+	ld	l, (iy + 6)
+	push	hl
+	call	_gfx_SetTextFGColor
+	private	tmp229
+tmp229:
+	pop	hl
+	loc	0 245 68
+	ld	hl, (_selectionCol)
+	ld	c, 3
+	loc	0 245 66 is_stmt 0
+	call	__ishl
+	private	tmp230
+tmp230:
+	loc	0 245 47
+	ld	de, 16
+	add	hl, de
+	loc	0 245 84
+	ld	de, (_nonMonoShift)
+	loc	0 245 82
+	or	a, a
+	sbc	hl, de
+	push	hl
+	pop	de
+	loc	0 245 143
+	ld	hl, (_selectionLine)
+	inc	c
+	loc	0 245 141
+	call	__ishl
+	private	tmp231
+tmp231:
+	loc	0 245 105
+	ld	bc, 102
+	add	hl, bc
+	loc	0 245 9
+	push	hl
+	push	de
+	ld	hl, (ix + 12)
+	private	tmp232
+tmp232:
+BB7_36:
+	loc	0 0 0
+	push	hl
+	call	_gfx_PrintStringXY
+	private	tmp233
+tmp233:
+	pop	hl
+	pop	hl
+	pop	hl
+	private	tmp234
+tmp234:
+BB7_37:
+	loc	0 298 30 is_stmt 1
+	ld	iy, (_selectionLine)
+	loc	0 298 9 is_stmt 0
+	ld	de, (_selectionCol)
+	private	tmp235
+tmp235:
+BB7_38:
+	loc	0 0 9
+	ld	bc, 3
+	loc	0 298 24
+	lea	hl, iy
+	call	__imulu
+	private	tmp236
+tmp236:
+	push	hl
+	pop	bc
+	ld	hl, _lcMax
+	add	hl, bc
+	ld	bc, (hl)
+	private	tmp237
+tmp237:
+	loc	0 298 9
+	push	de
+	pop	hl
+	or	a, a
+	sbc	hl, bc
+	call	pe, __setflag
+	private	tmp238
+tmp238:
+	jp	m, BB7_41
+	private	tmp239
+tmp239:
+	loc	0 302 16 is_stmt 1
+	ld	de, 2
+	lea	hl, iy
+	or	a, a
+	sbc	hl, de
+	call	pe, __setflag
+	private	tmp240
+tmp240:
+	jp	p, BB7_42
+	private	tmp241
+tmp241:
+	loc	0 304 22
+	or	a, a
+	sbc	hl, hl
+	ld	(_selectionCol), hl
+	lea	de, iy
+	ld	hl, _selectionLine
+	ld	(ix - 17), hl
+	private	tmp242
+tmp242:
+BB7_41:
+	loc	0 0 0 is_stmt 0
+	inc	de
+	ld	hl, (ix - 17)
+	ld	(hl), de
+	private	tmp243
+tmp243:
+BB7_42:
+	loc	0 309 5 is_stmt 1
+	ld	iy, (ix + 9)
+	ld	l, (iy + 1)
+	push	hl
+	call	_gfx_SetColor
+	private	tmp244
+tmp244:
+	pop	hl
+	loc	0 311 56
+	ld	hl, (_selectionCol)
+	ld	c, 3
+	loc	0 311 54 is_stmt 0
+	call	__ishl
+	private	tmp245
+tmp245:
+	loc	0 311 35
+	ld	de, 16
+	add	hl, de
+	loc	0 311 72
+	ld	de, (_cursorShift)
+	loc	0 311 70
+	or	a, a
+	sbc	hl, de
+	push	hl
+	pop	de
+	loc	0 311 130
+	ld	hl, (_selectionLine)
+	inc	c
+	loc	0 311 128
+	call	__ishl
+	private	tmp246
+tmp246:
+	loc	0 311 92
+	ld	bc, 102
+	add	hl, bc
+	loc	0 311 5
+	ld	bc, 8
+	push	bc
+	ld	bc, 2
+	push	bc
+	push	hl
+	push	de
+	call	_gfx_FillRectangle
+	private	tmp247
+tmp247:
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	or	a, a
+	sbc	hl, hl
+	loc	0 313 18 is_stmt 1
+	ld	(_nonMonoShift), hl
+	loc	0 314 17
+	ld	(_cursorShift), hl
+	ld	(ix - 11), hl
+	private	tmp248
+tmp248:
+BB7_43:
+	loc	0 318 1
+	ld	hl, (ix - 11)
+	ld	sp, ix
+	pop	ix
+	cfi_def_cfa sp, 3
+	cfi_restore ix
+	ret
+	private	tmp249
+tmp249:
+BB7_44:
+	loc	0 0 1 is_stmt 0
+	push	bc
+	pop	iy
+	jp	BB7_46
+	private	tmp250
+tmp250:
+BB7_45:
+	loc	0 262 40 is_stmt 1
+	ld	de, (iy + 9)
+	ld	iy, (ix - 8)
+	private	tmp251
+tmp251:
+BB7_46:
+	loc	0 261 31
+	ld	(_selectionLine), iy
+	loc	0 262 44
+	dec	de
+	loc	0 262 30 is_stmt 0
+	ld	(_selectionCol), de
+	jp	BB7_38
+	private	tmp252
+tmp252:
+	section	.text,"ax",@progbits
+	private	func_end7
+func_end7:
+	cfi_endproc
+
+	section	.text,"ax",@progbits
+	public	_getSelectionLine
+_getSelectionLine:
+	private	func_begin8
+func_begin8:
+	loc	0 342 0 is_stmt 1
+	cfi_startproc
+	loc	0 344 12 prologue_end
+	ld	hl, (_selectionLine)
+	loc	0 344 5 is_stmt 0
+	ret
+	private	tmp253
+tmp253:
+	section	.text,"ax",@progbits
+	private	func_end8
+func_end8:
+	cfi_endproc
+
+	section	.text,"ax",@progbits
+	public	_freeAllNodes
+_freeAllNodes:
+	private	func_begin9
+func_begin9:
+	loc	0 348 0 is_stmt 1
+	cfi_startproc
+	ld	hl, -6
+	call	__frameset
+	private	tmp254
+tmp254:
+	cfi_def_cfa ix, 6
+	cfi_offset ix, -6
+	ld	hl, (ix + 6)
+	private	tmp255
+tmp255:
+	loc	0 350 17 prologue_end
+	ld	iy, (hl)
+	private	tmp256
+tmp256:
+BB9_1:
+	loc	0 352 5
+	lea	hl, iy
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB9_3
+	private	tmp257
+tmp257:
+	loc	0 354 27
+	ld	hl, (iy + 12)
+	private	tmp258
+tmp258:
+	loc	0 355 19
+	ld	(ix - 3), hl
+	private	tmp259
+tmp259:
+	ld	hl, (iy)
+	loc	0 355 9 is_stmt 0
+	push	hl
+	ld	(ix - 6), iy
+	call	_free
+	private	tmp260
+tmp260:
+	pop	hl
+	loc	0 356 9 is_stmt 1
+	ld	hl, (ix - 6)
+	push	hl
+	call	_free
+	private	tmp261
+tmp261:
+	pop	hl
+	private	tmp262
+tmp262:
+	loc	0 0 9 is_stmt 0
+	ld	iy, (ix - 3)
+	private	tmp263
+tmp263:
+	jp	BB9_1
+	private	tmp264
+tmp264:
+BB9_3:
+	loc	0 361 11 is_stmt 1
+	ld	hl, (ix + 6)
+	ld	de, 0
+	ld	(hl), de
+	or	a, a
+	sbc	hl, hl
+	loc	0 363 19
+	ld	(_selectionLine), hl
+	loc	0 364 18
+	ld	(_selectionCol), hl
+	loc	0 366 36
+	ld	(_lcMax+6), hl
+	loc	0 366 25 is_stmt 0
+	ld	(_lcMax+3), hl
+	loc	0 366 14
+	ld	(_lcMax), hl
+	loc	0 370 1 is_stmt 1
+	ld	sp, ix
+	pop	ix
+	cfi_def_cfa sp, 3
+	cfi_restore ix
+	ret
+	private	tmp265
+tmp265:
+	section	.text,"ax",@progbits
+	private	func_end9
+func_end9:
+	cfi_endproc
+
+	section	.text,"ax",@progbits
+	public	_getWordsTyped
+_getWordsTyped:
+	private	func_begin10
+func_begin10:
+	loc	0 372 0
+	cfi_startproc
+	ld	iy, 0
+	private	tmp266
+tmp266:
+	loc	0 374 12 prologue_end
+	ld	de, (_wordsTyped)
+	ld	bc, 1
+	push	de
+	cfi_adjust_cfa_offset 3
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	or	a, a
+	sbc	hl, bc
+	call	pe, __setflag
+	private	tmp267
+tmp267:
+	jp	p, BB10_2
+	loc	0 0 12 is_stmt 0
+	lea	de, iy
+	jr	BB10_3
+BB10_2:
+	dec	de
+BB10_3:
+	loc	0 374 5
+	ex	de, hl
+	ret
+	private	tmp268
+tmp268:
+	section	.text,"ax",@progbits
+	private	func_end10
+func_end10:
+	cfi_endproc
+
+	section	.bss,"aw",@nobits
+	public	_selectionLine
+_selectionLine:
+	rb	3
+
+	section	.bss,"aw",@nobits
+	public	_selectionCol
+_selectionCol:
+	rb	3
+
+	section	.bss,"aw",@nobits
+	public	_lcMax
+_lcMax:
+	rb	9
+
+	section	.bss,"aw",@nobits
+	public	_nonMonoShift
+_nonMonoShift:
+	rb	3
+
+	section	.bss,"aw",@nobits
+	public	_cursorShift
+_cursorShift:
+	rb	3
+
+	section	.bss,"aw",@nobits
+	public	_wordsTyped
+_wordsTyped:
+	rb	3
+
+	section	.rodata,"a",@progbits
+	private	_.str
+_.str:
+	db	" ", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.1
+_.str.1:
+	db	"0", 0
+
+	file	4 "/Users/evan/ti-workspace" "CEdev/include/cdefs.h" md5 0x0894ea5ac057d8787ea29df39deb1453
+	section	.debug_loclists,"",@progbits
+	dd	debug_list_header_end0-debug_list_header_start0
+	private	debug_list_header_start0
+debug_list_header_start0:
+	dw	5
+	db	3
+	db	0
+	dd	31
+	private	loclists_table_base0
+loclists_table_base0:
+	dd	debug_loc0-loclists_table_base0
+	dd	debug_loc1-loclists_table_base0
+	dd	debug_loc2-loclists_table_base0
+	dd	debug_loc3-loclists_table_base0
+	dd	debug_loc4-loclists_table_base0
+	dd	debug_loc5-loclists_table_base0
+	dd	debug_loc6-loclists_table_base0
+	dd	debug_loc7-loclists_table_base0
+	dd	debug_loc8-loclists_table_base0
+	dd	debug_loc9-loclists_table_base0
+	dd	debug_loc10-loclists_table_base0
+	dd	debug_loc11-loclists_table_base0
+	dd	debug_loc12-loclists_table_base0
+	dd	debug_loc13-loclists_table_base0
+	dd	debug_loc14-loclists_table_base0
+	dd	debug_loc15-loclists_table_base0
+	dd	debug_loc16-loclists_table_base0
+	dd	debug_loc17-loclists_table_base0
+	dd	debug_loc18-loclists_table_base0
+	dd	debug_loc19-loclists_table_base0
+	dd	debug_loc20-loclists_table_base0
+	dd	debug_loc21-loclists_table_base0
+	dd	debug_loc22-loclists_table_base0
+	dd	debug_loc23-loclists_table_base0
+	dd	debug_loc24-loclists_table_base0
+	dd	debug_loc25-loclists_table_base0
+	dd	debug_loc26-loclists_table_base0
+	dd	debug_loc27-loclists_table_base0
+	dd	debug_loc28-loclists_table_base0
+	dd	debug_loc29-loclists_table_base0
+	dd	debug_loc30-loclists_table_base0
+	private	debug_loc0
+debug_loc0:
+	db	4
+	uleb128	tmp3-func_begin0
+	uleb128	tmp4-func_begin0
+	db	1
+	db	82
+	db	0
+	private	debug_loc1
+debug_loc1:
+	db	4
+	uleb128	tmp8-func_begin0
+	uleb128	tmp9-func_begin0
+	db	1
+	db	82
+	db	4
+	uleb128	tmp9-func_begin0
+	uleb128	tmp13-func_begin0
+	db	2
+	db	116
+	db	3
+	db	4
+	uleb128	tmp14-func_begin0
+	uleb128	tmp16-func_begin0
+	db	2
+	db	116
+	db	3
+	db	0
+	private	debug_loc2
+debug_loc2:
+	db	4
+	uleb128	tmp19-func_begin0
+	uleb128	tmp24-func_begin0
+	db	1
+	db	85
+	db	0
+	private	debug_loc3
+debug_loc3:
+	db	4
+	uleb128	tmp19-func_begin0
+	uleb128	tmp20-func_begin0
+	db	1
+	db	82
+	db	4
+	uleb128	tmp20-func_begin0
+	uleb128	tmp27-func_begin0
+	db	1
+	db	80
+	db	0
+	private	debug_loc4
+debug_loc4:
+	db	4
+	uleb128	tmp25-func_begin0
+	uleb128	tmp28-func_begin0
+	db	1
+	db	85
+	db	0
+	private	debug_loc5
+debug_loc5:
+	db	4
+	uleb128	tmp29-func_begin0
+	uleb128	tmp36-func_begin0
+	db	1
+	db	81
+	db	0
+	private	debug_loc6
+debug_loc6:
+	db	4
+	uleb128	tmp29-func_begin0
+	uleb128	tmp30-func_begin0
+	db	1
+	db	82
+	db	0
+	private	debug_loc7
+debug_loc7:
+	db	4
+	uleb128	tmp29-func_begin0
+	uleb128	tmp31-func_begin0
+	db	1
+	db	80
+	db	0
+	private	debug_loc8
+debug_loc8:
+	db	4
+	uleb128	tmp50-func_begin0
+	uleb128	tmp52-func_begin0
+	db	1
+	db	82
+	db	4
+	uleb128	tmp52-func_begin0
+	uleb128	tmp54-func_begin0
+	db	1
+	db	80
+	db	0
+	private	debug_loc9
+debug_loc9:
+	db	4
+	uleb128	tmp50-func_begin0
+	uleb128	tmp51-func_begin0
+	db	1
+	db	85
+	db	0
+	private	debug_loc10
+debug_loc10:
+	db	4
+	uleb128	tmp50-func_begin0
+	uleb128	tmp52-func_begin0
+	db	1
+	db	80
+	db	0
+	private	debug_loc11
+debug_loc11:
+	db	4
+	uleb128	tmp50-func_begin0
+	uleb128	tmp61-func_begin0
+	db	1
+	db	81
+	db	0
+	private	debug_loc12
+debug_loc12:
+	db	4
+	uleb128	tmp64-func_begin0
+	uleb128	tmp67-func_begin0
+	db	1
+	db	81
+	db	0
+	private	debug_loc13
+debug_loc13:
+	db	4
+	uleb128	tmp64-func_begin0
+	uleb128	tmp65-func_begin0
+	db	1
+	db	85
+	db	0
+	private	debug_loc14
+debug_loc14:
+	db	4
+	uleb128	tmp74-func_begin0
+	uleb128	tmp76-func_begin0
+	db	1
+	db	82
+	db	0
+	private	debug_loc15
+debug_loc15:
+	db	4
+	uleb128	tmp77-func_begin0
+	uleb128	tmp79-func_begin0
+	db	1
+	db	85
+	db	4
+	uleb128	tmp79-func_begin0
+	uleb128	tmp83-func_begin0
+	db	1
+	db	81
+	db	4
+	uleb128	tmp83-func_begin0
+	uleb128	tmp87-func_begin0
+	db	2
+	db	116
+	db	3
+	db	4
+	uleb128	tmp87-func_begin0
+	uleb128	tmp88-func_begin0
+	db	1
+	db	85
+	db	0
+	private	debug_loc16
+debug_loc16:
+	db	4
+	uleb128	tmp80-func_begin0
+	uleb128	tmp82-func_begin0
+	db	1
+	db	85
+	db	4
+	uleb128	tmp82-func_begin0
+	uleb128	tmp85-func_begin0
+	db	2
+	db	116
+	db	0
+	db	4
+	uleb128	tmp85-func_begin0
+	uleb128	tmp86-func_begin0
+	db	1
+	db	82
+	db	0
+	private	debug_loc17
+debug_loc17:
+	db	4
+	uleb128	tmp102-func_begin0
+	uleb128	tmp106-func_begin0
+	db	1
+	db	81
+	db	4
+	uleb128	tmp107-func_begin0
+	uleb128	tmp108-func_begin0
+	db	1
+	db	82
+	db	4
+	uleb128	tmp108-func_begin0
+	uleb128	tmp111-func_begin0
+	db	1
+	db	81
+	db	0
+	private	debug_loc18
+debug_loc18:
+	db	4
+	uleb128	tmp115-func_begin0
+	uleb128	tmp117-func_begin0
+	db	1
+	db	82
+	db	0
+	private	debug_loc19
+debug_loc19:
+	db	4
+	uleb128	tmp120-func_begin0
+	uleb128	tmp121-func_begin0
+	db	1
+	db	85
+	db	0
+	private	debug_loc20
+debug_loc20:
+	db	4
+	uleb128	tmp121-func_begin0
+	uleb128	tmp124-func_begin0
+	db	1
+	db	85
+	db	4
+	uleb128	tmp127-func_begin0
+	uleb128	func_end6-func_begin0
+	db	1
+	db	85
+	db	0
+	private	debug_loc21
+debug_loc21:
+	db	4
+	uleb128	tmp132-func_begin0
+	uleb128	tmp134-func_begin0
+	db	3
+	db	17
+	db	0
+	db	159
+	db	4
+	uleb128	tmp134-func_begin0
+	uleb128	tmp141-func_begin0
+	db	2
+	db	116
+	db	18
+	db	4
+	uleb128	tmp141-func_begin0
+	uleb128	tmp142-func_begin0
+	db	1
+	db	82
+	db	4
+	uleb128	tmp142-func_begin0
+	uleb128	func_end7-func_begin0
+	db	2
+	db	116
+	db	18
+	db	0
+	private	debug_loc22
+debug_loc22:
+	db	4
+	uleb128	tmp132-func_begin0
+	uleb128	tmp133-func_begin0
+	db	1
+	db	85
+	db	4
+	uleb128	tmp133-func_begin0
+	uleb128	tmp134-func_begin0
+	db	2
+	db	116
+	db	0
+	db	4
+	uleb128	tmp134-func_begin0
+	uleb128	tmp135-func_begin0
+	db	1
+	db	85
+	db	4
+	uleb128	tmp135-func_begin0
+	uleb128	tmp143-func_begin0
+	db	2
+	db	116
+	db	21
+	db	4
+	uleb128	tmp143-func_begin0
+	uleb128	tmp144-func_begin0
+	db	1
+	db	85
+	db	4
+	uleb128	tmp144-func_begin0
+	uleb128	func_end7-func_begin0
+	db	2
+	db	116
+	db	21
+	db	0
+	private	debug_loc23
+debug_loc23:
+	db	4
+	uleb128	tmp132-func_begin0
+	uleb128	tmp133-func_begin0
+	db	1
+	db	85
+	db	4
+	uleb128	tmp133-func_begin0
+	uleb128	func_end7-func_begin0
+	db	2
+	db	116
+	db	0
+	db	0
+	private	debug_loc24
+debug_loc24:
+	db	4
+	uleb128	tmp162-func_begin0
+	uleb128	tmp166-func_begin0
+	db	1
+	db	80
+	db	4
+	uleb128	tmp168-func_begin0
+	uleb128	tmp170-func_begin0
+	db	1
+	db	80
+	db	0
+	private	debug_loc25
+debug_loc25:
+	db	4
+	uleb128	tmp161-func_begin0
+	uleb128	tmp162-func_begin0
+	db	3
+	db	17
+	db	0
+	db	159
+	db	4
+	uleb128	tmp162-func_begin0
+	uleb128	tmp167-func_begin0
+	db	2
+	db	116
+	db	15
+	db	4
+	uleb128	tmp167-func_begin0
+	uleb128	tmp169-func_begin0
+	db	1
+	db	82
+	db	4
+	uleb128	tmp169-func_begin0
+	uleb128	tmp217-func_begin0
+	db	2
+	db	116
+	db	15
+	db	4
+	uleb128	tmp217-func_begin0
+	uleb128	tmp218-func_begin0
+	db	3
+	db	17
+	db	0
+	db	159
+	db	4
+	uleb128	tmp218-func_begin0
+	uleb128	tmp223-func_begin0
+	db	2
+	db	116
+	db	18
+	db	4
+	uleb128	tmp223-func_begin0
+	uleb128	tmp225-func_begin0
+	db	1
+	db	82
+	db	4
+	uleb128	tmp225-func_begin0
+	uleb128	tmp228-func_begin0
+	db	2
+	db	116
+	db	18
+	db	4
+	uleb128	tmp228-func_begin0
+	uleb128	tmp234-func_begin0
+	db	2
+	db	116
+	db	15
+	db	4
+	uleb128	tmp249-func_begin0
+	uleb128	func_end7-func_begin0
+	db	2
+	db	116
+	db	15
+	db	0
+	private	debug_loc26
+debug_loc26:
+	db	4
+	uleb128	tmp197-func_begin0
+	uleb128	tmp199-func_begin0
+	db	2
+	db	116
+	db	0
+	db	4
+	uleb128	tmp199-func_begin0
+	uleb128	tmp207-func_begin0
+	db	1
+	db	85
+	db	4
+	uleb128	tmp207-func_begin0
+	uleb128	tmp208-func_begin0
+	db	2
+	db	116
+	db	0
+	db	4
+	uleb128	tmp250-func_begin0
+	uleb128	tmp251-func_begin0
+	db	1
+	db	85
+	db	0
+	private	debug_loc27
+debug_loc27:
+	db	4
+	uleb128	tmp218-func_begin0
+	uleb128	tmp222-func_begin0
+	db	1
+	db	80
+	db	4
+	uleb128	tmp224-func_begin0
+	uleb128	tmp226-func_begin0
+	db	1
+	db	80
+	db	0
+	private	debug_loc28
+debug_loc28:
+	db	4
+	uleb128	tmp255-func_begin0
+	uleb128	tmp256-func_begin0
+	db	1
+	db	82
+	db	0
+	private	debug_loc29
+debug_loc29:
+	db	4
+	uleb128	tmp256-func_begin0
+	uleb128	tmp260-func_begin0
+	db	1
+	db	85
+	db	4
+	uleb128	tmp262-func_begin0
+	uleb128	tmp263-func_begin0
+	db	2
+	db	116
+	db	3
+	db	4
+	uleb128	tmp263-func_begin0
+	uleb128	func_end9-func_begin0
+	db	1
+	db	85
+	db	0
+	private	debug_loc30
+debug_loc30:
+	db	4
+	uleb128	tmp258-func_begin0
+	uleb128	tmp259-func_begin0
+	db	1
+	db	82
+	db	4
+	uleb128	tmp259-func_begin0
+	uleb128	tmp263-func_begin0
+	db	2
+	db	116
+	db	3
+	db	4
+	uleb128	tmp263-func_begin0
+	uleb128	tmp264-func_begin0
+	db	1
+	db	85
+	db	0
+	private	debug_list_header_end0
+debug_list_header_end0:
+	section	.debug_abbrev,"",@progbits
+	private	abbrev_start0
+abbrev_start0:
+	db	1
+	db	17
+	db	1
+	db	37
+	db	37
+	db	19
+	db	5
+	db	3
+	db	37
+	db	114
+	db	23
+	db	16
+	db	23
+	db	27
+	db	37
+	db	17
+	db	27
+	db	18
+	db	6
+	db	115
+	db	23
+	db	116
+	db	23
+	db	"Œ"
+	db	23
+	db	0
+	db	0
+	db	2
+	db	52
+	db	0
+	db	3
+	db	37
+	db	73
+	db	19
+	db	63
+	db	25
+	db	58
+	db	11
+	db	59
+	db	11
+	db	2
+	db	24
+	db	0
+	db	0
+	db	3
+	db	36
+	db	0
+	db	3
+	db	37
+	db	62
+	db	11
+	db	11
+	db	11
+	db	0
+	db	0
+	db	4
+	db	1
+	db	1
+	db	73
+	db	19
+	db	0
+	db	0
+	db	5
+	db	33
+	db	0
+	db	73
+	db	19
+	db	55
+	db	11
+	db	0
+	db	0
+	db	6
+	db	36
+	db	0
+	db	3
+	db	37
+	db	11
+	db	11
+	db	62
+	db	11
+	db	0
+	db	0
+	db	7
+	db	52
+	db	0
+	db	73
+	db	19
+	db	58
+	db	11
+	db	59
+	db	11
+	db	2
+	db	24
+	db	0
+	db	0
+	db	8
+	db	15
+	db	0
+	db	73
+	db	19
+	db	0
+	db	0
+	db	9
+	db	22
+	db	0
+	db	73
+	db	19
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	11
+	db	0
+	db	0
+	db	10
+	db	19
+	db	1
+	db	3
+	db	37
+	db	11
+	db	11
+	db	58
+	db	11
+	db	59
+	db	11
+	db	0
+	db	0
+	db	11
+	db	13
+	db	0
+	db	3
+	db	37
+	db	73
+	db	19
+	db	58
+	db	11
+	db	59
+	db	11
+	db	56
+	db	11
+	db	0
+	db	0
+	db	12
+	db	15
+	db	0
+	db	0
+	db	0
+	db	13
+	db	46
+	db	1
+	db	17
+	db	27
+	db	18
+	db	6
+	db	64
+	db	24
+	db	122
+	db	25
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	11
+	db	39
+	db	25
+	db	73
+	db	19
+	db	63
+	db	25
+	db	0
+	db	0
+	db	14
+	db	5
+	db	0
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	11
+	db	73
+	db	19
+	db	0
+	db	0
+	db	15
+	db	52
+	db	0
+	db	2
+	db	34
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	11
+	db	73
+	db	19
+	db	0
+	db	0
+	db	16
+	db	46
+	db	1
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	11
+	db	39
+	db	25
+	db	73
+	db	19
+	db	63
+	db	25
+	db	32
+	db	33
+	db	1
+	db	0
+	db	0
+	db	17
+	db	5
+	db	0
+	db	2
+	db	34
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	11
+	db	73
+	db	19
+	db	0
+	db	0
+	db	18
+	db	11
+	db	1
+	db	17
+	db	27
+	db	18
+	db	6
+	db	0
+	db	0
+	db	19
+	db	29
+	db	1
+	db	49
+	db	19
+	db	17
+	db	27
+	db	18
+	db	6
+	db	88
+	db	11
+	db	89
+	db	11
+	db	87
+	db	11
+	db	0
+	db	0
+	db	20
+	db	5
+	db	0
+	db	2
+	db	24
+	db	49
+	db	19
+	db	0
+	db	0
+	db	21
+	db	5
+	db	0
+	db	2
+	db	34
+	db	49
+	db	19
+	db	0
+	db	0
+	db	22
+	db	29
+	db	0
+	db	49
+	db	19
+	db	17
+	db	27
+	db	18
+	db	6
+	db	88
+	db	11
+	db	89
+	db	11
+	db	87
+	db	11
+	db	0
+	db	0
+	db	23
+	db	46
+	db	1
+	db	17
+	db	27
+	db	18
+	db	6
+	db	64
+	db	24
+	db	122
+	db	25
+	db	49
+	db	19
+	db	0
+	db	0
+	db	24
+	db	46
+	db	1
+	db	17
+	db	27
+	db	18
+	db	6
+	db	64
+	db	24
+	db	122
+	db	25
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	11
+	db	39
+	db	25
+	db	63
+	db	25
+	db	0
+	db	0
+	db	25
+	db	52
+	db	0
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	11
+	db	73
+	db	19
+	db	0
+	db	0
+	db	26
+	db	72
+	db	0
+	db	127
+	db	19
+	db	125
+	db	27
+	db	0
+	db	0
+	db	27
+	db	46
+	db	1
+	db	17
+	db	27
+	db	18
+	db	6
+	db	64
+	db	24
+	db	122
+	db	25
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	5
+	db	39
+	db	25
+	db	63
+	db	25
+	db	0
+	db	0
+	db	28
+	db	5
+	db	0
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	5
+	db	73
+	db	19
+	db	0
+	db	0
+	db	29
+	db	52
+	db	0
+	db	2
+	db	34
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	5
+	db	73
+	db	19
+	db	0
+	db	0
+	db	30
+	db	52
+	db	0
+	db	2
+	db	24
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	5
+	db	73
+	db	19
+	db	0
+	db	0
+	db	31
+	db	46
+	db	1
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	5
+	db	39
+	db	25
+	db	73
+	db	19
+	db	60
+	db	25
+	db	63
+	db	25
+	db	0
+	db	0
+	db	32
+	db	5
+	db	0
+	db	73
+	db	19
+	db	0
+	db	0
+	db	33
+	db	46
+	db	1
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	5
+	db	39
+	db	25
+	db	60
+	db	25
+	db	63
+	db	25
+	db	0
+	db	0
+	db	34
+	db	38
+	db	0
+	db	73
+	db	19
+	db	0
+	db	0
+	db	35
+	db	52
+	db	0
+	db	2
+	db	24
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	11
+	db	73
+	db	19
+	db	0
+	db	0
+	db	36
+	db	11
+	db	1
+	db	85
+	db	35
+	db	0
+	db	0
+	db	37
+	db	46
+	db	0
+	db	17
+	db	27
+	db	18
+	db	6
+	db	64
+	db	24
+	db	122
+	db	25
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	5
+	db	73
+	db	19
+	db	63
+	db	25
+	db	0
+	db	0
+	db	38
+	db	5
+	db	0
+	db	2
+	db	34
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	5
+	db	73
+	db	19
+	db	0
+	db	0
+	db	0
+	section	.debug_info,"",@progbits
+	private	cu_begin0
+cu_begin0:
+	dd	debug_info_end0-debug_info_start0
+	private	debug_info_start0
+debug_info_start0:
+	dw	5
+	db	1
+	db	3
+	dd	abbrev_start0
+	db	1
+	db	0
+	dw	12
+	db	1
+	dd	str_offsets_base0
+	dd	line_table_start0
+	db	2
+	db	8
+	dd	func_end10-func_begin0
+	dd	addr_table_base0
+	dd	rnglists_table_base0
+	dd	loclists_table_base0
+	db	2
+	db	3
+	dd	54
+
+	db	0
+	db	10
+	db	2
+	db	161
+	db	0
+	db	3
+	db	4
+	db	5
+	db	3
+	db	2
+	db	5
+	dd	54
+
+	db	0
+	db	11
+	db	2
+	db	161
+	db	1
+	db	2
+	db	6
+	dd	80
+
+	db	0
+	db	13
+	db	2
+	db	161
+	db	2
+	db	4
+	dd	54
+	db	5
+	dd	92
+	db	3
+	db	0
+	db	6
+	db	7
+	db	8
+	db	7
+	db	2
+	db	8
+	dd	54
+
+	db	0
+	db	15
+	db	2
+	db	161
+	db	3
+	db	2
+	db	9
+	dd	54
+
+	db	0
+	db	16
+	db	2
+	db	161
+	db	4
+	db	2
+	db	10
+	dd	54
+
+	db	0
+	db	18
+	db	2
+	db	161
+	db	5
+	db	7
+	dd	139
+	db	0
+	db	204
+	db	2
+	db	161
+	db	6
+	db	4
+	dd	151
+	db	5
+	dd	92
+	db	2
+	db	0
+	db	3
+	db	11
+	db	6
+	db	1
+	db	7
+	dd	139
+	db	0
+	db	237
+	db	2
+	db	161
+	db	7
+	db	8
+	dd	170
+	db	9
+	dd	178
+	db	17
+	db	1
+	db	13
+	db	10
+	db	17
+	db	15
+	db	1
+	db	4
+	db	11
+	db	12
+	dd	229
+	db	1
+	db	6
+	db	0
+	db	11
+	db	13
+	dd	54
+	db	1
+	db	7
+	db	3
+	db	11
+	db	14
+	dd	54
+	db	1
+	db	8
+	db	6
+	db	11
+	db	15
+	dd	54
+	db	1
+	db	9
+	db	9
+	db	11
+	db	16
+	dd	234
+	db	1
+	db	11
+	db	12
+	db	0
+	db	8
+	dd	151
+	db	8
+	dd	178
+	db	12
+	db	13
+	db	8
+	dd	func_end0-func_begin0
+	db	1
+	db	84
+
+	db	32
+	db	0
+	db	20
+
+	dd	165
+
+	db	14
+	db	12
+	db	0
+	db	20
+	dd	229
+	db	15
+	db	0
+	db	41
+	db	0
+	db	22
+	dd	165
+	db	15
+	db	1
+	db	42
+	db	0
+	db	29
+	dd	1149
+	db	0
+	db	16
+	db	18
+	db	0
+	db	83
+
+	dd	54
+
+
+	db	14
+	db	19
+	db	0
+	db	83
+	dd	54
+	db	14
+	db	20
+	db	0
+	db	83
+	dd	54
+	db	14
+	db	21
+	db	0
+	db	83
+	dd	54
+	db	14
+	db	13
+	db	0
+	db	83
+	dd	54
+	db	0
+	db	16
+	db	22
+	db	0
+	db	95
+
+	dd	54
+
+
+	db	14
+	db	20
+	db	0
+	db	95
+	dd	54
+	db	14
+	db	21
+	db	0
+	db	95
+	dd	54
+	db	14
+	db	13
+	db	0
+	db	95
+	dd	54
+	db	0
+	db	13
+	db	9
+	dd	func_end1-func_begin1
+	db	1
+	db	84
+
+	db	33
+	db	0
+	db	41
+
+	dd	736
+
+	db	17
+	db	3
+	db	44
+	db	0
+	db	41
+	dd	1157
+	db	17
+	db	2
+	db	32
+	db	0
+	db	41
+	dd	165
+	db	18
+	db	10
+	dd	tmp47-tmp24
+	db	15
+	db	4
+	db	45
+	db	0
+	db	54
+	dd	165
+	db	19
+	dd	282
+	db	11
+	dd	tmp40-tmp29
+	db	0
+	db	62
+	db	25
+	db	20
+	db	2
+	db	145
+	db	6
+	dd	290
+	db	21
+	db	7
+	dd	298
+	db	21
+	db	6
+	dd	306
+	db	21
+	db	5
+	dd	314
+	db	0
+	db	22
+	dd	323
+	db	12
+	dd	tmp42-tmp41
+	db	0
+	db	63
+	db	24
+	db	0
+	db	0
+	db	23
+	db	13
+	dd	func_end2-func_begin2
+	db	1
+	db	84
+
+	dd	282
+	db	21
+	db	11
+	dd	290
+	db	21
+	db	10
+	dd	298
+	db	21
+	db	9
+	dd	306
+	db	21
+	db	8
+	dd	314
+	db	0
+	db	23
+	db	14
+	dd	func_end3-func_begin3
+	db	1
+	db	84
+
+	dd	323
+	db	20
+	db	1
+	db	80
+	dd	331
+	db	21
+	db	13
+	dd	339
+	db	21
+	db	12
+	dd	347
+	db	0
+	db	24
+	db	15
+	dd	func_end4-func_begin4
+	db	1
+	db	84
+
+	db	34
+	db	0
+	db	107
+
+
+	db	17
+	db	14
+	db	44
+	db	0
+	db	107
+	dd	1157
+	db	15
+	db	15
+	db	45
+	db	0
+	db	111
+	dd	165
+	db	25
+	db	47
+	db	0
+	db	112
+	dd	165
+	db	18
+	db	16
+	dd	tmp88-tmp80
+	db	15
+	db	16
+	db	46
+	db	0
+	db	120
+	dd	165
+	db	0
+	db	26
+	dd	240
+	db	17
+	db	26
+	dd	356
+	db	18
+	db	26
+	dd	612
+	db	19
+	db	26
+	dd	612
+	db	20
+	db	26
+	dd	612
+	db	21
+	db	0
+	db	27
+	db	22
+	dd	func_end5-func_begin5
+	db	1
+	db	84
+
+	db	35
+	db	0
+	dw	320
+
+
+	db	28
+	db	44
+	db	0
+	dw	320
+	dd	165
+	db	28
+	db	14
+	db	0
+	dw	320
+	dd	54
+	db	29
+	db	17
+	db	48
+	db	0
+	dw	324
+	dd	54
+	db	30
+	db	1
+	db	85
+	db	45
+	db	0
+	dw	322
+	dd	165
+	db	0
+	db	24
+	db	23
+	dd	func_end6-func_begin6
+	db	1
+	db	84
+
+	db	36
+	db	0
+	db	155
+
+
+	db	17
+	db	19
+	db	44
+	db	0
+	db	155
+	dd	165
+	db	17
+	db	18
+	db	49
+	db	0
+	db	155
+	dd	1162
+	db	15
+	db	20
+	db	45
+	db	0
+	db	160
+	dd	165
+	db	26
+	dd	721
+	db	24
+	db	26
+	dd	748
+	db	25
+	db	26
+	dd	763
+	db	26
+	db	0
+	db	31
+	db	23
+	db	2
+	dw	1259
+
+	dd	736
+
+
+	db	32
+	dd	736
+	db	0
+	db	9
+	dd	744
+	db	25
+	db	3
+	db	11
+	db	3
+	db	24
+	db	8
+	db	1
+	db	31
+	db	26
+	db	2
+	dw	1250
+
+	dd	736
+
+
+	db	32
+	dd	736
+	db	0
+	db	33
+	db	27
+	db	2
+	dw	1212
+
+
+
+	db	32
+	dd	784
+	db	32
+	dd	54
+	db	32
+	dd	54
+	db	0
+	db	8
+	dd	789
+	db	34
+	dd	151
+	db	13
+	db	27
+	dd	func_end7-func_begin7
+	db	1
+	db	84
+
+	db	37
+	db	0
+	db	172
+
+	dd	54
+
+	db	17
+	db	23
+	db	44
+	db	0
+	db	172
+	dd	165
+	db	14
+	db	49
+	db	0
+	db	172
+	dd	1162
+	db	14
+	db	54
+	db	0
+	db	172
+	dd	784
+	db	35
+	db	2
+	db	145
+	db	24
+	db	50
+	db	0
+	db	177
+	dd	139
+	db	15
+	db	21
+	db	15
+	db	0
+	db	176
+	dd	54
+	db	15
+	db	22
+	db	45
+	db	0
+	db	174
+	dd	165
+	db	15
+	db	25
+	db	52
+	db	0
+	db	221
+	dd	54
+	db	36
+	db	0
+	db	25
+	db	55
+	db	0
+	db	202
+	dd	54
+	db	0
+	db	18
+	db	28
+	dd	tmp170-tmp162
+	db	15
+	db	24
+	db	51
+	db	0
+	db	223
+	dd	54
+	db	0
+	db	36
+	db	1
+	db	15
+	db	26
+	db	53
+	db	0
+	db	255
+	dd	165
+	db	0
+	db	18
+	db	29
+	dd	tmp226-tmp218
+	db	29
+	db	27
+	db	51
+	db	0
+	dw	288
+	dd	54
+	db	0
+	db	26
+	dd	721
+	db	30
+	db	26
+	dd	748
+	db	31
+	db	26
+	dd	1007
+	db	32
+	db	26
+	dd	748
+	db	33
+	db	26
+	dd	748
+	db	34
+	db	26
+	dd	763
+	db	35
+	db	26
+	dd	748
+	db	36
+	db	26
+	dd	763
+	db	37
+	db	26
+	dd	1007
+	db	38
+	db	26
+	dd	748
+	db	39
+	db	26
+	dd	763
+	db	40
+	db	26
+	dd	1026
+	db	41
+	db	26
+	dd	1041
+	db	42
+	db	0
+	db	31
+	db	28
+	db	2
+	dw	1566
+
+	dd	1022
+
+
+	db	32
+	dd	789
+	db	0
+	db	3
+	db	29
+	db	7
+	db	3
+	db	31
+	db	30
+	db	2
+	dw	705
+
+	dd	736
+
+
+	db	32
+	dd	736
+	db	0
+	db	33
+	db	31
+	db	2
+	dw	875
+
+
+
+	db	32
+	dd	54
+	db	32
+	dd	54
+	db	32
+	dd	54
+	db	32
+	dd	54
+	db	0
+	db	37
+	db	43
+	dd	func_end8-func_begin8
+	db	1
+	db	87
+
+	db	38
+	db	0
+	dw	342
+	dd	54
+
+	db	27
+	db	44
+	dd	func_end9-func_begin9
+	db	1
+	db	84
+
+	db	39
+	db	0
+	dw	348
+
+
+	db	38
+	db	28
+	db	44
+	db	0
+	dw	348
+	dd	1157
+	db	29
+	db	29
+	db	56
+	db	0
+	dw	350
+	dd	165
+	db	18
+	db	45
+	dd	tmp264-tmp257
+	db	29
+	db	30
+	db	16
+	db	0
+	dw	354
+	dd	165
+	db	0
+	db	0
+	db	37
+	db	46
+	dd	func_end10-func_begin10
+	db	1
+	db	87
+
+	db	40
+	db	0
+	dw	372
+	dd	54
+
+	db	9
+	dd	1022
+	db	43
+	db	4
+	db	34
+	db	8
+	dd	165
+	db	8
+	dd	1167
+	db	34
+	dd	736
+	db	0
+	private	debug_info_end0
+debug_info_end0:
+	section	.debug_rnglists,"",@progbits
+	dd	debug_list_header_end1-debug_list_header_start1
+	private	debug_list_header_start1
+debug_list_header_start1:
+	dw	5
+	db	3
+	db	0
+	dd	2
+	private	rnglists_table_base0
+rnglists_table_base0:
+	dd	debug_ranges0-rnglists_table_base0
+	dd	debug_ranges1-rnglists_table_base0
+	private	debug_ranges0
+debug_ranges0:
+	db	4
+	uleb128	tmp131-func_begin0
+	uleb128	tmp134-func_begin0
+	db	4
+	uleb128	tmp145-func_begin0
+	uleb128	tmp151-func_begin0
+	db	0
+	private	debug_ranges1
+debug_ranges1:
+	db	4
+	uleb128	tmp192-func_begin0
+	uleb128	tmp208-func_begin0
+	db	4
+	uleb128	tmp250-func_begin0
+	uleb128	tmp252-func_begin0
+	db	0
+	private	debug_list_header_end1
+debug_list_header_end1:
+	section	.debug_str_offsets,"",@progbits
+	dd	232
+	dw	5
+	dw	0
+	private	str_offsets_base0
+str_offsets_base0:
+	section	.debug_str,"MS",@progbits,1
+	private	info_string0
+info_string0:
+	db	"clang version 15.0.0 (https://github.com/CE-Programming/llvm-project 23b78267b5d376b232475d0805a937e54b61e0d0)", 0
+	private	info_string1
+info_string1:
+	db	"src/node/node.c", 0
+	private	info_string2
+info_string2:
+	db	"/Users/evan/ti-workspace/builds/cetype", 0
+	private	info_string3
+info_string3:
+	db	"selectionLine", 0
+	private	info_string4
+info_string4:
+	db	"int", 0
+	private	info_string5
+info_string5:
+	db	"selectionCol", 0
+	private	info_string6
+info_string6:
+	db	"lcMax", 0
+	private	info_string7
+info_string7:
+	db	"__ARRAY_SIZE_TYPE__", 0
+	private	info_string8
+info_string8:
+	db	"nonMonoShift", 0
+	private	info_string9
+info_string9:
+	db	"cursorShift", 0
+	private	info_string10
+info_string10:
+	db	"wordsTyped", 0
+	private	info_string11
+info_string11:
+	db	"char", 0
+	private	info_string12
+info_string12:
+	db	"word", 0
+	private	info_string13
+info_string13:
+	db	"wordLength", 0
+	private	info_string14
+info_string14:
+	db	"line", 0
+	private	info_string15
+info_string15:
+	db	"col", 0
+	private	info_string16
+info_string16:
+	db	"next", 0
+	private	info_string17
+info_string17:
+	db	"Node", 0
+	private	info_string18
+info_string18:
+	db	"newWordLine", 0
+	private	info_string19
+info_string19:
+	db	"currentLine", 0
+	private	info_string20
+info_string20:
+	db	"currentCol", 0
+	private	info_string21
+info_string21:
+	db	"currentLength", 0
+	private	info_string22
+info_string22:
+	db	"newWordCol", 0
+	private	info_string23
+info_string23:
+	db	"gfx_SetTextBGColor", 0
+	private	info_string24
+info_string24:
+	db	"unsigned char", 0
+	private	info_string25
+info_string25:
+	db	"uint8_t", 0
+	private	info_string26
+info_string26:
+	db	"gfx_SetTextFGColor", 0
+	private	info_string27
+info_string27:
+	db	"gfx_PrintStringXY", 0
+	private	info_string28
+info_string28:
+	db	"gfx_GetCharWidth", 0
+	private	info_string29
+info_string29:
+	db	"unsigned int", 0
+	private	info_string30
+info_string30:
+	db	"gfx_SetColor", 0
+	private	info_string31
+info_string31:
+	db	"gfx_FillRectangle", 0
+	private	info_string32
+info_string32:
+	db	"newNode", 0
+	private	info_string33
+info_string33:
+	db	"appendNode", 0
+	private	info_string34
+info_string34:
+	db	"clearNodeLine", 0
+	private	info_string35
+info_string35:
+	db	"lineColMax", 0
+	private	info_string36
+info_string36:
+	db	"printNodes", 0
+	private	info_string37
+info_string37:
+	db	"printChar", 0
+	private	info_string38
+info_string38:
+	db	"getSelectionLine", 0
+	private	info_string39
+info_string39:
+	db	"freeAllNodes", 0
+	private	info_string40
+info_string40:
+	db	"getWordsTyped", 0
+	private	info_string41
+info_string41:
+	db	"node", 0
+	private	info_string42
+info_string42:
+	db	"len", 0
+	private	info_string43
+info_string43:
+	db	"size_t", 0
+	private	info_string44
+info_string44:
+	db	"head", 0
+	private	info_string45
+info_string45:
+	db	"current", 0
+	private	info_string46
+info_string46:
+	db	"toFree", 0
+	private	info_string47
+info_string47:
+	db	"prev", 0
+	private	info_string48
+info_string48:
+	db	"count", 0
+	private	info_string49
+info_string49:
+	db	"palette", 0
+	private	info_string50
+info_string50:
+	db	"expected", 0
+	private	info_string51
+info_string51:
+	db	"i", 0
+	private	info_string52
+info_string52:
+	db	"partialLength", 0
+	private	info_string53
+info_string53:
+	db	"allign", 0
+	private	info_string54
+info_string54:
+	db	"letter", 0
+	private	info_string55
+info_string55:
+	db	"idx", 0
+	private	info_string56
+info_string56:
+	db	"cur", 0
+	section	.debug_str_offsets,"",@progbits
+	dd	info_string0
+	dd	info_string1
+	dd	info_string2
+	dd	info_string3
+	dd	info_string4
+	dd	info_string5
+	dd	info_string6
+	dd	info_string7
+	dd	info_string8
+	dd	info_string9
+	dd	info_string10
+	dd	info_string11
+	dd	info_string12
+	dd	info_string13
+	dd	info_string14
+	dd	info_string15
+	dd	info_string16
+	dd	info_string17
+	dd	info_string18
+	dd	info_string19
+	dd	info_string20
+	dd	info_string21
+	dd	info_string22
+	dd	info_string23
+	dd	info_string24
+	dd	info_string25
+	dd	info_string26
+	dd	info_string27
+	dd	info_string28
+	dd	info_string29
+	dd	info_string30
+	dd	info_string31
+	dd	info_string32
+	dd	info_string33
+	dd	info_string34
+	dd	info_string35
+	dd	info_string36
+	dd	info_string37
+	dd	info_string38
+	dd	info_string39
+	dd	info_string40
+	dd	info_string41
+	dd	info_string42
+	dd	info_string43
+	dd	info_string44
+	dd	info_string45
+	dd	info_string46
+	dd	info_string47
+	dd	info_string48
+	dd	info_string49
+	dd	info_string50
+	dd	info_string51
+	dd	info_string52
+	dd	info_string53
+	dd	info_string54
+	dd	info_string55
+	dd	info_string56
+	section	.debug_addr,"",@progbits
+	dd	debug_addr_end0-debug_addr_start0
+	private	debug_addr_start0
+debug_addr_start0:
+	dw	5
+	db	3
+	db	0
+	private	addr_table_base0
+addr_table_base0:
+	dl	_selectionLine
+	dl	_selectionCol
+	dl	_lcMax
+	dl	_nonMonoShift
+	dl	_cursorShift
+	dl	_wordsTyped
+	dl	_.str
+	dl	_.str.1
+	dl	func_begin0
+	dl	func_begin1
+	dl	tmp24
+	dl	tmp29
+	dl	tmp41
+	dl	func_begin2
+	dl	func_begin3
+	dl	func_begin4
+	dl	tmp80
+	dl	tmp90
+	dl	tmp91
+	dl	tmp92
+	dl	tmp93
+	dl	tmp94
+	dl	func_begin5
+	dl	func_begin6
+	dl	tmp117
+	dl	tmp119
+	dl	tmp126
+	dl	func_begin7
+	dl	tmp162
+	dl	tmp218
+	dl	tmp159
+	dl	tmp160
+	dl	tmp166
+	dl	tmp177
+	dl	tmp193
+	dl	tmp196
+	dl	tmp212
+	dl	tmp216
+	dl	tmp222
+	dl	tmp229
+	dl	tmp233
+	dl	tmp244
+	dl	tmp247
+	dl	func_begin8
+	dl	func_begin9
+	dl	tmp257
+	dl	func_begin10
+	private	debug_addr_end0
+debug_addr_end0:
+	ident	"clang version 15.0.0 (https://github.com/CE-Programming/llvm-project 23b78267b5d376b232475d0805a937e54b61e0d0)"
+	section	.debug_line,"",@progbits
+line_table_start0:
+	extern	__Unwind_SjLj_Register
+	extern	__frameset
+	extern	_malloc
+	extern	__inot
+	extern	_gfx_SetTextBGColor
+	extern	_gfx_SetTextFGColor
+	extern	_strcmp
+	extern	_randomWord
+	extern	_memcpy
+	extern	__ishl
+	extern	_strlen
+	extern	_gfx_GetCharWidth
+	extern	__setflag
+	extern	__Unwind_SjLj_Unregister
+	extern	_gfx_FillRectangle
+	extern	__imulu
+	extern	_gfx_SetColor
+	extern	_gfx_PrintStringXY
+	extern	_free
+	extern	__frameset0

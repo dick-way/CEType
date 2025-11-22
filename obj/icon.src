@@ -1,0 +1,27 @@
+	section .icon
+
+	jp	___prgm_init
+	db	$01
+	public ___icon
+___icon:
+	db	$10, $10
+	db	$FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+	db	$FF, $4A, $4A, $4A, $4A, $4A, $4A, $4A, $4A, $4A, $FF, $4A, $4A, $4A, $FF, $FF
+	db	$FF, $4A, $1D, $1D, $1D, $1D, $1D, $4A, $DE, $4A, $4A, $4A, $DE, $4A, $FF, $FF
+	db	$FF, $4A, $4A, $4A, $1D, $4A, $4A, $4A, $4A, $DE, $4A, $DE, $4A, $4A, $FF, $FF
+	db	$FF, $FF, $FF, $4A, $1D, $4A, $FF, $FF, $4A, $4A, $DE, $4A, $4A, $FF, $FF, $FF
+	db	$FF, $FF, $FF, $4A, $1D, $4A, $FF, $FF, $FF, $4A, $DE, $4A, $FF, $FF, $FF, $FF
+	db	$FF, $FF, $FF, $4A, $1D, $4A, $FF, $FF, $FF, $4A, $DE, $4A, $FF, $FF, $FF, $FF
+	db	$FF, $FF, $FF, $4A, $4A, $4A, $FF, $FF, $FF, $4A, $4A, $4A, $FF, $FF, $FF, $FF
+	db	$FF, $FF, $4A, $4A, $4A, $4A, $4A, $4A, $4A, $4A, $4A, $4A, $4A, $4A, $4A, $FF
+	db	$FF, $FF, $4A, $DE, $DE, $DE, $DE, $4A, $4A, $DE, $DE, $DE, $DE, $DE, $4A, $FF
+	db	$FF, $FF, $4A, $DE, $4A, $4A, $4A, $DE, $4A, $DE, $4A, $4A, $4A, $4A, $4A, $FF
+	db	$FF, $FF, $4A, $DE, $4A, $4A, $4A, $DE, $4A, $DE, $DE, $DE, $DE, $4A, $FF, $FF
+	db	$FF, $FF, $4A, $DE, $DE, $DE, $DE, $4A, $4A, $DE, $4A, $4A, $4A, $4A, $4A, $FF
+	db	$FF, $FF, $4A, $DE, $4A, $4A, $4A, $4A, $4A, $DE, $DE, $DE, $DE, $DE, $4A, $FF
+	db	$FF, $FF, $4A, $4A, $4A, $FF, $FF, $FF, $4A, $4A, $4A, $4A, $4A, $4A, $4A, $FF
+	db	$FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+	public ___description
+___description:
+	db	"Typing Speed Drill", 0
+___prgm_init:

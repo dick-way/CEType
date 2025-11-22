@@ -1,0 +1,19 @@
+#ifndef CONSTANTS_H
+#define CONSTANTS_H
+
+#define LINE_INDENT 16
+#define LINE_SPACING 8
+
+#define MONOSPACED_SIZE 8
+
+#define LINE_COL_MAX (GFX_LCD_WIDTH - (2 * LINE_INDENT)) / MONOSPACED_SIZE
+#define LINE_COUNT_MAX 3
+
+#define TAB_Y 42
+#define TAB_WIDTH 264
+#define TAB_HEIGHT 24
+#define BORDER_RADIUS 6
+
+#define BODY_Y 102
+
+#endif
