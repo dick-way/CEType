@@ -1,4 +1,4 @@
-obj/src/gfx/theme.c.src: src/gfx/theme.c \
+obj/src/gfx/theme.c.bc: src/gfx/theme.c \
   /Users/evan/ti-workspace/CEdev/include/graphx.h \
   /Users/evan/ti-workspace/CEdev/include/stdint.h \
   /Users/evan/ti-workspace/CEdev/include/cdefs.h \

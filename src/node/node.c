@@ -10,44 +10,50 @@
 int selectionLine = 0;
 int selectionCol = 0;
 
-int lcMax[] = {0, 0, 0};
+int lcMax[LINE_COUNT_MAX] = {0, 0, 0};
 
 int nonMonoShift = 0;
 int cursorShift = 0;
 
 int wordsTyped = 0;
 
+int wordsGenerated = 0;
+int wordLimit = -1;
+
+int spaceJumped = 0;
+
+int charactersCorrect = 0;
+int charactersTotal = 0;
+
+Node* tail = NULL;
+
 Node* newNode(char* word) {
 
-    Node* node = (Node*) malloc(sizeof(Node));
+    if (!word) return NULL;
+
+    size_t len = strlen(word);
+
+    Node* node = malloc(sizeof(Node));
 
     if (node == NULL) return NULL;
-
-/*  node->word = word;
-    node->wordLength = strlen(word);  */
     
-    size_t len = strlen(word);
-    node->word = (char*) malloc(len + 1);
-    if (!node->word) { free(node); return NULL; }
-    memcpy(node->word, word, len + 1);
-    node->wordLength = (int)len;
+    node->word = malloc(len + 1);
 
+    if (!node->word) {
+
+        free(node);
+        return NULL;
+
+    }
+
+    memcpy(node->word, word, len + 1);
+    node->wordLength = (int) len;
+
+    node->line = 0;
+    node->col = 0;
     node->next = NULL;
 
     return node;
-
-/*  if (!word) return NULL;
-    Node* node = malloc(sizeof(Node));
-    if (!node) return NULL;
-    size_t len = strlen(word);
-    node->word = malloc(len + 1);
-    if (!node->word) { free(node); return NULL; }
-    memcpy(node->word, word, len + 1);
-    node->wordLength = (int)len;
-    node->line = -1;
-    node->col = -1;
-    node->next = NULL;
-    return node;  */
 
 }
 
@@ -57,62 +63,42 @@ uint8_t appendNode(Node** head, Node* newNode) {
 
         newNode->line = 0;
         newNode->col = 0;
+        newNode->next = NULL;
 
         *head = newNode;
-
-        return 0;
-
-    } else {
-
-        Node* current = *head;
-
-        while (current->next != NULL) {
-
-            current = current->next;
-
-        }
-
-        newNode->line = newWordLine(current->line, current->col, current->wordLength, newNode->wordLength);
-        newNode->col = newWordCol(current->col, current->wordLength, newNode->wordLength);
-
-        if (newNode->line == -1) {
-
-            free(newNode->word);
-            free(newNode);
-            return 1;
-
-        }
-
-        current->next = newNode;
+        tail = newNode;
 
         return 0;
 
     }
 
-    return 1;
+    if (wordLimit != -1 && wordsGenerated + 2 > wordLimit) {
 
-/*  if (!newNode) return 1;
-    if (*head == NULL) {
-        newNode->line = 0;
-        newNode->col = 0;
-        *head = newNode;
-        return 0;
+        return 1;
+
     }
-    Node* cur = *head;
-    int safety = 0;
-    while (cur->next != NULL) {
-        cur = cur->next;
-        if (++safety > 10000) return 1; detect corrupted list
-    }
-    newNode->line = newWordLine(cur->line, cur->col, cur->wordLength, newNode->wordLength);
-    newNode->col  = newWordCol(cur->col, cur->wordLength, newNode->wordLength);
-    if (newNode->line == -1) {
+    
+    int line = newWordLine(tail->line, tail->col, tail->wordLength, newNode->wordLength);
+    int col = newWordCol(tail->col, tail->wordLength, newNode->wordLength);
+
+    if (line == -1) {
+
         free(newNode->word);
         free(newNode);
         return 1;
+
     }
-    cur->next = newNode;
-    return 0;  */
+
+    wordsGenerated++;
+
+    newNode->line = line;
+    newNode->col = col;
+    newNode->next = NULL;
+
+    tail->next = newNode;
+    tail = newNode;
+
+    return 0;
 
 }
 
@@ -167,6 +153,12 @@ void clearNodeLine(Node** head) {
 
             }
 
+            if (toFree == tail) {
+
+                tail = prev;
+
+            }
+
             free(toFree->word);
             free(toFree);
 
@@ -175,6 +167,12 @@ void clearNodeLine(Node** head) {
 
         prev = current;
         current = current->next;
+
+    }
+
+    if (*head == NULL) {
+
+        tail = NULL;
 
     }
 
@@ -240,6 +238,7 @@ int printChar(Node* head, const uint8_t palette[], const char* letter) {
         if (idx == 0 && strcmp(letter, " ") != 0) {
 
             wordsTyped++;
+            charactersTotal += current->wordLength;
 
         }
 
@@ -284,6 +283,8 @@ int printChar(Node* head, const uint8_t palette[], const char* letter) {
 
     /*  Space jump  */
 
+        spaceJumped = 1;
+
         gfx_SetTextFGColor(palette[2]);
 
         gfx_PrintStringXY(&expected[0], LINE_INDENT + (MONOSPACED_SIZE * selectionCol) - nonMonoShift, BODY_Y + ((MONOSPACED_SIZE + LINE_SPACING) * selectionLine));
@@ -312,9 +313,11 @@ int printChar(Node* head, const uint8_t palette[], const char* letter) {
         /*  Incorrect character  */
 
             gfx_SetTextFGColor(palette[4]);
-
-        /*  TODO: Calculate accuracy  */
         
+        } else {
+
+            charactersCorrect++;
+
         }
 
         gfx_PrintStringXY(&expected[0], LINE_INDENT + (MONOSPACED_SIZE * selectionCol) - nonMonoShift, BODY_Y + ((MONOSPACED_SIZE + LINE_SPACING) * selectionLine));
@@ -395,28 +398,67 @@ void freeAllNodes(Node** head) {
     }
 
     *head = NULL;
+    tail = NULL;
     
     selectionLine = 0;
     selectionCol = 0;
 
     lcMax[0] = lcMax[1] = lcMax[2] = 0;
 
-/*  if (!head || !*head) return;
-    Node* cur = *head;
-    while (cur) {
-        Node* next = cur->next;
-        free(cur->word);
-        free(cur);
-        cur = next;
-    }
-    *head = NULL;
-    selectionLine = selectionCol = 0;
-    lcMax[0] = lcMax[1] = lcMax[2] = 0;  */
-
 }
 
 int getWordsTyped() {
 
-    return wordsTyped > 0 ? wordsTyped - 1 : 0;
+    return wordsTyped;
+
+}
+
+void setWordLimit(int lim) {
+
+    wordLimit = lim;
+
+}
+
+void resetWordsGenerated() {
+
+    wordsGenerated = 0;
+
+}
+
+int finishedPrinting() {
+
+    return (wordLimit != -1 && wordsGenerated + 2 > wordLimit);
+
+}
+
+int finishedTyping() {
+
+    if ((tail->col + tail->wordLength - 1 < selectionCol || (tail->col < selectionCol && spaceJumped)) && tail->line == selectionLine && finishedPrinting()) {
+
+        return 1;  /*  Finished typing  */
+
+    }
+
+    spaceJumped = 0;
+
+    return 0;
+
+}
+
+int getAccuracy() {
+
+    return charactersTotal != 0 ? (int) (100.0 * charactersCorrect / charactersTotal) : -1;
+
+}
+
+int getCorrect() {
+
+    return charactersCorrect;
+
+}
+
+int getTotal() {
+
+    return charactersTotal;
 
 }

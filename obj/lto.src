@@ -3,21 +3,65 @@
 	section	.text,"ax",@progbits
 	public	_generateWords
 _generateWords:
-	call	__frameset0
-BB0_1:
+	or	a, a
+	sbc	hl, hl
+	ld	iy, _theme
+	ld	de, -1
+	ld	bc, (_regenCount)
+	inc	bc
+	ld	(_regenCount), bc
+	ld	(_wordsGenerated), hl
+	ld	hl, (_tabSelection)
+	ld	bc, 1
+	or	a, a
+	sbc	hl, bc
+	jr	nz, BB0_2
+	ld	hl, (_tabSelection+6)
+	ld	bc, 3
+	call	__imulu
+	push	hl
+	pop	de
+	ld	hl, _tabSettingValue+12
+	add	hl, de
+	ld	de, (hl)
+BB0_2:
+	ld	(_wordLimit), de
+	ld	hl, (_tabSelection+9)
+	ld	bc, 7
+	call	__imulu
+	push	hl
+	pop	de
+	add	iy, de
+	ld	l, (iy)
+	push	hl
+	call	_gfx_SetColor
+	pop	hl
+	ld	hl, 40
+	push	hl
+	ld	hl, 288
+	push	hl
+	ld	hl, 102
+	push	hl
+	ld	hl, 16
+	push	hl
+	call	_gfx_FillRectangle
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+BB0_3:
 	call	_randomWord
 	push	hl
 	call	_newNode
 	pop	de
 	push	hl
-	ld	hl, (ix + 6)
+	ld	hl, _head
 	push	hl
 	call	_appendNode
 	pop	hl
 	pop	hl
 	or	a, a
-	jr	z, BB0_1
-	pop	ix
+	jr	z, BB0_3
 	ret
 	section	.text,"ax",@progbits
 
@@ -147,7 +191,7 @@ BB1_9:
 	push	hl
 	ld	hl, 54
 	push	hl
-	ld	hl, _.str.39
+	ld	hl, _.str.40
 	jp	BB1_13
 BB1_11:
 	ld	iy, 41
@@ -227,7 +271,7 @@ BB1_11:
 	push	hl
 	ld	hl, 124
 	push	hl
-	ld	hl, _.str.40
+	ld	hl, _.str.41
 BB1_13:
 	push	hl
 	call	_gfx_PrintStringXY
@@ -566,8 +610,9 @@ BB3_2:
 	add	hl, de
 	push	de
 	pop	iy
-	ld	bc, 3
+	ld	bc, 4
 	call	__irems
+	dec	bc
 	call	__imulu
 	push	hl
 	pop	de
@@ -763,7 +808,7 @@ BB5_8:
 	ld	hl, (iy)
 	push	hl
 	push	de
-	ld	hl, _.str.43
+	ld	hl, _.str.44
 	push	hl
 	ld	hl, 16
 	push	hl
@@ -797,7 +842,7 @@ BB5_15:
 	call	__ftol
 	ld	(ix - 22), bc
 	push	bc
-	ld	hl, _.str.42
+	ld	hl, _.str.43
 	push	hl
 	ld	hl, 16
 	push	hl
@@ -892,14 +937,14 @@ _tabNavigation:
 	ld	hl, (_cursor+3)
 	push	hl
 	call	_drawModeElement
-	ld	bc, (ix + 9)
+	ld	bc, (ix + 6)
 	pop	hl
 	ld	de, 5
 	push	bc
 	pop	hl
 	or	a, a
 	sbc	hl, de
-	jp	nc, BB6_53
+	jp	nc, BB6_56
 	ld	iy, 1
 	ld	hl, JTI6_0
 	add	hl, bc
@@ -915,104 +960,53 @@ BB6_2:
 	pop	hl
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB6_22
+	jp	nz, BB6_30
 	ld	bc, 2
 	lea	hl, iy
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB6_22
+	jp	nz, BB6_30
 	ld	hl, (_tabSelection)
 	ld	(_cursor+3), hl
 	ld	de, 1
 	ld	(_themeLabelVisible), de
 	push	hl
-	jr	BB6_8
+	jp	BB6_16
 BB6_5:
-	ld	de, (_cursor)
-	ld	iy, (_cursor+3)
-	ld	bc, 1
-	push	de
-	pop	hl
-	or	a, a
-	sbc	hl, bc
-	jp	nz, BB6_24
-	ld	bc, 2
-	lea	hl, iy
-	or	a, a
-	sbc	hl, bc
-	jp	z, BB6_24
-	ld	hl, 2
-	ld	(_cursor+3), hl
-	dec	hl
-	ld	(_themeLabelVisible), hl
-	push	iy
-BB6_8:
-	call	_drawModeElement
-	pop	hl
-	ld	hl, 2
-	jr	BB6_16
-BB6_9:
 	ld	bc, (_cursor)
-	ld	hl, (_cursor+3)
-	ld	(ix - 3), hl
+	ld	iy, (_cursor+3)
 	ld	de, 1
 	push	bc
 	pop	hl
 	or	a, a
 	sbc	hl, de
-	jp	nz, BB6_27
-	ld	hl, (ix - 3)
+	jp	nz, BB6_22
+	lea	hl, iy
 	ld	de, 1
 	or	a, a
 	sbc	hl, de
-	jp	nz, BB6_27
+	jp	nz, BB6_22
 	or	a, a
 	sbc	hl, hl
 	ld	(_cursor+3), hl
-	jr	BB6_15
-BB6_12:
-	ld	de, (_cursor)
-	ld	bc, 1
-	push	de
+	jp	BB6_20
+BB6_8:
+	ld	iy, (_cursor)
+	ld	bc, (_cursor+3)
+	ld	de, 1
+	lea	hl, iy
+	or	a, a
+	sbc	hl, de
+	jp	nz, BB6_25
+	push	bc
 	pop	hl
+	ld	de, 2
 	or	a, a
-	sbc	hl, bc
-	jp	nz, BB6_40
-	ld	hl, (_cursor+3)
-	add	hl, bc
-	or	a, a
-	sbc	hl, bc
-	jp	nz, BB6_46
-	ld	(_cursor+3), iy
-	or	a, a
-	sbc	hl, hl
-BB6_15:
-	push	hl
-	call	_drawModeElement
-	pop	hl
-	ld	hl, 1
-BB6_16:
-	push	hl
-	call	_drawModeElement
-	jp	BB6_52
-BB6_17:
-	ld	de, (_cursor)
-	ld	hl, (_cursor+3)
-	ld	(ix - 3), hl
-	ld	bc, 1
-	push	de
-	pop	hl
-	or	a, a
-	sbc	hl, bc
-	inc	bc
-	jp	nz, BB6_30
-	ld	hl, (ix - 3)
-	or	a, a
-	sbc	hl, bc
-	jp	z, BB6_30
+	sbc	hl, de
+	dec	de
+	jp	z, BB6_25
 	ld	hl, (_tabSelection)
-	ld	de, (ix - 3)
-	ld	(_tabSelection), de
+	ld	(_tabSelection), bc
 	push	hl
 	call	_drawModeElement
 	pop	hl
@@ -1022,12 +1016,12 @@ BB6_17:
 	pop	hl
 	ld	de, 4
 	ld	bc, 0
-BB6_20:
+BB6_11:
 	push	bc
 	pop	hl
 	or	a, a
 	sbc	hl, de
-	jp	z, BB6_39
+	jp	z, BB6_46
 	push	bc
 	ld	(ix - 3), bc
 	call	_drawValueElement
@@ -1035,27 +1029,123 @@ BB6_20:
 	ld	de, 4
 	pop	hl
 	inc	bc
-	jr	BB6_20
+	jr	BB6_11
+BB6_13:
+	ld	de, (_cursor)
+	ld	iy, (_cursor+3)
+	ld	bc, 1
+	push	de
+	pop	hl
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB6_32
+	ld	bc, 2
+	lea	hl, iy
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB6_32
+	ld	hl, 2
+	ld	(_cursor+3), hl
+	dec	hl
+	ld	(_themeLabelVisible), hl
+	push	iy
+BB6_16:
+	call	_drawModeElement
+	pop	hl
+	ld	hl, 2
+	jr	BB6_21
+BB6_17:
+	ld	de, (_cursor)
+	ld	bc, 1
+	push	de
+	pop	hl
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB6_41
+	ld	hl, (_cursor+3)
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB6_49
+	ld	(_cursor+3), iy
+	or	a, a
+	sbc	hl, hl
+BB6_20:
+	push	hl
+	call	_drawModeElement
+	pop	hl
+	ld	hl, 1
+BB6_21:
+	push	hl
+	call	_drawModeElement
+	jp	BB6_55
 BB6_22:
+	ld	de, 2
+	push	bc
+	pop	hl
+	or	a, a
+	sbc	hl, de
+	jp	nz, BB6_56
+	lea	hl, iy
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB6_52
+	ld	hl, 1
+	ld	(_cursor), hl
+	ld	(_cursor+3), hl
+	push	hl
+	jp	BB6_51
+BB6_25:
+	lea	hl, iy
+	or	a, a
+	sbc	hl, de
+	jp	nz, BB6_35
+	push	bc
+	pop	hl
+	ld	de, 2
+	or	a, a
+	sbc	hl, de
+	jr	nz, BB6_35
+	ld	hl, 3
+	ld	(_cursor), hl
+	ld	bc, 0
+	ld	(_cursor+3), bc
+	ld	de, 4
+BB6_28:
+	push	bc
+	pop	hl
+	or	a, a
+	sbc	hl, de
+	jp	z, BB6_56
+	push	bc
+	ld	(ix - 3), bc
+	call	_drawThemeElement
+	ld	bc, (ix - 3)
+	ld	de, 4
+	pop	hl
+	inc	bc
+	jr	BB6_28
+BB6_30:
 	ld	bc, 3
 	ex	de, hl
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB6_53
+	jp	nz, BB6_56
 	lea	hl, iy
 	inc	hl
-	jr	BB6_26
-BB6_24:
+	jr	BB6_34
+BB6_32:
 	ld	bc, 3
 	ex	de, hl
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB6_53
+	jp	nz, BB6_56
 	lea	hl, iy
-	ld	de, 2
+	ld	de, 3
 	add	hl, de
-BB6_26:
-	ld	bc, 3
+BB6_34:
+	ld	bc, 4
 	call	__irems
 	ld	(_cursor+3), hl
 	push	iy
@@ -1064,72 +1154,25 @@ BB6_26:
 	ld	hl, (_cursor+3)
 	push	hl
 	call	_drawThemeElement
-	jp	BB6_52
-BB6_27:
-	ld	de, (ix - 3)
-	push	bc
-	pop	hl
-	ld	bc, 2
-	or	a, a
-	sbc	hl, bc
-	jp	nz, BB6_53
-	ex	de, hl
-	add	hl, bc
-	or	a, a
-	sbc	hl, bc
-	jp	nz, BB6_49
-	ld	(_cursor), iy
-	ld	(_cursor+3), iy
-	jp	BB6_48
-BB6_30:
-	push	de
-	pop	hl
-	ld	bc, 1
-	or	a, a
-	sbc	hl, bc
-	ld	hl, (ix - 3)
-	jr	nz, BB6_35
-	ld	hl, (ix - 3)
-	ld	bc, 2
-	or	a, a
-	sbc	hl, bc
-	ld	hl, (ix - 3)
-	jr	nz, BB6_35
-	ld	hl, 3
-	ld	(_cursor), hl
-	ld	bc, 0
-	ld	(_cursor+3), bc
-	ld	de, 3
-BB6_33:
-	push	bc
-	pop	hl
+	jp	BB6_55
+BB6_35:
+	lea	hl, iy
+	ld	de, 2
 	or	a, a
 	sbc	hl, de
-	jp	z, BB6_53
-	push	bc
+	inc	de
+	jp	nz, BB6_44
 	ld	(ix - 3), bc
-	call	_drawThemeElement
-	ld	bc, (ix - 3)
-	ld	de, 3
-	pop	hl
-	inc	bc
-	jr	BB6_33
-BB6_35:
-	push	de
-	pop	hl
-	ld	bc, 2
-	or	a, a
-	sbc	hl, bc
-	jr	nz, BB6_43
 	ld	hl, (_tabSelection)
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
+	ld	hl, 1
 	jr	z, BB6_38
 	ld	iy, 2
+	lea	hl, iy
 BB6_38:
 	ld	bc, 3
-	lea	hl, iy
 	call	__imulu
 	push	hl
 	pop	de
@@ -1147,65 +1190,101 @@ BB6_38:
 	push	hl
 	call	_drawValueElement
 	pop	hl
-BB6_39:
 	ld	hl, -65
 	push	hl
 	ld	hl, -8388608
 	push	hl
 	call	_drawNumber
 	pop	hl
-	jp	BB6_52
-BB6_40:
+	pop	hl
+	ld	hl, 0
+	ld	(_head), hl
+	ld	hl, _head
+	push	hl
+	call	_freeAllNodes
+	pop	hl
+	call	_generateWords
+	ld	de, (_head)
+	ld	hl, (_tabSelection+9)
+	ld	bc, 7
+	call	__imulu
+	push	hl
+	pop	bc
+	ld	hl, _theme
+	add	hl, bc
+	push	hl
+	push	de
+	call	_printNodes
+	pop	hl
+	pop	hl
+	ld	bc, 0
+BB6_39:
+	push	bc
+	pop	hl
+	ld	de, 3
+	or	a, a
+	sbc	hl, de
+	jp	z, BB6_56
+	ld	hl, (_head)
+	push	bc
+	push	hl
+	ld	(ix - 3), bc
+	call	_lineColMax
+	ld	bc, (ix - 3)
+	pop	hl
+	pop	hl
+	inc	bc
+	jr	BB6_39
+BB6_41:
 	ld	bc, 2
 	ex	de, hl
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB6_53
+	jp	nz, BB6_56
 	ld	de, (_cursor+3)
 	ld	bc, 3
 	push	de
 	pop	hl
 	or	a, a
 	sbc	hl, bc
-	jp	z, BB6_53
+	jp	z, BB6_56
 	push	de
 	pop	hl
 	inc	hl
 	ld	(_cursor+3), hl
 	push	de
-	jp	BB6_50
-BB6_43:
-	ld	bc, (ix - 3)
-	ld	iy, 3
-	ex	de, hl
-	lea	de, iy
+	jp	BB6_53
+BB6_44:
+	lea	hl, iy
 	or	a, a
 	sbc	hl, de
-	jp	nz, BB6_53
-	ld	iy, _theme
+	ld	iy, 1
+	lea	de, iy
+	jp	nz, BB6_56
 	ld	hl, (_tabSelection+9)
 	add	hl, bc
-	ld	bc, 3
+	ld	(ix - 3), bc
+	ld	bc, 4
 	call	__irems
 	ld	(_tabSelection+9), hl
-	ld	de, 1
 	ld	(_cursor), de
-	inc	de
+	ld	de, 2
 	ld	(_cursor+3), de
 	ld	bc, 7
 	call	__imulu
 	push	hl
 	pop	de
-	add	iy, de
-	ld	l, (iy)
+	ld	hl, _theme
+	add	hl, de
+	ld	l, (hl)
 	push	hl
 	call	_gfx_SetColor
 	pop	hl
-	ld	hl, 40
+	ld	hl, 56
 	push	hl
 	ld	hl, 64
 	push	hl
-	ld	hl, 186
+	ld	hl, 170
 	push	hl
 	ld	hl, 54
 	push	hl
@@ -1224,43 +1303,86 @@ BB6_43:
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	z, BB6_53
-	ld	hl, (ix + 6)
-	push	hl
-	call	_drawScreen
-	jr	BB6_52
+	call	nz, _drawScreen
+	jp	BB6_56
 BB6_46:
+	ld	hl, -65
+	push	hl
+	ld	hl, -8388608
+	push	hl
+	call	_drawNumber
+	pop	hl
+	pop	hl
+	ld	hl, 0
+	ld	(_head), hl
+	ld	hl, _head
+	push	hl
+	call	_freeAllNodes
+	pop	hl
+	call	_generateWords
+	ld	de, (_head)
+	ld	hl, (_tabSelection+9)
+	ld	bc, 7
+	call	__imulu
+	push	hl
+	pop	bc
+	ld	hl, _theme
+	add	hl, bc
+	push	hl
+	push	de
+	call	_printNodes
+	pop	hl
+	pop	hl
+	ld	de, 3
+	ld	bc, 0
+BB6_47:
+	push	bc
+	pop	hl
+	or	a, a
+	sbc	hl, de
+	jr	z, BB6_56
+	ld	hl, (_head)
+	push	bc
+	push	hl
+	ld	(ix - 3), bc
+	call	_lineColMax
+	ld	bc, (ix - 3)
+	ld	de, 3
+	pop	hl
+	pop	hl
+	inc	bc
+	jr	BB6_47
+BB6_49:
 	or	a, a
 	sbc	hl, bc
-	jr	nz, BB6_53
+	jr	nz, BB6_56
 	ld	hl, 2
 	ld	(_cursor), hl
 	or	a, a
 	sbc	hl, hl
 	ld	(_cursor+3), hl
-BB6_48:
 	push	iy
+BB6_51:
 	call	_drawModeElement
 	pop	hl
 	or	a, a
 	sbc	hl, hl
-	jr	BB6_51
-BB6_49:
-	push	hl
-	pop	de
-	dec	de
-	ld	(_cursor+3), de
-	push	hl
-BB6_50:
+	jr	BB6_54
+BB6_52:
+	lea	hl, iy
+	dec	hl
+	ld	(_cursor+3), hl
+	push	iy
+BB6_53:
 	call	_drawValueElement
 	pop	hl
 	ld	hl, (_cursor+3)
-BB6_51:
+BB6_54:
 	push	hl
 	call	_drawValueElement
-BB6_52:
+BB6_55:
 	pop	hl
-BB6_53:
+BB6_56:
 	or	a, a
 	sbc	hl, hl
 	ld	sp, ix
@@ -1271,15 +1393,14 @@ BB6_53:
 	private	JTI6_0
 JTI6_0:
 	dl	BB6_2
+	dl	BB6_13
 	dl	BB6_5
-	dl	BB6_9
-	dl	BB6_12
 	dl	BB6_17
+	dl	BB6_8
 
 	section	.text,"ax",@progbits
 	public	_drawScreen
 _drawScreen:
-	call	__frameset0
 	scf
 	sbc	hl, hl
 	push	hl
@@ -1322,7 +1443,7 @@ _drawScreen:
 	push	hl
 	ld	hl, 30
 	push	hl
-	ld	hl, _.str.45
+	ld	hl, _.str.46
 	push	hl
 	call	_gfx_PrintStringXY
 	pop	hl
@@ -1353,7 +1474,7 @@ _drawScreen:
 	ld	hl, 14
 	push	hl
 	push	hl
-	ld	hl, _.str.46
+	ld	hl, _.str.47
 	push	hl
 	call	_gfx_PrintStringXY
 	pop	hl
@@ -1389,19 +1510,19 @@ _drawScreen:
 	call	_gfx_SetTextFGColor
 	pop	hl
 	call	_drawTab
+	ld	de, (_head)
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
 	call	__imulu
 	push	hl
-	pop	de
+	pop	bc
 	ld	hl, _theme
-	add	hl, de
+	add	hl, bc
 	push	hl
-	ld	hl, (ix + 6)
-	push	hl
+	push	de
 	call	_printNodes
-	ld	sp, ix
-	pop	ix
+	pop	hl
+	pop	hl
 	ret
 	section	.text,"ax",@progbits
 
@@ -1628,7 +1749,7 @@ BB8_6:
 	push	hl
 	ld	hl, 226
 	push	hl
-	ld	hl, _.str.44
+	ld	hl, _.str.45
 	push	hl
 	call	_gfx_PrintStringXY
 	ld	sp, ix
@@ -1639,30 +1760,35 @@ BB8_6:
 	section	.text,"ax",@progbits
 	public	_textInput
 _textInput:
-	ld	hl, -22
+	ld	hl, -13
 	call	__frameset
-	ld	de, (ix + 6)
-	ld	h, 0
-	ld	(ix - 9), hl
-	ld	(ix - 18), de
-	ld	(ix - 3), de
+	or	a, a
+	sbc	hl, hl
+	xor	a, a
+	ld	de, 11
+	ld	(ix - 12), hl
+	ld	(ix - 13), a
 BB9_1:
+	ld	hl, (_regenCount)
+	or	a, a
+	sbc	hl, de
+	call	pe, __setflag
+	jp	p, BB9_53
 	call	_kb_Scan
 	ld	iy, 0
 	ld	hl, _keyMap
-	ld	(ix - 6), hl
-BB9_2:
+	ld	(ix - 3), hl
+BB9_3:
 	lea	hl, iy
 	ld	de, 81
 	or	a, a
 	sbc	hl, de
-	jp	z, BB9_18
-	ld	(ix - 12), iy
-	ld	hl, (ix - 6)
+	jp	z, BB9_20
+	ld	(ix - 6), iy
+	ld	hl, (ix - 3)
 	ld	de, (hl)
-	ld	hl, (ix - 9)
+	ld	h, 0
 	ld	l, d
-	ld	(ix - 9), hl
 	ld	c, 1
 	call	__sshl
 	ld	bc, 0
@@ -1672,7 +1798,7 @@ BB9_2:
 	add	iy, bc
 	ld	l, (iy)
 	ld	h, (iy + 1)
-	ld	(ix - 15), hl
+	ld	(ix - 9), hl
 	ld	l, e
 	ld	h, d
 	ld.sis	bc, 255
@@ -1680,59 +1806,64 @@ BB9_2:
 	ld	e, l
 	ld	d, h
 	ld	a, e
-	ld	hl, (ix - 15)
+	ld	hl, (ix - 9)
 	and	a, l
 	or	a, a
-	jp	z, BB9_11
-	ld	bc, (ix - 12)
+	jp	z, BB9_10
+	ld	bc, (ix - 6)
 	ld	hl, _keyEdge
 	add	hl, bc
 	ld	hl, (hl)
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB9_11
+	jp	nz, BB9_10
 	ld	hl, (_cursor)
 	ld	bc, 3
 	or	a, a
 	sbc	hl, bc
-	jp	z, BB9_11
+	jp	z, BB9_10
+	ld	de, (_head)
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
 	call	__imulu
 	push	hl
-	pop	de
+	pop	bc
 	ld	iy, _theme
-	add	iy, de
-	ld	de, (ix - 12)
-	ld	(ix - 15), de
+	add	iy, bc
+	ld	bc, (ix - 6)
+	ld	(ix - 9), bc
 	ld	hl, _keyCharacter
-	add	hl, de
+	add	hl, bc
 	ld	hl, (hl)
 	push	hl
 	push	iy
-	ld	hl, (ix - 18)
-	push	hl
+	push	de
 	call	_printChar
+	ld	bc, (ix - 6)
 	pop	hl
 	pop	hl
 	pop	hl
 	ld	hl, _keyEdge
-	ld	de, (ix - 15)
+	ld	de, (ix - 9)
 	add	hl, de
-	ld	bc, 1
-	ld	(hl), bc
+	ld	de, 1
+	ld	(hl), de
 	ld	hl, (_startedTyping)
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB9_16
-	ld	(_startedTyping), bc
+	jp	nz, BB9_19
+	ld	hl, 1
+	ld	(_startedTyping), hl
+	call	_clock
+	ld	(ix - 12), hl
+	ld	(ix - 13), e
 	ld	hl, (_tabSelection)
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	nz, BB9_9
+	jr	nz, BB9_12
 	ld	hl, (_tabSelection+3)
 	ld	bc, 3
 	call	__imulu
@@ -1751,84 +1882,89 @@ BB9_2:
 	call	__ltof
 	ld	(_timer_seconds), bc
 	ld	(_timer_seconds+3), a
-	call	_clock
-	ld	bc, 1
-	ld	(ix - 21), hl
-	ld	(ix - 22), e
 	or	a, a
 	sbc	hl, hl
 	ld	(_difference), hl
-	ld	hl, (ix - 9)
-	ld	a, h
+	xor	a, a
 	ld	(_difference+3), a
-BB9_9:
-	ld	iy, (_cursor)
-	lea	hl, iy
-	ld	de, 1
-	or	a, a
-	sbc	hl, de
-	jr	nz, BB9_13
-	ld	(_themeLabelVisible), bc
-	ld	hl, (_cursor+3)
-	push	hl
-	call	_drawModeElement
-	jr	BB9_15
-BB9_11:
+	jr	BB9_13
+BB9_10:
 	ld	l, (iy)
 	ld	h, (iy + 1)
 	ld	a, l
 	and	a, e
 	or	a, a
-	jr	nz, BB9_16
-	ld	de, (ix - 12)
-	push	de
-	pop	bc
+	jr	nz, BB9_18
+	ld	bc, (ix - 6)
+	push	bc
+	pop	de
 	ld	hl, _keyEdge
 	add	hl, de
 	ld	de, 0
 	ld	(hl), de
-	jr	BB9_17
+	jr	BB9_19
+BB9_12:
+	ld	hl, (_tabSelection+6)
+	ld	bc, 3
+	call	__imulu
+	push	hl
+	pop	de
+	ld	hl, _tabSettingValue+12
+	add	hl, de
+	ld	hl, (hl)
+	ld	(_wordLimit), hl
 BB9_13:
-	lea	hl, iy
+	ld	de, (_cursor)
+	push	de
+	pop	hl
+	ld	bc, 1
+	or	a, a
+	sbc	hl, bc
+	jr	nz, BB9_15
+	ld	hl, 1
+	ld	(_themeLabelVisible), hl
+	ld	hl, (_cursor+3)
+	push	hl
+	call	_drawModeElement
+	jr	BB9_17
+BB9_15:
+	ex	de, hl
 	ld	de, 2
 	or	a, a
 	sbc	hl, de
-	jr	nz, BB9_16
+	jr	nz, BB9_18
 	ld	hl, (_cursor+3)
 	push	hl
 	call	_drawValueElement
-BB9_15:
-	pop	hl
-BB9_16:
-	ld	bc, (ix - 12)
 BB9_17:
-	ld	iy, (ix - 6)
+	pop	hl
+BB9_18:
+	ld	bc, (ix - 6)
+BB9_19:
+	ld	iy, (ix - 3)
 	lea	iy, iy + 2
-	ld	(ix - 6), iy
-	ld	de, 3
+	ld	(ix - 3), iy
 	push	bc
 	pop	iy
+	ld	de, 3
 	add	iy, de
-	jp	BB9_2
-BB9_18:
+	jp	BB9_3
+BB9_20:
 	ld	hl, _tabKeyEdge
 	push	hl
-	pop	iy
-	ld	hl, _tabKeyMap
-	ld	(ix - 6), hl
-	ld	de, 0
-BB9_19:
-	push	de
-	pop	hl
-	push	de
 	pop	bc
+	ld	hl, _tabKeyMap
+	ld	(ix - 3), hl
+	or	a, a
+	sbc	hl, hl
+BB9_21:
+	ld	(ix - 6), hl
 	ld	de, 4
 	or	a, a
 	sbc	hl, de
-	jp	z, BB9_28
-	ld	(ix - 15), bc
+	jp	z, BB9_30
 	ld	hl, -720866
-	ld	(ix - 12), iy
+	ld	(ix - 9), bc
 	push	de
 	ld	e, (hl)
 	inc	hl
@@ -1836,7 +1972,7 @@ BB9_19:
 	ld	iyl, e
 	ld	iyh, d
 	pop	de
-	ld	hl, (ix - 6)
+	ld	hl, (ix - 3)
 	ld	hl, (hl)
 	ld.sis	bc, 255
 	call	__sand
@@ -1844,34 +1980,30 @@ BB9_19:
 	ld	d, h
 	ld	a, e
 	and	a, iyl
-	ld	bc, (ix - 12)
+	ld	bc, (ix - 9)
 	or	a, a
-	jr	z, BB9_24
+	jr	z, BB9_26
 	push	bc
 	pop	hl
 	ld	hl, (hl)
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	nz, BB9_24
+	jr	nz, BB9_26
 	ld	hl, (_startedTyping)
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	nz, BB9_24
-	ld	hl, (ix - 15)
-	push	hl
-	ld	hl, (ix - 18)
+	jr	nz, BB9_26
+	ld	hl, (ix - 6)
 	push	hl
 	call	_tabNavigation
-	ld	de, (ix - 15)
-	ld	iy, (ix - 12)
-	pop	hl
+	ld	iy, (ix - 9)
 	pop	hl
 	ld	hl, 1
 	lea	bc, iy
-	jr	BB9_26
-BB9_24:
+	jr	BB9_28
+BB9_26:
 	ld	hl, -720866
 	push	de
 	ld	e, (hl)
@@ -1883,24 +2015,25 @@ BB9_24:
 	ld	a, l
 	and	a, e
 	or	a, a
-	ld	de, (ix - 15)
-	jr	nz, BB9_27
+	jr	nz, BB9_29
 	or	a, a
 	sbc	hl, hl
 	push	bc
 	pop	iy
-BB9_26:
+BB9_28:
 	ld	(iy), hl
-BB9_27:
-	inc	de
-	ld	iy, (ix - 6)
+BB9_29:
+	ld	hl, (ix - 6)
+	inc	hl
+	ld	iy, (ix - 3)
 	lea	iy, iy + 2
-	ld	(ix - 6), iy
+	ld	(ix - 3), iy
 	push	bc
 	pop	iy
 	lea	iy, iy + 3
-	jp	BB9_19
-BB9_28:
+	lea	bc, iy
+	jp	BB9_21
+BB9_30:
 	ld	hl, -720868
 	push	de
 	ld	e, (hl)
@@ -1912,31 +2045,24 @@ BB9_28:
 	ld.sis	bc, 1
 	call	__sand
 	bit	0, l
-	jr	z, BB9_32
+	jr	z, BB9_34
 	ld	hl, (_tabKeyEdge+12)
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	nz, BB9_32
+	jr	nz, BB9_34
 	ld	hl, (_startedTyping)
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	nz, BB9_32
+	jr	nz, BB9_34
 	ld	hl, 4
-	push	hl
-	ld	hl, (ix - 18)
 	push	hl
 	call	_tabNavigation
 	pop	hl
-	pop	hl
 	ld	hl, 1
-	ld	de, _malloc
-	ld	bc, 8
-	push	bc
-	pop	iy
-	jr	BB9_33
-BB9_32:
+	jr	BB9_35
+BB9_34:
 	ld	hl, -720868
 	push	de
 	ld	e, (hl)
@@ -1949,14 +2075,10 @@ BB9_32:
 	call	__sand
 	bit	0, l
 	ld	hl, 0
-	ld	de, _malloc
-	ld	bc, 8
-	push	bc
-	pop	iy
-	jr	nz, BB9_34
-BB9_33:
+	jr	nz, BB9_36
+BB9_35:
 	ld	(_tabKeyEdge+12), hl
-BB9_34:
+BB9_36:
 	ld	hl, -720868
 	push	de
 	ld	e, (hl)
@@ -1967,31 +2089,36 @@ BB9_34:
 	pop	de
 	ld	a, l
 	bit	6, a
-	jp	nz, BB9_57
+	jp	nz, BB9_53
 	ld	hl, (_selectionLine)
-	ld	bc, 2
+	ld	de, 2
 	or	a, a
-	sbc	hl, bc
-	jp	nz, BB9_39
-	push	de
-	push	iy
-	ld	hl, -112
-	push	hl
-	call	_gfx_AllocSprite
-	ld	bc, 8
-	ld	de, _malloc
-	push	de
-	pop	iy
-	pop	de
-	pop	de
-	pop	de
+	sbc	hl, de
+	jp	nz, BB9_42
+	call	_finishedPrinting
+	ld	de, 8
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	z, BB9_57
-	ld	(ix - 6), hl
-	push	iy
-	push	bc
+	jp	nz, BB9_42
+	ld	hl, _malloc
+	push	hl
+	push	de
+	ld	hl, -112
+	push	hl
+	call	_gfx_AllocSprite
+	ld	de, 8
+	pop	bc
+	pop	bc
+	pop	bc
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB9_53
+	ld	(ix - 3), hl
+	ld	hl, _malloc
+	push	hl
+	push	de
 	ld	hl, -112
 	push	hl
 	call	_gfx_AllocSprite
@@ -2005,14 +2132,14 @@ BB9_34:
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	z, BB9_56
+	jp	z, BB9_52
 	ld	hl, 118
 	push	hl
 	ld	hl, 16
 	push	hl
-	ld	hl, (ix - 6)
+	ld	hl, (ix - 3)
 	push	hl
-	ld	(ix - 12), de
+	ld	(ix - 6), de
 	call	_gfx_GetSprite
 	pop	hl
 	pop	hl
@@ -2021,7 +2148,7 @@ BB9_34:
 	push	hl
 	ld	hl, 160
 	push	hl
-	ld	hl, (ix - 12)
+	ld	hl, (ix - 6)
 	push	hl
 	call	_gfx_GetSprite
 	pop	hl
@@ -2053,10 +2180,11 @@ BB9_34:
 	pop	hl
 	pop	hl
 	pop	hl
-	pea	ix - 3
+	ld	hl, _head
+	push	hl
 	call	_clearNodeLine
 	pop	hl
-	ld	de, (ix - 3)
+	ld	de, (_head)
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
 	call	__imulu
@@ -2065,7 +2193,6 @@ BB9_34:
 	ld	hl, _theme
 	add	hl, bc
 	push	hl
-	ld	(ix - 18), de
 	push	de
 	call	_printNodes
 	pop	hl
@@ -2074,7 +2201,7 @@ BB9_34:
 	push	hl
 	ld	hl, 16
 	push	hl
-	ld	hl, (ix - 6)
+	ld	hl, (ix - 3)
 	push	hl
 	call	_gfx_Sprite
 	pop	hl
@@ -2084,17 +2211,17 @@ BB9_34:
 	push	hl
 	ld	hl, 160
 	push	hl
-	ld	hl, (ix - 12)
+	ld	hl, (ix - 6)
 	push	hl
 	call	_gfx_Sprite
 	pop	hl
 	pop	hl
 	pop	hl
-	ld	hl, (ix - 6)
+	ld	hl, (ix - 3)
 	push	hl
 	call	_free
 	pop	hl
-	ld	hl, (ix - 12)
+	ld	hl, (ix - 6)
 	push	hl
 	call	_free
 	pop	hl
@@ -2122,10 +2249,15 @@ BB9_34:
 	pop	hl
 	pop	hl
 	pop	hl
-BB9_39:
+BB9_42:
+	ld	hl, (_startedTyping)
+	ld	de, 1
+	or	a, a
+	sbc	hl, de
+	jr	nz, BB9_48
 	call	_clock
-	ld	bc, (ix - 21)
-	ld	a, (ix - 22)
+	ld	bc, (ix - 12)
+	ld	a, (ix - 13)
 	call	__lsub
 	push	hl
 	pop	bc
@@ -2135,56 +2267,31 @@ BB9_39:
 	sbc	hl, hl
 	ld	e, 56
 	call	__fmul
-	ld	(ix - 6), bc
-	ld	(_elapsed), bc
-	ld	(ix - 12), a
-	ld	(_elapsed+3), a
-	ld	bc, (_startedTyping)
-	ld	iy, (_tabSelection)
 	push	bc
-	pop	hl
-	ld	de, 1
-	or	a, a
-	sbc	hl, de
-	jr	nz, BB9_42
-	lea	hl, iy
+	pop	de
+	ld	iyl, a
+	ld	(_elapsed), de
+	ld	(_elapsed+3), a
+	ld	hl, (_tabSelection)
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	nz, BB9_42
+	jr	nz, BB9_45
 	ld	bc, (_timer_seconds)
 	ld	a, (_timer_seconds+3)
-	ld	hl, (ix - 6)
-	ld	e, (ix - 12)
+	ex	de, hl
+	ld	e, iyl
 	call	__fsub
 	ld	l, a
 	ld	(_difference), bc
 	ld	(_difference+3), a
-	jr	BB9_48
-BB9_42:
-	push	bc
-	pop	hl
-	ld	de, 1
-	or	a, a
-	sbc	hl, de
-	jr	nz, BB9_49
-	lea	hl, iy
-	or	a, a
-	sbc	hl, de
-	jr	nz, BB9_49
-	ld	bc, (_wordsTyped)
-	push	bc
-	pop	hl
-	ld	de, 1
-	or	a, a
-	sbc	hl, de
-	call	pe, __setflag
-	jp	p, BB9_46
-	ld	bc, 0
 	jr	BB9_47
-BB9_46:
-	dec	bc
-BB9_47:
+BB9_45:
+	ld	de, 1
+	or	a, a
+	sbc	hl, de
+	jr	nz, BB9_48
+	ld	bc, (_wordsTyped)
 	push	bc
 	pop	hl
 	push	bc
@@ -2194,65 +2301,418 @@ BB9_47:
 	ld	a, l
 	call	__ltof
 	ld	l, a
-BB9_48:
+BB9_47:
 	push	hl
 	push	bc
 	call	_drawNumber
 	pop	hl
 	pop	hl
-	ld	iy, (_tabSelection)
-BB9_49:
+BB9_48:
 	ld	bc, (_difference)
 	ld	a, (_difference+3)
+	ld	iy, (_tabSelection)
 	or	a, a
 	sbc	hl, hl
-	ld	de, (ix - 9)
-	ld	e, d
+	ld	e, h
 	call	__fcmp
-	jp	p, BB9_51
+	ld	de, 11
+	jp	p, BB9_50
 	lea	hl, iy
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
 	jp	z, BB9_1
-BB9_51:
-	ld	de, (_wordsTyped)
-	push	de
-	pop	hl
+BB9_50:
+	call	_finishedTyping
+	ld	de, 11
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	nz, BB9_53
+	ld	hl, (_tabSelection)
 	ld	bc, 1
 	or	a, a
 	sbc	hl, bc
-	call	pe, __setflag
-	jp	p, BB9_53
-	ld	de, 0
-	jr	BB9_54
+	jp	z, BB9_1
+	jr	BB9_53
+BB9_52:
+	ld	hl, (ix - 3)
+	push	hl
+	call	_free
+	pop	hl
 BB9_53:
-	dec	de
-BB9_54:
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	public	_printResults
+_printResults:
+	ld	hl, -71
+	call	__frameset
+	lea	hl, ix - 8
+	ld	(ix - 62), hl
+	lea	hl, ix - 16
+	ld	(ix - 59), hl
+	ld	hl, (_tabSelection+9)
+	ld	bc, 7
+	call	__imulu
+	push	hl
+	pop	de
+	ld	hl, _theme
+	add	hl, de
+	ld	l, (hl)
+	push	hl
+	call	_gfx_FillScreen
+	pop	hl
+	ld	hl, (_tabSelection+9)
+	ld	bc, 7
+	call	__imulu
+	push	hl
+	pop	de
+	ld	hl, _theme
+	add	hl, de
+	ld	l, (hl)
+	push	hl
+	call	_gfx_SetTextBGColor
+	pop	hl
+	ld	hl, (_tabSelection+9)
+	ld	bc, 7
+	call	__imulu
+	push	hl
+	pop	de
+	ld	iy, _theme
+	add	iy, de
+	ld	l, (iy + 2)
+	push	hl
+	call	_gfx_SetTextFGColor
+	pop	hl
+	ld	hl, 218
+	push	hl
+	ld	hl, 226
+	push	hl
+	ld	hl, _.str.45
+	push	hl
+	call	_gfx_PrintStringXY
+	pop	hl
+	pop	hl
+	pop	hl
+	call	_getAccuracy
+	ld	(ix - 65), hl
+	ld	hl, (_tabSelection)
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	nz, BB10_2
+	ld	iy, _tabSettingValue
+	ld	hl, (_tabSelection+3)
+	ld	bc, 3
+	call	__imulu
+	push	hl
+	pop	de
+	add	iy, de
+	ld	bc, (iy)
+	push	bc
+	pop	hl
+	push	bc
+	pop	iy
+	add	iy, iy
+	ld	iy, _wordsTyped
+	sbc	hl, hl
+	ld	a, l
+	call	__ltof
+	ld	(ix - 68), bc
+	jr	BB10_3
+BB10_2:
 	ld	hl, (_tabSelection+6)
+	ld	iy, _tabSettingValue+12
+	ld	bc, 3
+	call	__imulu
+	push	hl
+	pop	de
+	add	iy, de
+	ld	hl, (_elapsed)
+	ld	(ix - 68), hl
+	ld	a, (_elapsed+3)
+BB10_3:
+	ld	e, a
+	ld	bc, (iy)
+	push	bc
+	pop	hl
+	push	bc
+	pop	iy
+	add	iy, iy
+	sbc	hl, hl
+	ld	a, l
+	call	__ltof
+	push	bc
+	pop	iy
+	ld	d, a
+	ld	bc, (ix - 68)
+	ld	a, e
+	ld	hl, 7340032
+	ld	e, 66
+	call	__fdiv
+	push	bc
+	pop	hl
+	ld	e, a
+	lea	bc, iy
+	ld	a, d
+	call	__fdiv
+	call	__ftol
+	ld	(ix - 68), bc
+	ld	hl, 54
+	push	hl
+	push	hl
+	ld	hl, _.str.48
+	push	hl
+	call	_gfx_PrintStringXY
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, 99
+	push	hl
+	ld	hl, 54
+	push	hl
+	ld	hl, _.str.49
+	push	hl
+	call	_gfx_PrintStringXY
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, 144
+	push	hl
+	ld	hl, 54
+	push	hl
+	ld	hl, _.str.50
+	push	hl
+	call	_gfx_PrintStringXY
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, 144
+	push	hl
+	ld	hl, 134
+	push	hl
+	ld	hl, _.str.51
+	push	hl
+	call	_gfx_PrintStringXY
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, 144
+	push	hl
+	ld	hl, 229
+	push	hl
+	ld	hl, _.str.83
+	push	hl
+	call	_gfx_PrintStringXY
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, (ix - 68)
+	push	hl
+	ld	hl, _.str.43
+	push	hl
+	ld	hl, 8
+	push	hl
+	ld	hl, (ix - 62)
+	push	hl
+	call	_snprintf
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, (ix - 65)
+	push	hl
+	ld	hl, _.str.53
+	push	hl
+	ld	hl, 8
+	push	hl
+	ld	hl, (ix - 59)
+	push	hl
+	call	_snprintf
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, (_tabSelection+9)
+	ld	bc, 7
+	call	__imulu
+	push	hl
+	pop	de
+	ld	hl, _theme
+	add	hl, de
+	ld	l, (hl)
+	push	hl
+	call	_gfx_SetTextBGColor
+	pop	hl
+	ld	hl, (_tabSelection+9)
+	ld	bc, 7
+	call	__imulu
+	push	hl
+	pop	de
+	ld	iy, _theme
+	add	iy, de
+	ld	l, (iy + 1)
+	push	hl
+	call	_gfx_SetTextFGColor
+	pop	hl
+	ld	hl, (_tabSelection)
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	z, BB10_5
+	ld	a, 0
+	jr	BB10_6
+BB10_5:
+	ld	a, -1
+BB10_6:
+	ld	hl, (_tabSelection+6)
+	ld	iy, _tabSetting+12
+	ld	bc, 3
+	call	__imulu
+	push	hl
+	pop	de
+	add	iy, de
+	ld	hl, (_tabSelection+3)
+	call	__imulu
+	push	hl
+	pop	de
+	ld	hl, _tabSetting
+	add	hl, de
+	bit	0, a
+	jr	nz, BB10_8
+	lea	hl, iy
+BB10_8:
+	lea	bc, ix - 32
+	lea	de, ix - 48
+	ld	(ix - 65), de
+	bit	0, a
+	jr	nz, BB10_10
+	ld	iy, _.str.55
+	jr	BB10_11
+BB10_10:
+	ld	iy, _.str.54
+BB10_11:
+	lea	de, ix - 56
+	ld	(ix - 68), de
+	ld	hl, (hl)
+	push	hl
+	push	iy
+	ld	hl, 16
+	push	hl
+	ld	(ix - 71), bc
+	push	bc
+	call	_snprintf
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, (_charactersCorrect)
+	ld	de, (_charactersTotal)
+	push	de
+	push	hl
+	ld	hl, _.str.44
+	push	hl
+	ld	hl, 16
+	push	hl
+	ld	hl, (ix - 65)
+	push	hl
+	call	_snprintf
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, (_tabSelection)
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	nz, BB10_13
+	ld	de, _.str.56
+	ld	hl, (_tabSelection+3)
 	ld	bc, 3
 	call	__imulu
 	push	hl
 	pop	bc
-	ld	hl, _tabSettingValue+12
+	ld	hl, _tabSetting
 	add	hl, bc
 	ld	hl, (hl)
-	or	a, a
-	sbc	hl, de
-	call	pe, __setflag
-	jp	m, BB9_57
-	lea	hl, iy
-	ld	de, 1
-	or	a, a
-	sbc	hl, de
-	jp	z, BB9_1
-	jr	BB9_57
-BB9_56:
-	ld	hl, (ix - 6)
 	push	hl
-	call	_free
+	push	de
+	jr	BB10_14
+BB10_13:
+	ld	hl, _.str.57
+	ld	bc, (_elapsed)
+	ld	a, (_elapsed+3)
+	call	__ftol
+	push	bc
+	push	hl
+BB10_14:
+	ld	hl, 8
+	push	hl
+	ld	hl, (ix - 68)
+	push	hl
+	call	_snprintf
 	pop	hl
-BB9_57:
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, 158
+	push	hl
+	ld	hl, 54
+	push	hl
+	ld	hl, (ix - 71)
+	push	hl
+	call	_gfx_PrintStringXY
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, 158
+	push	hl
+	ld	hl, 134
+	push	hl
+	ld	hl, (ix - 65)
+	push	hl
+	call	_gfx_PrintStringXY
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, 158
+	push	hl
+	ld	hl, 229
+	push	hl
+	ld	hl, (ix - 68)
+	push	hl
+	call	_gfx_PrintStringXY
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, 2
+	push	hl
+	push	hl
+	call	_gfx_SetTextScale
+	pop	hl
+	pop	hl
+	ld	hl, 68
+	push	hl
+	ld	hl, 54
+	push	hl
+	ld	hl, (ix - 62)
+	push	hl
+	call	_gfx_PrintStringXY
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, 113
+	push	hl
+	ld	hl, 54
+	push	hl
+	ld	hl, (ix - 59)
+	push	hl
+	call	_gfx_PrintStringXY
 	ld	sp, ix
 	pop	ix
 	ret
@@ -2261,7 +2721,7 @@ BB9_57:
 	section	.text,"ax",@progbits
 	public	_main
 _main:
-	ld	hl, -12
+	ld	hl, -6
 	call	__frameset
 	ld	hl, 0
 	push	hl
@@ -2271,7 +2731,7 @@ _main:
 	call	_srand
 	pop	hl
 	ld	hl, (_appvar)
-	ld	de, _.str.20
+	ld	de, _.str.21
 	push	de
 	push	hl
 	call	_ti_Open
@@ -2279,9 +2739,9 @@ _main:
 	pop	hl
 	ld	(_var), a
 	or	a, a
-	jr	nz, BB10_2
+	jr	nz, BB11_2
 	ld	hl, (_appvar)
-	ld	de, _.str.25
+	ld	de, _.str.26
 	push	de
 	push	hl
 	call	_ti_Open
@@ -2304,10 +2764,10 @@ _main:
 	ld	de, 4
 	or	a, a
 	sbc	hl, de
-	jp	nz, BB10_17
-BB10_2:
+	jp	nz, BB11_15
+BB11_2:
 	ld	hl, (_appvar)
-	ld	de, _.str.20
+	ld	de, _.str.21
 	push	de
 	push	hl
 	call	_ti_Open
@@ -2330,85 +2790,79 @@ BB10_2:
 	ld	de, 4
 	or	a, a
 	sbc	hl, de
-	jr	nz, BB10_6
+	jr	nz, BB11_6
 	ld	hl, _themePalette
-	ld	(ix - 9), hl
+	ld	(ix - 3), hl
 	ld	hl, (_tabSelection)
 	ld	(_cursor+3), hl
-	ld	hl, 0
-	ld	(ix - 3), hl
 	call	_gfx_Begin
-	pea	ix - 3
 	call	_generateWords
-	pop	hl
-	ld	hl, (ix - 3)
-	ld	(ix - 6), hl
 	ld	de, 3
 	ld	bc, 0
-BB10_4:
+BB11_4:
 	push	bc
 	pop	hl
 	or	a, a
 	sbc	hl, de
-	jr	z, BB10_8
+	jr	z, BB11_8
+	ld	hl, (_head)
 	push	bc
-	ld	hl, (ix - 6)
 	push	hl
-	ld	(ix - 12), bc
+	ld	(ix - 6), bc
 	call	_lineColMax
-	ld	bc, (ix - 12)
+	ld	bc, (ix - 6)
 	ld	de, 3
 	pop	hl
 	pop	hl
 	inc	bc
-	jr	BB10_4
-BB10_6:
-	ld	hl, _.str.48
+	jr	BB11_4
+BB11_6:
+	ld	hl, _.str.59
 	push	hl
 	call	_os_PutStrFull
 	pop	hl
-BB10_7:
+BB11_7:
 	call	_os_GetCSC
 	or	a, a
-	jr	z, BB10_7
-	jp	BB10_28
-BB10_8:
-	ld	de, 42
+	jr	z, BB11_7
+	jp	BB11_26
+BB11_8:
+	ld	de, 56
 	ld	iy, 0
-BB10_9:
+BB11_9:
 	lea	hl, iy
 	or	a, a
 	sbc	hl, de
-	jr	z, BB10_11
+	jr	z, BB11_11
 	lea	bc, iy
-	ld	iy, (ix - 9)
+	ld	iy, (ix - 3)
 	ld	hl, (iy)
-	ld	(ix - 12), hl
+	ld	(ix - 6), hl
 	push	bc
 	pop	de
 	ld	hl, -1900032
 	add	hl, de
-	ld	de, (ix - 12)
+	ld	de, (ix - 6)
 	ld	(hl), e
 	inc	hl
 	ld	(hl), d
 	lea	iy, iy + 3
-	ld	(ix - 9), iy
+	ld	(ix - 3), iy
 	push	bc
 	pop	iy
 	ld	de, 2
 	add	iy, de
-	ld	de, 42
-	jr	BB10_9
-BB10_11:
+	ld	de, 56
+	jr	BB11_9
+BB11_11:
 	ld	hl, (_tabSelection)
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
 	ld	hl, 1
-	jr	z, BB10_13
+	jr	z, BB11_13
 	ld	hl, 2
-BB10_13:
+BB11_13:
 	push	hl
 	pop	de
 	dec	de
@@ -2419,7 +2873,7 @@ BB10_13:
 	ld	hl, _tabSelection
 	add	hl, bc
 	ld	hl, (hl)
-	ld	(ix - 9), hl
+	ld	(ix - 3), hl
 	ld	bc, 12
 	ex	de, hl
 	call	__imulu
@@ -2427,7 +2881,7 @@ BB10_13:
 	pop	de
 	ld	iy, _tabSettingValue
 	add	iy, de
-	ld	hl, (ix - 9)
+	ld	hl, (ix - 3)
 	ld	bc, 3
 	call	__imulu
 	push	hl
@@ -2444,106 +2898,41 @@ BB10_13:
 	call	__ltof
 	ld	(_timer_seconds), bc
 	ld	(_timer_seconds+3), a
-	ld	hl, (ix - 6)
-	push	hl
 	call	_drawScreen
-	pop	hl
-	ld	hl, (ix - 6)
-	push	hl
 	call	_textInput
-	pop	hl
-	call	_gfx_End
-	ld	hl, (_tabSelection)
-	ld	(ix - 9), hl
-	ld	bc, (_wordsTyped)
-	ld	de, 2
-	push	bc
-	pop	hl
+	ld	hl, (_regenCount)
+	ld	de, 11
 	or	a, a
 	sbc	hl, de
 	call	pe, __setflag
-	jp	p, BB10_15
-	ld	bc, 1
-BB10_15:
-	push	bc
-	pop	hl
-	push	bc
-	pop	iy
-	add	iy, iy
-	sbc	hl, hl
-	ld	a, l
-	call	__ltof
-	push	bc
-	pop	iy
-	ld	(ix - 6), a
-	ld	hl, (ix - 9)
-	add	hl, bc
-	or	a, a
-	sbc	hl, bc
-	jr	nz, BB10_19
-	ld	hl, (_tabSelection+3)
-	ld	bc, 3
-	call	__imulu
-	push	hl
-	pop	de
-	ld	hl, _tabSettingValue
-	add	hl, de
-	ld	bc, (hl)
-	push	bc
-	pop	hl
-	lea	de, iy
-	push	bc
-	pop	iy
-	add	iy, iy
-	push	de
-	pop	iy
-	sbc	hl, hl
-	ld	a, l
-	call	__ltof
-	jr	BB10_20
-BB10_17:
-	ld	hl, _.str.47
+	jp	m, BB11_17
+	call	_gfx_End
+	jp	BB11_23
+BB11_15:
+	ld	hl, _.str.58
 	push	hl
 	call	_os_PutStrFull
 	pop	hl
-BB10_18:
+BB11_16:
 	call	_os_GetCSC
 	or	a, a
-	jr	z, BB10_18
-	jp	BB10_28
-BB10_19:
-	ld	bc, (_elapsed)
-	ld	a, (_elapsed+3)
-BB10_20:
-	ld	hl, 7340032
-	ld	e, 66
-	call	__fdiv
-	push	bc
-	pop	hl
-	ld	e, a
-	lea	bc, iy
-	ld	a, (ix - 6)
-	call	__fdiv
-	call	__ftol
-	push	bc
-	ld	hl, _.str.49
-	push	hl
-	call	_printf
-	pop	hl
-	pop	hl
-BB10_21:
+	jr	z, BB11_16
+	jp	BB11_26
+BB11_17:
+	call	_printResults
+BB11_18:
 	call	_kb_Scan
 	ld	iy, -720868
 	ld	l, (iy)
 	ld	h, (iy + 1)
 	ld	a, l
 	cp	a, 1
-	jr	z, BB10_24
+	jr	z, BB11_21
 	ld	l, (iy)
 	ld	h, (iy + 1)
 	ld	a, l
 	cp	a, 64
-	jr	z, BB10_24
+	jr	z, BB11_21
 	ld	hl, -720878
 	push	de
 	ld	e, (hl)
@@ -2554,10 +2943,11 @@ BB10_21:
 	pop	de
 	ld	a, l
 	cp	a, 64
-	jr	nz, BB10_21
-BB10_24:
+	jr	nz, BB11_18
+BB11_21:
+	call	_gfx_End
 	ld	hl, (_appvar)
-	ld	de, _.str.25
+	ld	de, _.str.26
 	push	de
 	push	hl
 	call	_ti_Open
@@ -2580,7 +2970,7 @@ BB10_24:
 	ld	de, 4
 	or	a, a
 	sbc	hl, de
-	jr	nz, BB10_26
+	jr	nz, BB11_24
 	ld	a, (_var)
 	ld	l, a
 	push	hl
@@ -2588,20 +2978,22 @@ BB10_24:
 	pop	hl
 	xor	a, a
 	ld	(_var), a
+BB11_23:
+	or	a, a
 	sbc	hl, hl
-	jr	BB10_29
-BB10_26:
-	ld	hl, _.str.50
+	jr	BB11_27
+BB11_24:
+	ld	hl, _.str.60
 	push	hl
 	call	_os_PutStrFull
 	pop	hl
-BB10_27:
+BB11_25:
 	call	_os_GetCSC
 	or	a, a
-	jr	z, BB10_27
-BB10_28:
+	jr	z, BB11_25
+BB11_26:
 	ld	hl, 1
-BB10_29:
+BB11_27:
 	ld	sp, ix
 	pop	ix
 	ret
@@ -2612,6 +3004,16 @@ BB10_29:
 _newNode:
 	ld	hl, -9
 	call	__frameset
+	ld	hl, (ix + 6)
+	ld	de, 0
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	z, BB12_6
+	push	hl
+	call	_strlen
+	ld	(ix - 3), hl
+	pop	hl
 	ld	hl, 15
 	push	hl
 	call	_malloc
@@ -2619,31 +3021,27 @@ _newNode:
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	z, BB11_3
-	ld	de, (ix + 6)
+	jr	z, BB12_4
+	ld	de, (ix - 3)
+	inc	de
+	ld	(ix - 9), de
 	push	de
-	ld	(ix - 3), hl
-	call	_strlen
-	pop	de
 	ld	(ix - 6), hl
-	inc	hl
-	ld	(ix - 9), hl
-	push	hl
 	call	_malloc
-	ld	iy, (ix - 3)
+	ld	iy, (ix - 6)
 	pop	de
 	ld	(iy), hl
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	nz, BB11_4
+	jr	nz, BB12_5
 	push	iy
 	call	_free
 	pop	hl
-BB11_3:
-	ld	hl, 0
-	jr	BB11_5
-BB11_4:
+BB12_4:
+	ld	de, 0
+	jr	BB12_6
+BB12_5:
 	ld	de, (ix - 9)
 	push	de
 	ld	de, (ix + 6)
@@ -2653,13 +3051,17 @@ BB11_4:
 	pop	hl
 	pop	hl
 	pop	hl
-	ld	hl, (ix - 6)
-	ld	iy, (ix - 3)
+	ld	hl, (ix - 3)
+	ld	iy, (ix - 6)
 	ld	(iy + 3), hl
-	ld	hl, 0
+	or	a, a
+	sbc	hl, hl
+	ld	(iy + 6), hl
+	ld	(iy + 9), hl
 	ld	(iy + 12), hl
-	lea	hl, iy
-BB11_5:
+	lea	de, iy
+BB12_6:
+	ex	de, hl
 	ld	sp, ix
 	pop	ix
 	ret
@@ -2672,32 +3074,46 @@ _appendNode:
 	call	__frameset
 	ld	hl, (ix + 6)
 	ld	iy, (ix + 9)
-	ld	de, 0
+	ld	de, -1
+	ld	bc, 0
 	xor	a, a
-	push	hl
-	pop	bc
 	ld	hl, (hl)
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	nz, BB12_2
-	ld	(iy + 6), de
-	ld	(iy + 9), de
-	push	bc
-	pop	hl
+	jr	nz, BB13_2
+	ld	(iy + 6), bc
+	ld	(iy + 9), bc
+	ld	hl, 0
+	ld	(iy + 12), hl
+	ld	hl, (ix + 6)
 	ld	(hl), iy
-	jp	BB12_17
-BB12_2:
-	ld	de, -1
+	ld	(_tail), iy
+	jp	BB13_15
+BB13_2:
 	ld	(ix - 3), de
-BB12_3:
-	push	hl
-	pop	iy
-	ld	hl, (iy + 12)
-	add	hl, bc
+	ld	iyl, 1
+	ld	de, (_wordLimit)
+	ld	bc, -1
+	push	de
+	pop	hl
 	or	a, a
 	sbc	hl, bc
-	jr	nz, BB12_3
+	jr	z, BB13_5
+	ld	bc, 2
+	ld	hl, (_wordsGenerated)
+	add	hl, bc
+	push	hl
+	pop	bc
+	ex	de, hl
+	or	a, a
+	sbc	hl, bc
+	call	pe, __setflag
+	jp	p, BB13_5
+	ld	a, iyl
+	jp	BB13_15
+BB13_5:
+	ld	iy, (_tail)
 	ld	hl, (iy + 6)
 	ld	(ix - 6), hl
 	ld	bc, (iy + 9)
@@ -2706,52 +3122,41 @@ BB12_3:
 	ld	iy, (ix + 9)
 	ld	de, (iy + 3)
 	add	hl, bc
+	ld	bc, (ix - 6)
 	ld	(ix - 12), hl
-	add	hl, de
-	ld	bc, 35
-	or	a, a
-	sbc	hl, bc
-	call	pe, __setflag
-	jp	m, BB12_6
-	ld	a, 0
-	jr	BB12_7
-BB12_6:
-	ld	a, -1
-BB12_7:
-	ld	bc, 2
-	ld	de, (ix - 6)
-	push	de
+	push	hl
+	pop	iy
+	add	iy, de
+	ld	de, 2
+	push	bc
 	pop	hl
 	or	a, a
-	sbc	hl, bc
+	sbc	hl, de
 	call	pe, __setflag
-	jp	p, BB12_9
-	push	de
+	jp	p, BB13_7
+	push	bc
 	pop	hl
 	inc	hl
 	ld	(ix - 3), hl
-BB12_9:
-	bit	0, a
-	jr	nz, BB12_11
-	ld	de, (ix - 3)
-BB12_11:
-	ld	iy, (ix + 9)
-	ld	(iy + 6), de
-	bit	0, a
-	jr	nz, BB12_13
-	ld	bc, 0
-	jr	BB12_14
-BB12_13:
-	ld	bc, (ix - 12)
-	inc	bc
-BB12_14:
-	xor	a, a
-	ld	iy, (ix + 9)
-	ld	(iy + 9), bc
-	ld	bc, -1
-	ex	de, hl
+BB13_7:
+	push	bc
+	pop	de
+	ld	bc, 35
+	lea	hl, iy
+	or	a, a
 	sbc	hl, bc
-	jr	nz, BB12_16
+	call	pe, __setflag
+	jp	m, BB13_9
+	ld	de, (ix - 3)
+BB13_9:
+	push	de
+	pop	hl
+	push	de
+	pop	bc
+	ld	de, -1
+	or	a, a
+	sbc	hl, de
+	jr	nz, BB13_11
 	ld	hl, (ix + 9)
 	ld	hl, (hl)
 	push	hl
@@ -2762,12 +3167,38 @@ BB12_14:
 	call	_free
 	pop	hl
 	ld	a, 1
-	jr	BB12_17
-BB12_16:
-	ld	hl, (ix + 9)
+	jr	BB13_15
+BB13_11:
+	lea	hl, iy
+	ld	de, 35
+	or	a, a
+	sbc	hl, de
+	call	pe, __setflag
+	ld	iy, (ix + 9)
+	push	bc
+	pop	de
+	jp	m, BB13_13
+	ld	bc, 0
+	jr	BB13_14
+BB13_13:
+	ld	hl, (ix - 12)
+	inc	hl
+	push	hl
+	pop	bc
+BB13_14:
+	ld	hl, (_wordsGenerated)
+	inc	hl
+	ld	(_wordsGenerated), hl
+	ld	(iy + 6), de
+	ld	(iy + 9), bc
+	ld	hl, 0
+	ld	(iy + 12), hl
+	lea	hl, iy
+	lea	de, iy
 	ld	iy, (ix - 9)
 	ld	(iy + 12), hl
-BB12_17:
+	ld	(_tail), de
+BB13_15:
 	ld	sp, ix
 	pop	ix
 	ret
@@ -2792,24 +3223,24 @@ _newWordLine:
 	or	a, a
 	sbc	hl, bc
 	call	pe, __setflag
-	jp	m, BB13_2
+	jp	m, BB14_2
 	scf
 	sbc	hl, hl
-	jr	BB13_3
-BB13_2:
+	jr	BB14_3
+BB14_2:
 	push	de
 	pop	hl
 	inc	hl
-BB13_3:
+BB14_3:
 	ld	(ix - 3), hl
 	lea	hl, iy
 	ld	bc, 35
 	or	a, a
 	sbc	hl, bc
 	call	pe, __setflag
-	jp	m, BB13_5
+	jp	m, BB14_5
 	ld	de, (ix - 3)
-BB13_5:
+BB14_5:
 	ex	de, hl
 	ld	sp, ix
 	pop	ix
@@ -2830,12 +3261,12 @@ _newWordCol:
 	or	a, a
 	sbc	hl, de
 	call	pe, __setflag
-	jp	m, BB14_2
+	jp	m, BB15_2
 	ld	iy, 0
-	jr	BB14_3
-BB14_2:
+	jr	BB15_3
+BB15_2:
 	inc	iy
-BB14_3:
+BB15_3:
 	lea	hl, iy
 	pop	ix
 	ret
@@ -2844,34 +3275,37 @@ BB14_3:
 	section	.text,"ax",@progbits
 	public	_clearNodeLine
 _clearNodeLine:
-	ld	hl, -9
+	ld	hl, -12
 	call	__frameset
 	ld	hl, (ix + 6)
 	ld	hl, (hl)
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	z, BB15_11
+	jp	z, BB16_15
 	ex	de, hl
-	ld	iy, 0
-BB15_2:
+	ld	bc, 0
+	push	bc
+	pop	iy
+BB16_2:
 	lea	hl, iy
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
 	ld	hl, (ix + 6)
-	jr	z, BB15_4
+	jr	z, BB16_4
 	lea	hl, iy + 12
-BB15_4:
+BB16_4:
 	ld	(ix - 3), hl
+	ld	(ix - 6), iy
+BB16_5:
 	push	de
 	pop	iy
-BB15_5:
 	lea	hl, iy
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	z, BB15_8
+	jr	z, BB16_10
 	ld	hl, (iy + 6)
 	push	hl
 	pop	de
@@ -2881,22 +3315,39 @@ BB15_5:
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	nz, BB15_2
+	jr	nz, BB16_2
 	ld	hl, (ix - 3)
+	ld	(ix - 9), de
 	ld	(hl), de
+	ld	de, (_tail)
+	lea	hl, iy
+	or	a, a
+	sbc	hl, de
+	jr	nz, BB16_9
+	ld	hl, (ix - 6)
+	ld	(_tail), hl
+BB16_9:
 	ld	hl, (iy)
 	push	hl
-	ld	(ix - 9), iy
-	ld	(ix - 6), de
+	ld	(ix - 12), iy
 	call	_free
 	pop	hl
-	ld	hl, (ix - 9)
+	ld	hl, (ix - 12)
 	push	hl
 	call	_free
 	pop	hl
-	ld	iy, (ix - 6)
-	jr	BB15_5
-BB15_8:
+	ld	de, (ix - 9)
+	ld	bc, 0
+	jr	BB16_5
+BB16_10:
+	ld	hl, (ix + 6)
+	ld	hl, (hl)
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	nz, BB16_12
+	ld	(_tail), bc
+BB16_12:
 	call	_randomWord
 	push	hl
 	call	_newNode
@@ -2908,7 +3359,7 @@ BB15_8:
 	pop	hl
 	pop	hl
 	or	a, a
-	jr	z, BB15_8
+	jr	z, BB16_12
 	ld	hl, (ix + 6)
 	ld	hl, (hl)
 	ld	de, 0
@@ -2940,10 +3391,10 @@ BB15_8:
 	or	a, a
 	sbc	hl, bc
 	call	pe, __setflag
-	jp	m, BB15_11
+	jp	m, BB16_15
 	dec	de
 	ld	(_selectionLine), de
-BB15_11:
+BB16_15:
 	ld	sp, ix
 	pop	ix
 	ret
@@ -2955,26 +3406,26 @@ _lineColMax:
 	call	__frameset0
 	ld	iy, (ix + 6)
 	ld	de, 0
-BB16_1:
+BB17_1:
 	lea	hl, iy
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	z, BB16_5
+	jr	z, BB17_5
 	ld	hl, (iy + 6)
 	ld	bc, (ix + 9)
 	or	a, a
 	sbc	hl, bc
-	jr	nz, BB16_4
+	jr	nz, BB17_4
 	ld	bc, (iy + 3)
 	ex	de, hl
 	inc	hl
 	add	hl, bc
 	ex	de, hl
-BB16_4:
+BB17_4:
 	ld	iy, (iy + 12)
-	jr	BB16_1
-BB16_5:
+	jr	BB17_1
+BB17_5:
 	dec	de
 	ld	bc, 3
 	ld	hl, (ix + 9)
@@ -3004,12 +3455,12 @@ _printNodes:
 	call	_gfx_SetTextFGColor
 	ld	iy, (ix + 6)
 	pop	hl
-BB17_1:
+BB18_1:
 	lea	hl, iy
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	z, BB17_3
+	jr	z, BB18_3
 	ld	hl, (iy)
 	ld	(ix - 6), hl
 	ld	hl, (iy + 9)
@@ -3035,8 +3486,8 @@ BB17_1:
 	pop	hl
 	pop	hl
 	ld	iy, (iy + 12)
-	jr	BB17_1
-BB17_3:
+	jr	BB18_1
+BB18_3:
 	ld	sp, ix
 	pop	ix
 	ret
@@ -3045,57 +3496,102 @@ BB17_3:
 	section	.text,"ax",@progbits
 	public	_printChar
 _printChar:
-	ld	hl, -26
+	ld	hl, -23
 	call	__frameset
-	ld	de, (ix + 6)
+	ld	bc, (ix + 6)
 	ld	hl, _selectionCol
-	ld	(ix - 17), hl
-	ld	hl, 1
-	ld	(ix - 8), hl
-	dec	hl
-	lea	bc, ix - 2
-	ld	(ix - 20), bc
-	ld	bc, (_selectionLine)
-	ld	(ix - 14), bc
-	ld	bc, (_selectionCol)
-	ld	(ix - 23), bc
-	push	de
+	ld	(ix - 14), hl
+	or	a, a
+	sbc	hl, hl
+	lea	de, ix - 2
+	ld	(ix - 17), de
+	ld	de, (_selectionLine)
+	ld	(ix - 11), de
+	ld	de, (_selectionCol)
+	ld	(ix - 20), de
+	push	bc
 	pop	iy
-	ld	(ix - 11), hl
-	ld	(ix - 26), de
-BB18_1:
+	ld	(ix - 8), hl
+	ld	(ix - 23), bc
+	ld	bc, (ix - 20)
+BB19_1:
 	lea	hl, iy
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	z, BB18_6
+	jp	z, BB19_10
 	ld	hl, (iy + 6)
-	ld	bc, (ix - 14)
+	ld	de, (ix - 11)
 	or	a, a
-	sbc	hl, bc
-	jr	nz, BB18_5
+	sbc	hl, de
+	jr	nz, BB19_5
 	ld	(ix - 5), iy
 	ld	iy, (iy + 3)
 	inc	iy
 	lea	hl, iy
-	ld	de, (ix - 11)
+	ld	de, (ix - 8)
 	add	hl, de
 	ex	de, hl
-	ld	bc, (ix - 23)
 	push	bc
 	pop	hl
 	or	a, a
 	sbc	hl, de
 	call	pe, __setflag
-	jp	m, BB18_15
-	ld	(ix - 11), de
+	ld	(ix - 8), de
+	jp	m, BB19_6
 	ld	iy, (ix - 5)
-BB18_5:
+BB19_5:
 	ld	iy, (iy + 12)
-	jr	BB18_1
-BB18_6:
-	ld	bc, (ix - 11)
-BB18_7:
+	jr	BB19_1
+BB19_6:
+	ld	hl, (ix - 5)
+	ld	hl, (hl)
+	ld	(ix - 11), hl
+	add	iy, bc
+	lea	hl, iy
+	or	a, a
+	sbc	hl, de
+	push	bc
+	pop	de
+	push	hl
+	pop	bc
+	ld	hl, (ix - 11)
+	add	hl, bc
+	ld	a, (hl)
+	ld	(ix - 2), a
+	ld	(ix - 1), 0
+	ld	iy, (ix - 5)
+	ld	bc, (iy + 9)
+	ex	de, hl
+	or	a, a
+	sbc	hl, bc
+	jr	nz, BB19_10
+	ld	hl, _.str.61
+	push	hl
+	ld	hl, (ix + 12)
+	push	hl
+	call	_strcmp
+	pop	de
+	pop	de
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	nz, BB19_9
+	ld	bc, (ix - 8)
+	ld	iy, (ix - 5)
+	jr	BB19_11
+BB19_9:
+	ld	hl, (_wordsTyped)
+	inc	hl
+	ld	(_wordsTyped), hl
+	ld	iy, (ix - 5)
+	ld	de, (iy + 3)
+	ld	hl, (_charactersTotal)
+	add	hl, de
+	ld	(_charactersTotal), hl
+BB19_10:
+	ld	bc, (ix - 8)
+BB19_11:
 	ld	hl, (_selectionCol)
 	call	__inot
 	push	hl
@@ -3108,8 +3604,8 @@ BB18_7:
 	ld	de, (iy + 3)
 	or	a, a
 	sbc	hl, de
-	jr	nz, BB18_9
-	ld	hl, _.str.51
+	jr	nz, BB19_14
+	ld	hl, _.str.61
 	push	hl
 	ld	hl, (ix + 12)
 	push	hl
@@ -3119,8 +3615,10 @@ BB18_7:
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	z, BB18_45
-BB18_9:
+	jr	nz, BB19_14
+	ld	hl, 1
+	jp	BB19_47
+BB19_14:
 	ld	hl, (ix + 9)
 	ld	l, (hl)
 	push	hl
@@ -3136,7 +3634,7 @@ BB18_9:
 	ld	(ix - 8), hl
 	push	hl
 	pop	bc
-BB18_10:
+BB19_15:
 	ld	hl, (_selectionCol)
 	ld	iy, (ix - 5)
 	ld	de, (iy + 9)
@@ -3151,22 +3649,22 @@ BB18_10:
 	or	a, a
 	sbc	hl, de
 	call	pe, __setflag
-	jp	p, BB18_12
+	jp	p, BB19_17
 	ld	hl, (ix - 5)
 	ld	hl, (hl)
 	add	hl, bc
 	ld	l, (hl)
 	push	hl
-	ld	(ix - 14), bc
+	ld	(ix - 20), bc
 	call	_gfx_GetCharWidth
-	ld	bc, (ix - 14)
+	ld	bc, (ix - 20)
 	pop	de
 	ld	de, (ix - 8)
 	add	hl, de
 	inc	bc
 	ld	(ix - 8), hl
-	jr	BB18_10
-BB18_12:
+	jr	BB19_15
+BB19_17:
 	ld	c, 3
 	ex	de, hl
 	call	__ishl
@@ -3181,8 +3679,8 @@ BB18_12:
 	pop	de
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB18_20
-	ld	hl, _.str.51
+	jr	nz, BB19_21
+	ld	hl, _.str.61
 	push	hl
 	ld	hl, (ix + 12)
 	push	hl
@@ -3192,7 +3690,7 @@ BB18_12:
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB18_19
+	jr	nz, BB19_20
 	ld	hl, (ix + 9)
 	ld	l, (hl)
 	push	hl
@@ -3215,60 +3713,20 @@ BB18_12:
 	add	hl, bc
 	push	hl
 	push	de
-	ld	hl, _.str.1.52
-	jp	BB18_38
-BB18_15:
-	ld	hl, (ix - 5)
-	ld	hl, (hl)
-	ld	(ix - 11), hl
-	add	iy, bc
-	lea	hl, iy
-	or	a, a
-	sbc	hl, de
-	push	hl
-	pop	bc
-	ld	hl, (ix - 11)
-	add	hl, bc
-	ld	a, (hl)
-	ld	(ix - 2), a
-	ld	(ix - 1), 0
-	ld	iy, (ix - 5)
-	ld	bc, (iy + 9)
-	ld	hl, (ix - 23)
-	or	a, a
-	sbc	hl, bc
-	jp	nz, BB18_46
-	ld	(ix - 11), de
-	ld	hl, _.str.51
-	push	hl
-	ld	hl, (ix + 12)
-	push	hl
-	call	_strcmp
-	pop	de
-	pop	de
-	add	hl, bc
-	or	a, a
-	sbc	hl, bc
-	jr	z, BB18_18
-	ld	hl, (_wordsTyped)
-	inc	hl
-	ld	(_wordsTyped), hl
-BB18_18:
-	ld	bc, (ix - 11)
-	ld	iy, (ix - 5)
-	jp	BB18_7
-BB18_19:
+	ld	hl, _.str.1.62
+	jp	BB19_40
+BB19_20:
 	ld	iy, (_selectionCol)
 	lea	bc, iy
 	inc	bc
 	ld	de, (ix - 11)
-BB18_20:
+BB19_21:
 	push	de
 	pop	hl
 	or	a, a
 	sbc	hl, bc
-	jr	nz, BB18_23
-	ld	hl, _.str.51
+	jr	nz, BB19_24
+	ld	hl, _.str.61
 	push	hl
 	ld	hl, (ix + 12)
 	push	hl
@@ -3278,10 +3736,10 @@ BB18_20:
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB18_37
+	jp	nz, BB19_39
 	ld	iy, (_selectionCol)
 	ld	de, (ix - 11)
-BB18_23:
+BB19_24:
 	lea	hl, iy
 	call	__inot
 	push	hl
@@ -3293,8 +3751,8 @@ BB18_23:
 	sbc	hl, de
 	call	pe, __setflag
 	ld	bc, (ix + 12)
-	jp	m, BB18_31
-	ld	hl, _.str.51
+	jp	m, BB19_32
+	ld	hl, _.str.61
 	push	hl
 	push	bc
 	call	_strcmp
@@ -3304,7 +3762,9 @@ BB18_23:
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB18_31
+	jp	nz, BB19_32
+	ld	hl, 1
+	ld	(_spaceJumped), hl
 	ld	iy, (ix + 9)
 	ld	l, (iy + 2)
 	push	hl
@@ -3327,7 +3787,7 @@ BB18_23:
 	add	hl, bc
 	push	hl
 	push	de
-	ld	hl, (ix - 20)
+	ld	hl, (ix - 17)
 	push	hl
 	call	_gfx_PrintStringXY
 	pop	hl
@@ -3336,41 +3796,41 @@ BB18_23:
 	ld	bc, (_selectionLine)
 	ld	hl, (_selectionCol)
 	ld	(ix - 5), hl
-BB18_26:
-	ld	iy, (ix - 26)
+BB19_27:
+	ld	iy, (ix - 23)
 	lea	hl, iy
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	z, BB18_39
+	jp	z, BB19_41
 	ld	de, (iy + 6)
 	push	bc
 	pop	hl
 	or	a, a
 	sbc	hl, de
-	jr	nz, BB18_29
+	jr	nz, BB19_30
 	ld	de, (iy + 9)
 	ld	hl, (ix - 5)
 	or	a, a
 	sbc	hl, de
 	call	pe, __setflag
-	jp	m, BB18_47
-	jr	BB18_30
-BB18_29:
+	jp	m, BB19_48
+	jr	BB19_31
+BB19_30:
 	push	bc
 	pop	hl
 	ld	(ix - 8), de
 	or	a, a
 	sbc	hl, de
 	call	pe, __setflag
-	jp	m, BB18_48
-BB18_30:
+	jp	m, BB19_49
+BB19_31:
 	ld	iy, (iy + 12)
-	ld	(ix - 26), iy
-	jr	BB18_26
-BB18_31:
+	ld	(ix - 23), iy
+	jr	BB19_27
+BB19_32:
 	push	bc
-	ld	hl, (ix - 20)
+	ld	hl, (ix - 17)
 	push	hl
 	call	_strcmp
 	pop	de
@@ -3378,13 +3838,18 @@ BB18_31:
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	z, BB18_33
+	jr	nz, BB19_34
+	ld	hl, (_charactersCorrect)
+	inc	hl
+	ld	(_charactersCorrect), hl
+	jr	BB19_35
+BB19_34:
 	ld	iy, (ix + 9)
 	ld	l, (iy + 4)
 	push	hl
 	call	_gfx_SetTextFGColor
 	pop	hl
-BB18_33:
+BB19_35:
 	ld	hl, (_selectionCol)
 	ld	c, 3
 	call	__ishl
@@ -3402,7 +3867,7 @@ BB18_33:
 	add	hl, bc
 	push	hl
 	push	de
-	ld	hl, (ix - 20)
+	ld	hl, (ix - 17)
 	push	hl
 	call	_gfx_PrintStringXY
 	pop	hl
@@ -3414,7 +3879,7 @@ BB18_33:
 	push	hl
 	pop	bc
 	ld	iy, (ix - 5)
-BB18_34:
+BB19_36:
 	ld	hl, (_selectionCol)
 	ld	de, (iy + 9)
 	or	a, a
@@ -3424,7 +3889,7 @@ BB18_34:
 	or	a, a
 	sbc	hl, bc
 	call	pe, __setflag
-	jp	m, BB18_36
+	jp	m, BB19_38
 	ld	hl, (iy)
 	add	hl, bc
 	ld	l, (hl)
@@ -3438,8 +3903,8 @@ BB18_34:
 	add	hl, de
 	inc	bc
 	ld	(ix - 8), hl
-	jr	BB18_34
-BB18_36:
+	jr	BB19_36
+BB19_38:
 	ld	c, 3
 	ex	de, hl
 	call	__ishl
@@ -3451,8 +3916,8 @@ BB18_36:
 	sbc	hl, bc
 	add	hl, de
 	ld	(_cursorShift), hl
-	jr	BB18_39
-BB18_37:
+	jr	BB19_41
+BB19_39:
 	ld	iy, (ix + 9)
 	ld	l, (iy + 6)
 	push	hl
@@ -3476,16 +3941,16 @@ BB18_37:
 	push	hl
 	push	de
 	ld	hl, (ix + 12)
-BB18_38:
+BB19_40:
 	push	hl
 	call	_gfx_PrintStringXY
 	pop	hl
 	pop	hl
 	pop	hl
-BB18_39:
+BB19_41:
 	ld	iy, (_selectionLine)
 	ld	de, (_selectionCol)
-BB18_40:
+BB19_42:
 	ld	bc, 3
 	lea	hl, iy
 	call	__imulu
@@ -3499,24 +3964,24 @@ BB18_40:
 	or	a, a
 	sbc	hl, bc
 	call	pe, __setflag
-	jp	m, BB18_43
+	jp	m, BB19_45
 	ld	de, 2
 	lea	hl, iy
 	or	a, a
 	sbc	hl, de
 	call	pe, __setflag
-	jp	p, BB18_44
+	jp	p, BB19_46
 	or	a, a
 	sbc	hl, hl
 	ld	(_selectionCol), hl
 	lea	de, iy
 	ld	hl, _selectionLine
-	ld	(ix - 17), hl
-BB18_43:
+	ld	(ix - 14), hl
+BB19_45:
 	inc	de
-	ld	hl, (ix - 17)
+	ld	hl, (ix - 14)
 	ld	(hl), de
-BB18_44:
+BB19_46:
 	ld	iy, (ix + 9)
 	ld	l, (iy + 1)
 	push	hl
@@ -3552,28 +4017,22 @@ BB18_44:
 	sbc	hl, hl
 	ld	(_nonMonoShift), hl
 	ld	(_cursorShift), hl
-	ld	(ix - 8), hl
-BB18_45:
-	ld	hl, (ix - 8)
+BB19_47:
 	ld	sp, ix
 	pop	ix
 	ret
-BB18_46:
-	push	de
-	pop	bc
-	jp	BB18_7
-BB18_47:
+BB19_48:
 	push	bc
 	pop	iy
-	jr	BB18_49
-BB18_48:
+	jr	BB19_50
+BB19_49:
 	ld	de, (iy + 9)
 	ld	iy, (ix - 8)
-BB18_49:
+BB19_50:
 	ld	(_selectionLine), iy
 	dec	de
 	ld	(_selectionCol), de
-	jp	BB18_40
+	jp	BB19_42
 	section	.text,"ax",@progbits
 
 	section	.text,"ax",@progbits
@@ -3590,12 +4049,12 @@ _freeAllNodes:
 	call	__frameset
 	ld	hl, (ix + 6)
 	ld	iy, (hl)
-BB20_1:
+BB21_1:
 	lea	hl, iy
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	z, BB20_3
+	jr	z, BB21_3
 	ld	hl, (iy + 12)
 	ld	(ix - 3), hl
 	ld	hl, (iy)
@@ -3608,11 +4067,12 @@ BB20_1:
 	call	_free
 	pop	hl
 	ld	iy, (ix - 3)
-	jr	BB20_1
-BB20_3:
+	jr	BB21_1
+BB21_3:
 	ld	hl, (ix + 6)
 	ld	de, 0
 	ld	(hl), de
+	ld	(_tail), de
 	or	a, a
 	sbc	hl, hl
 	ld	(_selectionLine), hl
@@ -3628,21 +4088,181 @@ BB20_3:
 	section	.text,"ax",@progbits
 	public	_getWordsTyped
 _getWordsTyped:
-	ld	iy, 0
-	ld	de, (_wordsTyped)
+	ld	hl, (_wordsTyped)
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	public	_setWordLimit
+_setWordLimit:
+	call	__frameset0
+	ld	hl, (ix + 6)
+	ld	(_wordLimit), hl
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	public	_resetWordsGenerated
+_resetWordsGenerated:
+	or	a, a
+	sbc	hl, hl
+	ld	(_wordsGenerated), hl
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	public	_finishedPrinting
+_finishedPrinting:
+	ld	bc, 2
+	ld	de, (_wordLimit)
+	ld	hl, (_wordsGenerated)
+	add	hl, bc
+	push	hl
+	pop	iy
+	ld	bc, -1
+	push	de
+	pop	hl
+	or	a, a
+	sbc	hl, bc
+	ld	b, 0
+	ld	a, c
+	jr	nz, BB25_2
+	ld	a, b
+BB25_2:
+	ex	de, hl
+	lea	de, iy
+	or	a, a
+	sbc	hl, de
+	call	pe, __setflag
+	jp	m, BB25_4
+	ld	c, b
+BB25_4:
+	and	a, c
+	ld	l, a
 	ld	bc, 1
+	call	__iand
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	public	_finishedTyping
+_finishedTyping:
+	ld	hl, -3
+	call	__frameset
+	ld	iy, (_tail)
+	ld	de, (iy + 9)
+	ld	hl, (iy + 3)
+	ld	(ix - 3), de
+	add	hl, de
+	push	hl
+	pop	bc
+	ld	de, (_selectionCol)
 	push	de
 	pop	hl
 	or	a, a
 	sbc	hl, bc
 	call	pe, __setflag
-	jp	p, BB21_2
-	lea	de, iy
-	jr	BB21_3
-BB21_2:
-	dec	de
-BB21_3:
-	ex	de, hl
+	jp	p, BB26_3
+	ld	bc, (_spaceJumped)
+	ld	hl, (ix - 3)
+	or	a, a
+	sbc	hl, de
+	call	pe, __setflag
+	jp	p, BB26_5
+	push	bc
+	pop	hl
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	z, BB26_5
+BB26_3:
+	ld	hl, (iy + 6)
+	ld	de, (_selectionLine)
+	or	a, a
+	sbc	hl, de
+	jr	nz, BB26_5
+	call	_finishedPrinting
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	nz, BB26_7
+BB26_5:
+	or	a, a
+	sbc	hl, hl
+	ld	(_spaceJumped), hl
+BB26_6:
+	ld	sp, ix
+	pop	ix
+	ret
+BB26_7:
+	ld	hl, 1
+	jr	BB26_6
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	public	_getAccuracy
+_getAccuracy:
+	ld	hl, -6
+	call	__frameset
+	ld	bc, -1
+	ld	de, (_charactersTotal)
+	push	de
+	pop	hl
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jr	z, BB27_2
+	ld	bc, (_charactersCorrect)
+	push	bc
+	pop	hl
+	ld	(ix - 3), de
+	push	bc
+	pop	iy
+	add	iy, iy
+	sbc	hl, hl
+	ld	a, l
+	call	__ltof
+	ld	hl, -3670016
+	ld	e, 66
+	call	__fmul
+	ld	(ix - 6), bc
+	ld	d, a
+	ld	hl, (ix - 3)
+	push	hl
+	pop	iy
+	push	hl
+	pop	bc
+	add	iy, iy
+	sbc	hl, hl
+	ld	a, l
+	call	__ltof
+	push	bc
+	pop	hl
+	ld	e, a
+	ld	bc, (ix - 6)
+	ld	a, d
+	call	__fdiv
+	call	__ftol
+BB27_2:
+	push	bc
+	pop	hl
+	ld	sp, ix
+	pop	ix
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	public	_getCorrect
+_getCorrect:
+	ld	hl, (_charactersCorrect)
+	ret
+	section	.text,"ax",@progbits
+
+	section	.text,"ax",@progbits
+	public	_getTotal
+_getTotal:
+	ld	hl, (_charactersTotal)
 	ret
 	section	.text,"ax",@progbits
 
@@ -3668,6 +4288,7 @@ _theme:
 	db	0, ""
 	db	"	", 10, "", 13
 	db	""
+	db	"", 26, ""
 
 	section	.rodata,"a",@progbits
 	private	_.str
@@ -3684,143 +4305,148 @@ _.str.1:
 _.str.2:
 	db	"Terminal", 0
 
+	section	.rodata,"a",@progbits
+	private	_.str.3
+_.str.3:
+	db	"Discord", 0
+
 	section	.data,"aw",@progbits
 	public	_themeName
 _themeName:
 	dl	_.str
 	dl	_.str.1
 	dl	_.str.2
-
-	section	.rodata,"a",@progbits
-	private	_.str.4
-_.str.4:
-	db	"b", 0
+	dl	_.str.3
 
 	section	.rodata,"a",@progbits
 	private	_.str.5
 _.str.5:
-	db	"c", 0
+	db	"b", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.6
 _.str.6:
-	db	"d", 0
+	db	"c", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.7
 _.str.7:
-	db	"e", 0
+	db	"d", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.8
 _.str.8:
-	db	"f", 0
+	db	"e", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.9
 _.str.9:
-	db	"g", 0
+	db	"f", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.10
 _.str.10:
-	db	"h", 0
+	db	"g", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.11
 _.str.11:
-	db	"i", 0
+	db	"h", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.12
 _.str.12:
-	db	"j", 0
+	db	"i", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.13
 _.str.13:
-	db	"k", 0
+	db	"j", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.14
 _.str.14:
-	db	"l", 0
+	db	"k", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.15
 _.str.15:
-	db	"m", 0
+	db	"l", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.16
 _.str.16:
-	db	"n", 0
+	db	"m", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.17
 _.str.17:
-	db	"o", 0
+	db	"n", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.18
 _.str.18:
-	db	"p", 0
+	db	"o", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.19
 _.str.19:
-	db	"q", 0
+	db	"p", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.20
 _.str.20:
-	db	"r", 0
+	db	"q", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.21
 _.str.21:
-	db	"s", 0
+	db	"r", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.22
 _.str.22:
-	db	"t", 0
+	db	"s", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.23
 _.str.23:
-	db	"u", 0
+	db	"t", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.24
 _.str.24:
-	db	"v", 0
+	db	"u", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.25
 _.str.25:
-	db	"w", 0
+	db	"v", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.26
 _.str.26:
-	db	"x", 0
+	db	"w", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.27
 _.str.27:
-	db	"y", 0
+	db	"x", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.28
 _.str.28:
+	db	"y", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.29
+_.str.29:
 	db	"z", 0
 
 	section	.data,"aw",@progbits
 	public	_keyCharacter
 _keyCharacter:
-	dl	_.str.14.71
-	dl	_.str.4
+	dl	_.str.14.97
 	dl	_.str.5
 	dl	_.str.6
 	dl	_.str.7
@@ -3845,52 +4471,52 @@ _keyCharacter:
 	dl	_.str.26
 	dl	_.str.27
 	dl	_.str.28
-	dl	_.str.51
-
-	section	.rodata,"a",@progbits
-	private	_.str.30
-_.str.30:
-	db	"15", 0
+	dl	_.str.29
+	dl	_.str.61
 
 	section	.rodata,"a",@progbits
 	private	_.str.31
 _.str.31:
-	db	"30", 0
+	db	"15", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.32
 _.str.32:
-	db	"60", 0
+	db	"30", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.33
 _.str.33:
-	db	"120", 0
+	db	"60", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.34
 _.str.34:
-	db	"10", 0
+	db	"120", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.35
 _.str.35:
-	db	"25", 0
+	db	"10", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.36
 _.str.36:
-	db	"50", 0
+	db	"25", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.37
 _.str.37:
+	db	"50", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.38
+_.str.38:
 	db	"100", 0
 
 	section	.data,"aw",@progbits
 	public	_tabSetting
 _tabSetting:
-	dl	_.str.30
 	dl	_.str.31
 	dl	_.str.32
 	dl	_.str.33
@@ -3898,6 +4524,7 @@ _tabSetting:
 	dl	_.str.35
 	dl	_.str.36
 	dl	_.str.37
+	dl	_.str.38
 
 	section	.data,"aw",@progbits
 	public	_tabSettingValue
@@ -3920,14 +4547,14 @@ _tabSelection:
 	dl	0
 
 	section	.rodata,"a",@progbits
-	private	_.str.38
-_.str.38:
+	private	_.str.39
+_.str.39:
 	db	"CEType", 0
 
 	section	.data,"aw",@progbits
 	public	_appvar
 _appvar:
-	dl	_.str.38
+	dl	_.str.39
 
 	section	.data,"aw",@progbits
 	public	_cursor
@@ -3960,24 +4587,34 @@ _difference:
 _themeLabelVisible:
 	rb	3
 
-	section	.rodata,"a",@progbits
-	private	_.str.39
-_.str.39:
-	db	"timed", 0
+	section	.bss,"aw",@nobits
+	public	_head
+_head:
+	rb	3
+
+	section	.bss,"aw",@nobits
+	public	_regenCount
+_regenCount:
+	rb	3
 
 	section	.rodata,"a",@progbits
 	private	_.str.40
 _.str.40:
-	db	"words", 0
+	db	"timed", 0
 
 	section	.rodata,"a",@progbits
-	private	_.str.42
-_.str.42:
-	db	"%d", 0
+	private	_.str.41
+_.str.41:
+	db	"words", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.43
 _.str.43:
+	db	"%d", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.44
+_.str.44:
 	db	"%d/%d", 0
 
 	section	.rodata,"a",@progbits
@@ -4036,19 +4673,64 @@ _elapsed:
 	rb	4
 
 	section	.rodata,"a",@progbits
-	private	_.str.44
-_.str.44:
-	db	"v0.0", 0
-
-	section	.rodata,"a",@progbits
 	private	_.str.45
 _.str.45:
-	db	"Type", 0
+	db	"v1.0", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.46
 _.str.46:
+	db	"Type", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.47
+_.str.47:
 	db	"CE", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.48
+_.str.48:
+	db	"wpm", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.49
+_.str.49:
+	db	"acc", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.50
+_.str.50:
+	db	"test type", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.51
+_.str.51:
+	db	"charcters", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.53
+_.str.53:
+	db	"%d%%", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.54
+_.str.54:
+	db	"timed %s", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.55
+_.str.55:
+	db	"words %s", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.56
+_.str.56:
+	db	"%ss", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.57
+_.str.57:
+	db	"%ds", 0
 
 	section	.bss,"aw",@nobits
 	public	_var
@@ -4056,13 +4738,13 @@ _var:
 	rb	1
 
 	section	.rodata,"a",@progbits
-	private	_.str.47
-_.str.47:
+	private	_.str.58
+_.str.58:
 	db	"Failed write", 0
 
 	section	.rodata,"a",@progbits
-	private	_.str.48
-_.str.48:
+	private	_.str.59
+_.str.59:
 	db	"Failed readback", 0
 
 	section	.data,"aw",@progbits
@@ -4089,15 +4771,17 @@ _themePalette:
 	dl	20579
 	dl	2114
 	dl	46179
+	dl	39111
+	dl	44443
+	dl	11628
+	dl	61308
+	dl	25962
+	dl	38054
+	dl	25962
 
 	section	.rodata,"a",@progbits
-	private	_.str.49
-_.str.49:
-	db	"WPM: %d", 10, 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.50
-_.str.50:
+	private	_.str.60
+_.str.60:
 	db	"Failed save", 0
 
 	section	.bss,"aw",@nobits
@@ -4130,324 +4814,354 @@ _cursorShift:
 _wordsTyped:
 	rb	3
 
-	section	.rodata,"a",@progbits
-	private	_.str.51
-_.str.51:
-	db	" ", 0
+	section	.bss,"aw",@nobits
+	public	_wordsGenerated
+_wordsGenerated:
+	rb	3
 
-	section	.rodata,"a",@progbits
-	private	_.str.1.52
-_.str.1.52:
-	db	"0", 0
+	section	.data,"aw",@progbits
+	public	_wordLimit
+_wordLimit:
+	dl	16777215
 
-	section	.rodata,"a",@progbits
-	private	_.str.57
-_.str.57:
-	db	"time", 0
+	section	.bss,"aw",@nobits
+	public	_spaceJumped
+_spaceJumped:
+	rb	3
 
-	section	.rodata,"a",@progbits
-	private	_.str.1.58
-_.str.1.58:
-	db	"be", 0
+	section	.bss,"aw",@nobits
+	public	_charactersCorrect
+_charactersCorrect:
+	rb	3
 
-	section	.rodata,"a",@progbits
-	private	_.str.2.59
-_.str.2.59:
-	db	"good", 0
+	section	.bss,"aw",@nobits
+	public	_charactersTotal
+_charactersTotal:
+	rb	3
 
-	section	.rodata,"a",@progbits
-	private	_.str.3.60
-_.str.3.60:
-	db	"to", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.4.61
-_.str.4.61:
-	db	"the", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.5.62
-_.str.5.62:
-	db	"person", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.6.63
-_.str.6.63:
-	db	"have", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.7.64
-_.str.7.64:
-	db	"new", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.8.65
-_.str.8.65:
-	db	"of", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.9.66
-_.str.9.66:
-	db	"and", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.10.67
-_.str.10.67:
-	db	"year", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.11.68
-_.str.11.68:
-	db	"do", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.12.69
-_.str.12.69:
-	db	"first", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.13.70
-_.str.13.70:
-	db	"in", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.14.71
-_.str.14.71:
-	db	"a", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.15.72
-_.str.15.72:
-	db	"way", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.16.73
-_.str.16.73:
-	db	"say", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.17.74
-_.str.17.74:
-	db	"last", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.18.75
-_.str.18.75:
-	db	"for", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.19.76
-_.str.19.76:
-	db	"that", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.20.77
-_.str.20.77:
-	db	"day", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.21.78
-_.str.21.78:
-	db	"get", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.22.79
-_.str.22.79:
-	db	"long", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.23.80
-_.str.23.80:
-	db	"on", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.24.81
-_.str.24.81:
-	db	"thing", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.25.82
-_.str.25.82:
-	db	"make", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.26.83
-_.str.26.83:
-	db	"great", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.27.84
-_.str.27.84:
-	db	"with", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.28.85
-_.str.28.85:
-	db	"it", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.29.86
-_.str.29.86:
-	db	"man", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.30.87
-_.str.30.87:
-	db	"go", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.31.88
-_.str.31.88:
-	db	"little", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.32.89
-_.str.32.89:
-	db	"at", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.33.90
-_.str.33.90:
-	db	"not", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.34.91
-_.str.34.91:
-	db	"world", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.35.92
-_.str.35.92:
-	db	"know", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.36.93
-_.str.36.93:
-	db	"own", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.37.94
-_.str.37.94:
-	db	"by", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.38.95
-_.str.38.95:
-	db	"he", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.39.96
-_.str.39.96:
-	db	"life", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.40.97
-_.str.40.97:
-	db	"take", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.41.98
-_.str.41.98:
-	db	"other", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.42.99
-_.str.42.99:
-	db	"from", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.43.100
-_.str.43.100:
-	db	"as", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.44.101
-_.str.44.101:
-	db	"hand", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.45.102
-_.str.45.102:
-	db	"see", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.46.103
-_.str.46.103:
-	db	"old", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.47.104
-_.str.47.104:
-	db	"up", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.48.105
-_.str.48.105:
-	db	"you", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.49.106
-_.str.49.106:
-	db	"part", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.50.107
-_.str.50.107:
-	db	"come", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.51.108
-_.str.51.108:
-	db	"right", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.52
-_.str.52:
-	db	"about", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.53
-_.str.53:
-	db	"this", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.54
-_.str.54:
-	db	"child", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.55
-_.str.55:
-	db	"think", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.56
-_.str.56:
-	db	"big", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.57.109
-_.str.57.109:
-	db	"into", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.58
-_.str.58:
-	db	"but", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.59
-_.str.59:
-	db	"eye", 0
-
-	section	.rodata,"a",@progbits
-	private	_.str.60
-_.str.60:
-	db	"look", 0
+	section	.bss,"aw",@nobits
+	public	_tail
+_tail:
+	rb	3
 
 	section	.rodata,"a",@progbits
 	private	_.str.61
 _.str.61:
+	db	" ", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.1.62
+_.str.1.62:
+	db	"0", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.83
+_.str.83:
+	db	"time", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.1.84
+_.str.1.84:
+	db	"be", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.2.85
+_.str.2.85:
+	db	"good", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.3.86
+_.str.3.86:
+	db	"to", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.4.87
+_.str.4.87:
+	db	"the", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.5.88
+_.str.5.88:
+	db	"person", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.6.89
+_.str.6.89:
+	db	"have", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.7.90
+_.str.7.90:
+	db	"new", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.8.91
+_.str.8.91:
+	db	"of", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.9.92
+_.str.9.92:
+	db	"and", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.10.93
+_.str.10.93:
+	db	"year", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.11.94
+_.str.11.94:
+	db	"do", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.12.95
+_.str.12.95:
+	db	"first", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.13.96
+_.str.13.96:
+	db	"in", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.14.97
+_.str.14.97:
+	db	"a", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.15.98
+_.str.15.98:
+	db	"way", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.16.99
+_.str.16.99:
+	db	"say", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.17.100
+_.str.17.100:
+	db	"last", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.18.101
+_.str.18.101:
+	db	"for", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.19.102
+_.str.19.102:
+	db	"that", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.20.103
+_.str.20.103:
+	db	"day", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.21.104
+_.str.21.104:
+	db	"get", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.22.105
+_.str.22.105:
+	db	"long", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.23.106
+_.str.23.106:
+	db	"on", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.24.107
+_.str.24.107:
+	db	"thing", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.25.108
+_.str.25.108:
+	db	"make", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.26.109
+_.str.26.109:
+	db	"great", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.27.110
+_.str.27.110:
+	db	"with", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.28.111
+_.str.28.111:
+	db	"it", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.29.112
+_.str.29.112:
+	db	"man", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.30.113
+_.str.30.113:
+	db	"go", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.31.114
+_.str.31.114:
+	db	"little", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.32.115
+_.str.32.115:
+	db	"at", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.33.116
+_.str.33.116:
+	db	"not", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.34.117
+_.str.34.117:
+	db	"world", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.35.118
+_.str.35.118:
+	db	"know", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.36.119
+_.str.36.119:
+	db	"own", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.37.120
+_.str.37.120:
+	db	"by", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.38.121
+_.str.38.121:
+	db	"he", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.39.122
+_.str.39.122:
+	db	"life", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.40.123
+_.str.40.123:
+	db	"take", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.41.124
+_.str.41.124:
+	db	"other", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.42.125
+_.str.42.125:
+	db	"from", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.43.126
+_.str.43.126:
+	db	"as", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.44.127
+_.str.44.127:
+	db	"hand", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.45.128
+_.str.45.128:
+	db	"see", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.46.129
+_.str.46.129:
+	db	"old", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.47.130
+_.str.47.130:
+	db	"up", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.48.131
+_.str.48.131:
+	db	"you", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.49.132
+_.str.49.132:
+	db	"part", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.50.133
+_.str.50.133:
+	db	"come", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.51.134
+_.str.51.134:
+	db	"right", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.52.135
+_.str.52.135:
+	db	"about", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.53.136
+_.str.53.136:
+	db	"this", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.54.137
+_.str.54.137:
+	db	"child", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.55.138
+_.str.55.138:
+	db	"think", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.56.139
+_.str.56.139:
+	db	"big", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.57.140
+_.str.57.140:
+	db	"into", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.58.141
+_.str.58.141:
+	db	"but", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.59.142
+_.str.59.142:
+	db	"eye", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.60.143
+_.str.60.143:
+	db	"look", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.61.144
+_.str.61.144:
 	db	"high", 0
 
 	section	.rodata,"a",@progbits
@@ -4556,8 +5270,8 @@ _.str.82:
 	db	"tell", 0
 
 	section	.rodata,"a",@progbits
-	private	_.str.83
-_.str.83:
+	private	_.str.83.145
+_.str.83.145:
 	db	"early", 0
 
 	section	.rodata,"a",@progbits
@@ -5143,68 +5857,68 @@ _.str.199:
 	section	.data,"aw",@progbits
 	public	_wordList
 _wordList:
-	dl	_.str.57
-	dl	_.str.1.58
-	dl	_.str.2.59
-	dl	_.str.3.60
-	dl	_.str.4.61
-	dl	_.str.5.62
-	dl	_.str.6.63
-	dl	_.str.7.64
-	dl	_.str.8.65
-	dl	_.str.9.66
-	dl	_.str.10.67
-	dl	_.str.11.68
-	dl	_.str.12.69
-	dl	_.str.13.70
-	dl	_.str.14.71
-	dl	_.str.15.72
-	dl	_.str.16.73
-	dl	_.str.17.74
-	dl	_.str.18.75
-	dl	_.str.19.76
-	dl	_.str.20.77
-	dl	_.str.21.78
-	dl	_.str.22.79
-	dl	_.str.23.80
-	dl	_.str.24.81
-	dl	_.str.25.82
-	dl	_.str.26.83
-	dl	_.str.27.84
-	dl	_.str.28.85
-	dl	_.str.29.86
-	dl	_.str.30.87
-	dl	_.str.31.88
-	dl	_.str.32.89
-	dl	_.str.33.90
-	dl	_.str.34.91
-	dl	_.str.35.92
-	dl	_.str.36.93
-	dl	_.str.37.94
-	dl	_.str.38.95
-	dl	_.str.39.96
-	dl	_.str.40.97
-	dl	_.str.41.98
-	dl	_.str.42.99
-	dl	_.str.43.100
-	dl	_.str.44.101
-	dl	_.str.45.102
-	dl	_.str.46.103
-	dl	_.str.47.104
-	dl	_.str.48.105
-	dl	_.str.49.106
-	dl	_.str.50.107
-	dl	_.str.51.108
-	dl	_.str.52
-	dl	_.str.53
-	dl	_.str.54
-	dl	_.str.55
-	dl	_.str.56
-	dl	_.str.57.109
-	dl	_.str.58
-	dl	_.str.59
-	dl	_.str.60
-	dl	_.str.61
+	dl	_.str.83
+	dl	_.str.1.84
+	dl	_.str.2.85
+	dl	_.str.3.86
+	dl	_.str.4.87
+	dl	_.str.5.88
+	dl	_.str.6.89
+	dl	_.str.7.90
+	dl	_.str.8.91
+	dl	_.str.9.92
+	dl	_.str.10.93
+	dl	_.str.11.94
+	dl	_.str.12.95
+	dl	_.str.13.96
+	dl	_.str.14.97
+	dl	_.str.15.98
+	dl	_.str.16.99
+	dl	_.str.17.100
+	dl	_.str.18.101
+	dl	_.str.19.102
+	dl	_.str.20.103
+	dl	_.str.21.104
+	dl	_.str.22.105
+	dl	_.str.23.106
+	dl	_.str.24.107
+	dl	_.str.25.108
+	dl	_.str.26.109
+	dl	_.str.27.110
+	dl	_.str.28.111
+	dl	_.str.29.112
+	dl	_.str.30.113
+	dl	_.str.31.114
+	dl	_.str.32.115
+	dl	_.str.33.116
+	dl	_.str.34.117
+	dl	_.str.35.118
+	dl	_.str.36.119
+	dl	_.str.37.120
+	dl	_.str.38.121
+	dl	_.str.39.122
+	dl	_.str.40.123
+	dl	_.str.41.124
+	dl	_.str.42.125
+	dl	_.str.43.126
+	dl	_.str.44.127
+	dl	_.str.45.128
+	dl	_.str.46.129
+	dl	_.str.47.130
+	dl	_.str.48.131
+	dl	_.str.49.132
+	dl	_.str.50.133
+	dl	_.str.51.134
+	dl	_.str.52.135
+	dl	_.str.53.136
+	dl	_.str.54.137
+	dl	_.str.55.138
+	dl	_.str.56.139
+	dl	_.str.57.140
+	dl	_.str.58.141
+	dl	_.str.59.142
+	dl	_.str.60.143
+	dl	_.str.61.144
 	dl	_.str.62
 	dl	_.str.63
 	dl	_.str.64
@@ -5226,7 +5940,7 @@ _wordList:
 	dl	_.str.80
 	dl	_.str.81
 	dl	_.str.82
-	dl	_.str.83
+	dl	_.str.83.145
 	dl	_.str.84
 	dl	_.str.85
 	dl	_.str.86
@@ -5388,7 +6102,7 @@ _wordList:
 	extern	_strlen
 	extern	_ti_Read
 	extern	__setflag
-	extern	_printf
+	extern	__iand
 	extern	_gfx_FillRectangle
 	extern	_gfx_AllocSprite
 	extern	_gfx_FillCircle
@@ -5404,3 +6118,4 @@ _wordList:
 	extern	_gfx_SetColor
 	extern	_gfx_PrintStringXY
 	extern	_clock
+	extern	_gfx_SetTextScale

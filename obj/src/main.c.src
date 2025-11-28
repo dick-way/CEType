@@ -1,112 +1,140 @@
 	section	.text,"ax",@progbits
 	assume	adl = 1
-	file	0 "/Users/evan/ti-workspace/builds/cetype" "src/main.c" md5 0x9d70b1795153a017f9392aa1a5baf7df
+	file	0 "/Users/evan/ti-workspace/builds/cetype" "src/main.c" md5 0x00fda8354908e8393878e3c6af5a6c22
 	file	1 "/Users/evan/ti-workspace" "CEdev/include/stdint.h" md5 0xd46c4243fca6ffea12b12d8fdd8d926b
-	file	2 "/Users/evan/ti-workspace" "CEdev/include/keypadc.h" md5 0x08ccc68d35ea83ac8f06307257ddf02f
+	file	2 "src/node" "node.h" md5 0xee9675e90c7aefa28e383242c036f303
+	file	3 "/Users/evan/ti-workspace" "CEdev/include/keypadc.h" md5 0x08ccc68d35ea83ac8f06307257ddf02f
 	section	.text,"ax",@progbits
 	public	_generateWords
 _generateWords:
 	private	func_begin0
 func_begin0:
-	loc	0 95 0
+	loc	0 99 0
 	cfi_sections .debug_frame
 	cfi_startproc
-	ld	hl, -3
-	call	__frameset
+	loc	0 101 15 prologue_end
+	ld	hl, (_regenCount)
+	inc	hl
+	ld	(_regenCount), hl
+	loc	0 103 5
+	call	_resetWordsGenerated
 	private	tmp0
 tmp0:
-	cfi_def_cfa ix, 6
-	cfi_offset ix, -6
-	loc	0 0 0 is_stmt 0
-	ld	iy, _theme
-	loc	0 97 24 prologue_end is_stmt 1
-	ld	hl, (_tabSelection+9)
-	ld	bc, 7
-	loc	0 97 18 is_stmt 0
-	call	__imulu
+	loc	0 105 9
+	ld	hl, (_tabSelection)
 	private	tmp1
 tmp1:
-	push	hl
-	pop	de
-	add	iy, de
-	loc	0 97 5
-	ld	l, (iy)
-	push	hl
-	call	_gfx_SetColor
+	loc	0 105 9 is_stmt 0
+	ld	de, 1
+	or	a, a
+	sbc	hl, de
+	ld	hl, -1
+	jp	nz, BB0_2
 	private	tmp2
 tmp2:
-	pop	hl
-	loc	0 98 5 is_stmt 1
-	ld	hl, 40
-	push	hl
-	ld	hl, 288
-	push	hl
-	ld	hl, 102
-	push	hl
-	ld	hl, 16
-	push	hl
-	call	_gfx_FillRectangle
+	loc	0 107 41 is_stmt 1
+	ld	hl, (_tabSelection+6)
+	loc	0 107 22 is_stmt 0
+	ld	iy, _tabSettingValue+12
+	ld	bc, 3
+	call	__imulu
 	private	tmp3
 tmp3:
-	loc	0 0 5 is_stmt 0
-	ld	hl, 15
-	loc	0 98 5
+	push	hl
+	cfi_adjust_cfa_offset 3
 	pop	de
-	pop	de
-	pop	de
-	pop	de
+	cfi_adjust_cfa_offset -3
+	add	iy, de
+	ld	hl, (iy)
 	private	tmp4
 tmp4:
-BB0_1:
-	loc	0 102 5 is_stmt 1
-	add	hl, bc
+BB0_2:
+	loc	0 0 0
+	push	hl
+	cfi_adjust_cfa_offset 3
+	call	_setWordLimit
 	private	tmp5
 tmp5:
-	or	a, a
-	sbc	hl, bc
-	jp	z, BB0_3
-	loc	0 0 5 is_stmt 0
-	ld	(ix - 3), hl
+	pop	hl
 	private	tmp6
 tmp6:
-	loc	0 104 34 is_stmt 1
-	call	_randomWord
+	cfi_adjust_cfa_offset -3
+	loc	0 115 24 is_stmt 1
+	ld	hl, (_tabSelection+9)
+	ld	bc, 7
+	loc	0 115 18 is_stmt 0
+	call	__imulu
 	private	tmp7
 tmp7:
-	loc	0 104 26 is_stmt 0
 	push	hl
-	call	_newNode
+	cfi_adjust_cfa_offset 3
+	pop	de
+	cfi_adjust_cfa_offset -3
+	ld	hl, _theme
+	add	hl, de
+	loc	0 115 5
+	ld	l, (hl)
+	push	hl
+	cfi_adjust_cfa_offset 3
+	call	_gfx_SetColor
 	private	tmp8
 tmp8:
-	pop	de
-	loc	0 104 9
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	loc	0 116 5 is_stmt 1
+	ld	hl, 40
 	push	hl
-	ld	hl, (ix + 6)
+	cfi_adjust_cfa_offset 3
+	ld	hl, 288
 	push	hl
-	call	_appendNode
+	cfi_adjust_cfa_offset 3
+	ld	hl, 102
+	push	hl
+	cfi_adjust_cfa_offset 3
+	ld	hl, 16
+	push	hl
+	cfi_adjust_cfa_offset 3
+	call	_gfx_FillRectangle
 	private	tmp9
 tmp9:
-	loc	0 0 9
-	ld	hl, (ix - 3)
-	loc	0 104 9
-	pop	de
-	pop	de
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	pop	hl
+	cfi_adjust_cfa_offset -3
+BB0_3:
+	loc	0 118 39
+	call	_randomWord
 	private	tmp10
 tmp10:
-	loc	0 102 5 is_stmt 1
-	dec	hl
+	loc	0 118 31 is_stmt 0
+	push	hl
+	cfi_adjust_cfa_offset 3
+	call	_newNode
 	private	tmp11
 tmp11:
-	loc	0 0 5 is_stmt 0
-	jp	BB0_1
+	pop	de
+	cfi_adjust_cfa_offset -3
+	loc	0 118 13
+	push	hl
+	cfi_adjust_cfa_offset 3
+	ld	hl, _head
+	push	hl
+	cfi_adjust_cfa_offset 3
+	call	_appendNode
 	private	tmp12
 tmp12:
-BB0_3:
-	loc	0 108 1 is_stmt 1
 	pop	hl
-	pop	ix
-	cfi_def_cfa sp, 3
-	cfi_restore ix
+	cfi_adjust_cfa_offset -3
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	loc	0 118 5
+	or	a, a
+	jp	z, BB0_3
+	loc	0 120 1 is_stmt 1
 	ret
 	private	tmp13
 tmp13:
@@ -114,15 +142,14 @@ tmp13:
 	private	func_end0
 func_end0:
 	cfi_endproc
-	file	3 "/Users/evan/ti-workspace" "CEdev/include/graphx.h" md5 0xa6405b9849ea907feac355573c3087d0
-	file	4 "src/node" "node.h" md5 0x3fd1f55565346690369a823d804768e1
+	file	4 "/Users/evan/ti-workspace" "CEdev/include/graphx.h" md5 0xa6405b9849ea907feac355573c3087d0
 
 	section	.text,"ax",@progbits
 	public	_drawModeElement
 _drawModeElement:
 	private	func_begin1
 func_begin1:
-	loc	0 110 0
+	loc	0 122 0
 	cfi_startproc
 	ld	hl, -3
 	call	__frameset
@@ -130,10 +157,10 @@ func_begin1:
 tmp14:
 	cfi_def_cfa ix, 6
 	cfi_offset ix, -6
-	loc	0 112 30 prologue_end
+	loc	0 124 30 prologue_end
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
-	loc	0 112 24 is_stmt 0
+	loc	0 124 24 is_stmt 0
 	call	__imulu
 	private	tmp15
 tmp15:
@@ -141,17 +168,17 @@ tmp15:
 	pop	de
 	ld	iy, _theme
 	add	iy, de
-	loc	0 112 5
+	loc	0 124 5
 	ld	l, (iy + 5)
 	push	hl
 	call	_gfx_SetTextBGColor
 	private	tmp16
 tmp16:
 	pop	hl
-	loc	0 114 27 is_stmt 1
+	loc	0 126 27 is_stmt 1
 	ld	hl, (_tabSelection+9)
 	ld	(ix - 3), hl
-	loc	0 114 21 is_stmt 0
+	loc	0 126 21 is_stmt 0
 	ld	bc, 7
 	call	__imulu
 	private	tmp17
@@ -166,11 +193,11 @@ tmp18:
 	ld	bc, (ix + 6)
 	private	tmp19
 tmp19:
-	loc	0 116 20 is_stmt 1
+	loc	0 128 20 is_stmt 1
 	ld	hl, (_tabSelection)
 	private	tmp20
 tmp20:
-	loc	0 116 9 is_stmt 0
+	loc	0 128 9 is_stmt 0
 	or	a, a
 	sbc	hl, bc
 	jp	z, BB1_2
@@ -189,9 +216,9 @@ BB1_3:
 	ld	a, (iy)
 	private	tmp24
 tmp24:
-	loc	0 122 9 is_stmt 1
+	loc	0 134 9 is_stmt 1
 	ld	hl, (_cursor)
-	loc	0 122 24 is_stmt 0
+	loc	0 134 24 is_stmt 0
 	ld	de, 1
 	or	a, a
 	private	tmp25
@@ -200,9 +227,9 @@ tmp25:
 	jp	nz, BB1_8
 	private	tmp26
 tmp26:
-	loc	0 122 38
+	loc	0 134 38
 	ld	hl, (_cursor+3)
-	loc	0 122 48
+	loc	0 134 48
 	or	a, a
 	sbc	hl, bc
 	jp	nz, BB1_8
@@ -210,18 +237,18 @@ tmp26:
 tmp27:
 	loc	0 0 48
 	ld	hl, (_startedTyping)
-	loc	0 122 48
+	loc	0 134 48
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
 	jp	nz, BB1_8
 	private	tmp28
 tmp28:
-	loc	0 124 13 is_stmt 1
+	loc	0 136 13 is_stmt 1
 	ld	hl, (_hideSelection)
 	private	tmp29
 tmp29:
-	loc	0 124 13 is_stmt 0
+	loc	0 136 13 is_stmt 0
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
@@ -232,7 +259,7 @@ tmp30:
 	ld	hl, 1
 	private	tmp31
 tmp31:
-	loc	0 130 27 is_stmt 1
+	loc	0 142 27 is_stmt 1
 	ld	(_hideSelection), hl
 	private	tmp32
 tmp32:
@@ -245,7 +272,7 @@ BB1_9:
 	ld	(ix - 3), hl
 	private	tmp34
 tmp34:
-	loc	0 136 5 is_stmt 1
+	loc	0 148 5 is_stmt 1
 	push	hl
 	private	tmp35
 tmp35:
@@ -255,7 +282,7 @@ tmp36:
 	pop	hl
 	private	tmp37
 tmp37:
-	loc	0 138 5
+	loc	0 150 5
 	ld	hl, (ix - 3)
 	push	hl
 	call	_gfx_SetColor
@@ -263,7 +290,7 @@ tmp37:
 tmp38:
 	pop	hl
 	ld	bc, (ix + 6)
-	loc	0 140 9
+	loc	0 152 9
 	push	bc
 	pop	hl
 	add	hl, bc
@@ -272,7 +299,7 @@ tmp38:
 	jr	nz, BB1_11
 	private	tmp39
 tmp39:
-	loc	0 142 9
+	loc	0 154 9
 	ld	hl, 5
 	push	hl
 	ld	hl, 54
@@ -285,10 +312,10 @@ tmp40:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 144 28
+	loc	0 156 28
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
-	loc	0 144 22 is_stmt 0
+	loc	0 156 22 is_stmt 0
 	call	__imulu
 	private	tmp41
 tmp41:
@@ -298,14 +325,14 @@ tmp41:
 	push	hl
 	pop	iy
 	add	iy, de
-	loc	0 144 9
+	loc	0 156 9
 	ld	l, (iy + 5)
 	push	hl
 	call	_gfx_SetColor
 	private	tmp42
 tmp42:
 	pop	hl
-	loc	0 146 9 is_stmt 1
+	loc	0 158 9 is_stmt 1
 	ld	hl, 54
 	push	hl
 	ld	de, 41
@@ -320,7 +347,7 @@ tmp43:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 147 9
+	loc	0 159 9
 	ld	hl, 56
 	push	hl
 	ld	hl, 44
@@ -336,7 +363,7 @@ tmp44:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 149 9
+	loc	0 161 9
 	ld	hl, 50
 	push	hl
 	ld	hl, 54
@@ -348,7 +375,7 @@ tmp45:
 BB1_11:
 	loc	0 0 9 is_stmt 0
 	ld	iy, 41
-	loc	0 140 9 is_stmt 1
+	loc	0 152 9 is_stmt 1
 	push	bc
 	pop	hl
 	ld	de, 1
@@ -362,7 +389,7 @@ BB1_11:
 	ld	bc, 116
 	private	tmp46
 tmp46:
-	loc	0 153 9 is_stmt 1
+	loc	0 165 9 is_stmt 1
 	push	hl
 	push	bc
 	push	iy
@@ -379,10 +406,10 @@ tmp47:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 155 28
+	loc	0 167 28
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
-	loc	0 155 22 is_stmt 0
+	loc	0 167 22 is_stmt 0
 	call	__imulu
 	private	tmp48
 tmp48:
@@ -392,7 +419,7 @@ tmp48:
 	push	hl
 	pop	iy
 	add	iy, de
-	loc	0 155 9
+	loc	0 167 9
 	ld	l, (iy + 5)
 	push	hl
 	call	_gfx_SetColor
@@ -400,7 +427,7 @@ tmp48:
 tmp49:
 	pop	hl
 	ld	hl, 59
-	loc	0 157 9 is_stmt 1
+	loc	0 169 9 is_stmt 1
 	push	hl
 	ld	de, 114
 	push	de
@@ -420,14 +447,14 @@ tmp50:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 159 9
+	loc	0 171 9
 	ld	hl, (ix - 3)
 	push	hl
 	call	_gfx_SetColor
 	private	tmp51
 tmp51:
 	pop	hl
-	loc	0 161 9
+	loc	0 173 9
 	ld	hl, 2
 	push	hl
 	ld	hl, 6
@@ -443,7 +470,7 @@ tmp52:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 163 9
+	loc	0 175 9
 	ld	hl, 50
 	push	hl
 	ld	hl, 124
@@ -463,7 +490,7 @@ tmp54:
 	private	tmp55
 tmp55:
 BB1_14:
-	loc	0 181 1 is_stmt 1
+	loc	0 193 1 is_stmt 1
 	pop	hl
 	pop	ix
 	cfi_def_cfa sp, 3
@@ -472,7 +499,7 @@ BB1_14:
 BB1_15:
 	private	tmp56
 tmp56:
-	loc	0 165 29
+	loc	0 177 29
 	ld	de, 2
 	push	bc
 	pop	hl
@@ -481,7 +508,7 @@ tmp56:
 	jp	nz, BB1_14
 	loc	0 0 29 is_stmt 0
 	ld	hl, (_themeLabelVisible)
-	loc	0 165 29
+	loc	0 177 29
 	ld	de, 1
 	or	a, a
 	sbc	hl, de
@@ -490,7 +517,7 @@ tmp56:
 	ld	de, 222
 	private	tmp57
 tmp57:
-	loc	0 167 9 is_stmt 1
+	loc	0 179 9 is_stmt 1
 	ld	hl, 5
 	push	hl
 	push	de
@@ -501,10 +528,10 @@ tmp58:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 169 28
+	loc	0 181 28
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
-	loc	0 169 22 is_stmt 0
+	loc	0 181 22 is_stmt 0
 	call	__imulu
 	private	tmp59
 tmp59:
@@ -512,14 +539,14 @@ tmp59:
 	pop	de
 	ld	hl, _theme
 	add	hl, de
-	loc	0 169 9
+	loc	0 181 9
 	ld	l, (hl)
 	push	hl
 	call	_gfx_SetColor
 	private	tmp60
 tmp60:
 	pop	hl
-	loc	0 171 9 is_stmt 1
+	loc	0 183 9 is_stmt 1
 	ld	hl, 3
 	push	hl
 	ld	hl, 222
@@ -532,9 +559,9 @@ tmp61:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 173 34
+	loc	0 185 34
 	ld	hl, (_tabSelection+9)
-	loc	0 173 28 is_stmt 0
+	loc	0 185 28 is_stmt 0
 	ld	bc, 7
 	call	__imulu
 	private	tmp62
@@ -543,14 +570,14 @@ tmp62:
 	pop	de
 	ld	hl, _theme
 	add	hl, de
-	loc	0 173 9
+	loc	0 185 9
 	ld	l, (hl)
 	push	hl
 	call	_gfx_SetTextBGColor
 	private	tmp63
 tmp63:
 	pop	hl
-	loc	0 175 9 is_stmt 1
+	loc	0 187 9 is_stmt 1
 	ld	hl, 218
 	push	hl
 	ld	hl, 54
@@ -563,7 +590,7 @@ tmp64:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 177 27
+	loc	0 189 27
 	or	a, a
 	sbc	hl, hl
 	ld	(_themeLabelVisible), hl
@@ -575,7 +602,7 @@ BB1_18:
 	ld	bc, 7
 	private	tmp66
 tmp66:
-	loc	0 126 21 is_stmt 1
+	loc	0 138 21 is_stmt 1
 	ld	hl, (ix - 3)
 	call	__imulu
 	private	tmp67
@@ -601,7 +628,7 @@ func_end1:
 _drawValueElement:
 	private	func_begin2
 func_begin2:
-	loc	0 183 0 is_stmt 1
+	loc	0 195 0 is_stmt 1
 	cfi_startproc
 	ld	hl, -12
 	call	__frameset
@@ -609,10 +636,10 @@ func_begin2:
 tmp70:
 	cfi_def_cfa ix, 6
 	cfi_offset ix, -6
-	loc	0 185 30 prologue_end
+	loc	0 197 30 prologue_end
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
-	loc	0 185 24 is_stmt 0
+	loc	0 197 24 is_stmt 0
 	call	__imulu
 	private	tmp71
 tmp71:
@@ -620,16 +647,16 @@ tmp71:
 	pop	de
 	ld	iy, _theme
 	add	iy, de
-	loc	0 185 5
+	loc	0 197 5
 	ld	l, (iy + 5)
 	push	hl
 	call	_gfx_SetTextBGColor
 	private	tmp72
 tmp72:
 	pop	hl
-	loc	0 186 30 is_stmt 1
+	loc	0 198 30 is_stmt 1
 	ld	hl, (_tabSelection+9)
-	loc	0 186 24 is_stmt 0
+	loc	0 198 24 is_stmt 0
 	ld	bc, 7
 	call	__imulu
 	private	tmp73
@@ -638,7 +665,7 @@ tmp73:
 	pop	de
 	ld	iy, _theme
 	add	iy, de
-	loc	0 186 5
+	loc	0 198 5
 	ld	l, (iy + 2)
 	push	hl
 	call	_gfx_SetTextFGColor
@@ -647,9 +674,9 @@ tmp74:
 	pop	hl
 	private	tmp75
 tmp75:
-	loc	0 188 10 is_stmt 1
+	loc	0 200 10 is_stmt 1
 	ld	de, (_tabSelection)
-	loc	0 188 31 is_stmt 0
+	loc	0 200 31 is_stmt 0
 	push	de
 	pop	hl
 	add	hl, bc
@@ -660,13 +687,13 @@ tmp75:
 tmp76:
 	loc	0 0 31
 	ld	hl, (_tabSelection+3)
-	loc	0 188 31
+	loc	0 200 31
 	ld	bc, (ix + 6)
 	or	a, a
 	sbc	hl, bc
 	jr	z, BB2_4
 BB2_2:
-	loc	0 188 87
+	loc	0 200 87
 	ex	de, hl
 	ld	de, 1
 	or	a, a
@@ -674,7 +701,7 @@ BB2_2:
 	jr	nz, BB2_5
 	loc	0 0 87
 	ld	hl, (_tabSelection+6)
-	loc	0 188 87
+	loc	0 200 87
 	ld	de, (ix + 6)
 	or	a, a
 	sbc	hl, de
@@ -682,10 +709,10 @@ BB2_2:
 BB2_4:
 	private	tmp77
 tmp77:
-	loc	0 190 34 is_stmt 1
+	loc	0 202 34 is_stmt 1
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
-	loc	0 190 28 is_stmt 0
+	loc	0 202 28 is_stmt 0
 	call	__imulu
 	private	tmp78
 tmp78:
@@ -695,16 +722,16 @@ tmp78:
 	push	hl
 	pop	iy
 	add	iy, de
-	loc	0 190 9
+	loc	0 202 9
 	ld	l, (iy + 1)
 	push	hl
 	call	_gfx_SetTextFGColor
 	private	tmp79
 tmp79:
 	pop	hl
-	loc	0 192 28 is_stmt 1
+	loc	0 204 28 is_stmt 1
 	ld	hl, (_tabSelection+9)
-	loc	0 192 22 is_stmt 0
+	loc	0 204 22 is_stmt 0
 	ld	bc, 7
 	call	__imulu
 	private	tmp80
@@ -713,7 +740,7 @@ tmp80:
 	pop	de
 	ld	iy, _theme
 	add	iy, de
-	loc	0 192 9
+	loc	0 204 9
 	ld	l, (iy + 1)
 	push	hl
 	call	_gfx_SetColor
@@ -723,34 +750,34 @@ tmp81:
 	private	tmp82
 tmp82:
 BB2_5:
-	loc	0 196 9 is_stmt 1
+	loc	0 208 9 is_stmt 1
 	ld	hl, (_cursor)
-	loc	0 196 24 is_stmt 0
+	loc	0 208 24 is_stmt 0
 	ld	de, 2
 	or	a, a
 	sbc	hl, de
 	ld	iy, 0
 	jr	nz, BB2_9
-	loc	0 196 38
+	loc	0 208 38
 	ld	hl, (_cursor+3)
-	loc	0 196 48
+	loc	0 208 48
 	ld	de, (ix + 6)
 	or	a, a
 	sbc	hl, de
 	jr	nz, BB2_9
 	loc	0 0 48
 	ld	hl, (_startedTyping)
-	loc	0 196 48
+	loc	0 208 48
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
 	jr	nz, BB2_9
 	private	tmp83
 tmp83:
-	loc	0 198 34 is_stmt 1
+	loc	0 210 34 is_stmt 1
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
-	loc	0 198 28 is_stmt 0
+	loc	0 210 28 is_stmt 0
 	call	__imulu
 	private	tmp84
 tmp84:
@@ -760,16 +787,16 @@ tmp84:
 	push	hl
 	pop	iy
 	add	iy, de
-	loc	0 198 9
+	loc	0 210 9
 	ld	l, (iy + 3)
 	push	hl
 	call	_gfx_SetTextFGColor
 	private	tmp85
 tmp85:
 	pop	hl
-	loc	0 200 28 is_stmt 1
+	loc	0 212 28 is_stmt 1
 	ld	hl, (_tabSelection+9)
-	loc	0 200 22 is_stmt 0
+	loc	0 212 22 is_stmt 0
 	ld	bc, 7
 	call	__imulu
 	private	tmp86
@@ -778,7 +805,7 @@ tmp86:
 	pop	de
 	ld	iy, _theme
 	add	iy, de
-	loc	0 200 9
+	loc	0 212 9
 	ld	l, (iy + 3)
 	push	hl
 	call	_gfx_SetColor
@@ -786,7 +813,7 @@ tmp86:
 tmp87:
 	loc	0 0 9
 	ld	iy, 0
-	loc	0 200 9
+	loc	0 212 9
 	pop	hl
 	private	tmp88
 tmp88:
@@ -797,7 +824,7 @@ BB2_9:
 	ld	bc, (ix + 6)
 	private	tmp89
 tmp89:
-	loc	0 206 10 is_stmt 1
+	loc	0 218 10 is_stmt 1
 	push	bc
 	pop	hl
 	ld	de, 1
@@ -809,7 +836,7 @@ tmp90:
 	loc	0 0 10 is_stmt 0
 	push	bc
 	pop	de
-	loc	0 206 10
+	loc	0 218 10
 	jp	p, BB2_11
 	private	tmp91
 tmp91:
@@ -819,7 +846,7 @@ tmp91:
 tmp92:
 BB2_11:
 	ld	(ix - 3), iy
-	loc	0 206 10
+	loc	0 218 10
 	ld	hl, (ix - 6)
 	ld	bc, 12
 	call	__imulu
@@ -828,7 +855,7 @@ tmp93:
 	loc	0 0 10
 	push	de
 	pop	bc
-	loc	0 206 10
+	loc	0 218 10
 	push	hl
 	pop	de
 	ld	hl, _tabSetting
@@ -840,16 +867,16 @@ tmp93:
 	private	tmp94
 tmp94:
 BB2_12:
-	loc	0 206 5
+	loc	0 218 5
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
 	jp	z, BB2_14
 	private	tmp95
 tmp95:
-	loc	0 208 31 is_stmt 1
+	loc	0 220 31 is_stmt 1
 	ld	de, (iy)
-	loc	0 208 24 is_stmt 0
+	loc	0 220 24 is_stmt 0
 	push	de
 	ld	(ix - 9), hl
 	ld	(ix - 12), iy
@@ -859,9 +886,9 @@ tmp96:
 	loc	0 0 24
 	ld	c, 3
 	ld	iy, (ix - 3)
-	loc	0 208 24
+	loc	0 220 24
 	pop	de
-	loc	0 208 21
+	loc	0 220 21
 	call	__ishl
 	private	tmp97
 tmp97:
@@ -869,7 +896,7 @@ tmp97:
 	pop	de
 	ld	bc, 8
 	add	iy, bc
-	loc	0 208 16
+	loc	0 220 16
 	add	iy, de
 	private	tmp98
 tmp98:
@@ -881,7 +908,7 @@ tmp99:
 	ld	iy, (ix - 12)
 	private	tmp100
 tmp100:
-	loc	0 206 5 is_stmt 1
+	loc	0 218 5 is_stmt 1
 	dec	hl
 	lea	iy, iy + 3
 	jp	BB2_12
@@ -890,7 +917,7 @@ tmp101:
 BB2_14:
 	loc	0 0 5 is_stmt 0
 	ld	bc, 12
-	loc	0 212 23 is_stmt 1
+	loc	0 224 23 is_stmt 1
 	ld	hl, (ix - 6)
 	call	__imulu
 	private	tmp102
@@ -909,10 +936,10 @@ tmp103:
 	add	iy, de
 	ld	de, (iy)
 	ld	hl, (ix - 3)
-	loc	0 212 65 is_stmt 0
+	loc	0 224 65 is_stmt 0
 	ld	bc, 188
 	add	hl, bc
-	loc	0 212 5
+	loc	0 224 5
 	ld	bc, 50
 	push	bc
 	push	hl
@@ -920,7 +947,7 @@ tmp103:
 	call	_gfx_PrintStringXY
 	private	tmp104
 tmp104:
-	loc	0 214 1 is_stmt 1
+	loc	0 226 1 is_stmt 1
 	ld	sp, ix
 	pop	ix
 	cfi_def_cfa sp, 3
@@ -938,17 +965,17 @@ func_end2:
 _drawThemeElement:
 	private	func_begin3
 func_begin3:
-	loc	0 216 0
+	loc	0 228 0
 	cfi_startproc
 	call	__frameset0
 	private	tmp106
 tmp106:
 	cfi_def_cfa ix, 6
 	cfi_offset ix, -6
-	loc	0 218 30 prologue_end
+	loc	0 230 30 prologue_end
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
-	loc	0 218 24 is_stmt 0
+	loc	0 230 24 is_stmt 0
 	call	__imulu
 	private	tmp107
 tmp107:
@@ -956,16 +983,16 @@ tmp107:
 	pop	de
 	ld	hl, _theme
 	add	hl, de
-	loc	0 218 5
+	loc	0 230 5
 	ld	l, (hl)
 	push	hl
 	call	_gfx_SetTextBGColor
 	private	tmp108
 tmp108:
 	pop	hl
-	loc	0 219 30 is_stmt 1
+	loc	0 231 30 is_stmt 1
 	ld	hl, (_tabSelection+9)
-	loc	0 219 24 is_stmt 0
+	loc	0 231 24 is_stmt 0
 	ld	bc, 7
 	call	__imulu
 	private	tmp109
@@ -974,7 +1001,7 @@ tmp109:
 	pop	de
 	ld	iy, _theme
 	add	iy, de
-	loc	0 219 5
+	loc	0 231 5
 	ld	l, (iy + 2)
 	push	hl
 	call	_gfx_SetTextFGColor
@@ -983,21 +1010,21 @@ tmp110:
 	pop	hl
 	private	tmp111
 tmp111:
-	loc	0 221 9 is_stmt 1
+	loc	0 233 9 is_stmt 1
 	ld	hl, (_cursor+3)
 	private	tmp112
 tmp112:
-	loc	0 221 9 is_stmt 0
+	loc	0 233 9 is_stmt 0
 	ld	de, (ix + 6)
 	or	a, a
 	sbc	hl, de
 	jr	nz, BB3_2
 	private	tmp113
 tmp113:
-	loc	0 223 34 is_stmt 1
+	loc	0 235 34 is_stmt 1
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
-	loc	0 223 28 is_stmt 0
+	loc	0 235 28 is_stmt 0
 	call	__imulu
 	private	tmp114
 tmp114:
@@ -1007,7 +1034,7 @@ tmp114:
 	push	hl
 	pop	iy
 	add	iy, de
-	loc	0 223 9
+	loc	0 235 9
 	ld	l, (iy + 3)
 	push	hl
 	call	_gfx_SetTextFGColor
@@ -1017,19 +1044,19 @@ tmp115:
 	private	tmp116
 tmp116:
 BB3_2:
-	loc	0 227 34 is_stmt 1
+	loc	0 239 34 is_stmt 1
 	ld	hl, (_tabSelection+9)
 	ld	de, (ix + 6)
-	loc	0 227 50 is_stmt 0
+	loc	0 239 50 is_stmt 0
 	add	hl, de
 	push	de
 	pop	iy
-	loc	0 227 61
+	loc	0 239 61
 	ld	bc, 3
 	call	__irems
 	private	tmp117
 tmp117:
-	loc	0 227 23
+	loc	0 239 23
 	call	__imulu
 	private	tmp118
 tmp118:
@@ -1038,16 +1065,16 @@ tmp118:
 	ld	hl, _themeName
 	add	hl, de
 	ld	de, (hl)
-	loc	0 227 98
+	loc	0 239 98
 	lea	hl, iy
 	ld	bc, -16
 	call	__imulu
 	private	tmp119
 tmp119:
-	loc	0 227 86
+	loc	0 239 86
 	ld	bc, 218
 	add	hl, bc
-	loc	0 227 5
+	loc	0 239 5
 	push	hl
 	ld	hl, 54
 	push	hl
@@ -1055,7 +1082,7 @@ tmp119:
 	call	_gfx_PrintStringXY
 	private	tmp120
 tmp120:
-	loc	0 229 1 is_stmt 1
+	loc	0 241 1 is_stmt 1
 	ld	sp, ix
 	pop	ix
 	cfi_def_cfa sp, 3
@@ -1073,7 +1100,7 @@ func_end3:
 _intCount:
 	private	func_begin4
 func_begin4:
-	loc	0 231 0
+	loc	0 243 0
 	cfi_startproc
 	call	__frameset0
 	private	tmp122
@@ -1084,7 +1111,7 @@ tmp122:
 	ld	de, 0
 	private	tmp123
 tmp123:
-	loc	0 233 9 prologue_end
+	loc	0 245 9 prologue_end
 	ld	bc, 10
 	lea	hl, iy
 	or	a, a
@@ -1101,7 +1128,7 @@ tmp125:
 	private	tmp126
 tmp126:
 BB4_2:
-	loc	0 234 9 is_stmt 1
+	loc	0 246 9 is_stmt 1
 	ld	bc, 100
 	lea	hl, iy
 	or	a, a
@@ -1126,7 +1153,7 @@ tmp129:
 	private	tmp130
 tmp130:
 BB4_6:
-	loc	0 239 1 is_stmt 1
+	loc	0 251 1 is_stmt 1
 	ex	de, hl
 	pop	ix
 	cfi_def_cfa sp, 3
@@ -1144,7 +1171,7 @@ func_end4:
 _drawNumber:
 	private	func_begin5
 func_begin5:
-	loc	0 241 0
+	loc	0 253 0
 	cfi_startproc
 	ld	hl, -22
 	call	__frameset
@@ -1155,16 +1182,16 @@ tmp132:
 	ld	hl, 8
 	private	tmp133
 tmp133:
-	loc	0 243 5 prologue_end
+	loc	0 255 5 prologue_end
 	push	hl
 	call	_gfx_SetMonospaceFont
 	private	tmp134
 tmp134:
 	pop	hl
-	loc	0 245 30
+	loc	0 257 30
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
-	loc	0 245 24 is_stmt 0
+	loc	0 257 24 is_stmt 0
 	call	__imulu
 	private	tmp135
 tmp135:
@@ -1172,16 +1199,16 @@ tmp135:
 	pop	de
 	ld	hl, _theme
 	add	hl, de
-	loc	0 245 5
+	loc	0 257 5
 	ld	l, (hl)
 	push	hl
 	call	_gfx_SetTextBGColor
 	private	tmp136
 tmp136:
 	pop	hl
-	loc	0 246 30 is_stmt 1
+	loc	0 258 30 is_stmt 1
 	ld	hl, (_tabSelection+9)
-	loc	0 246 24 is_stmt 0
+	loc	0 258 24 is_stmt 0
 	ld	bc, 7
 	call	__imulu
 	private	tmp137
@@ -1190,7 +1217,7 @@ tmp137:
 	pop	de
 	ld	iy, _theme
 	add	iy, de
-	loc	0 246 5
+	loc	0 258 5
 	ld	l, (iy + 1)
 	push	hl
 	call	_gfx_SetTextFGColor
@@ -1199,9 +1226,9 @@ tmp138:
 	loc	0 0 5
 	ld	iy, (ix + 6)
 	ld	d, (ix + 9)
-	loc	0 246 5
+	loc	0 258 5
 	pop	hl
-	loc	0 248 9 is_stmt 1
+	loc	0 260 9 is_stmt 1
 	lea	hl, iy
 	ld	e, d
 	ld	bc, -8388608
@@ -1212,10 +1239,10 @@ tmp139:
 	jr	nz, BB5_3
 	private	tmp140
 tmp140:
-	loc	0 250 28
+	loc	0 262 28
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
-	loc	0 250 22 is_stmt 0
+	loc	0 262 22 is_stmt 0
 	call	__imulu
 	private	tmp141
 tmp141:
@@ -1223,14 +1250,14 @@ tmp141:
 	pop	de
 	ld	hl, _theme
 	add	hl, de
-	loc	0 250 9
+	loc	0 262 9
 	ld	l, (hl)
 	push	hl
 	call	_gfx_SetColor
 	private	tmp142
 tmp142:
 	pop	hl
-	loc	0 251 9 is_stmt 1
+	loc	0 263 9 is_stmt 1
 	ld	hl, 8
 	push	hl
 	ld	hl, 32
@@ -1246,9 +1273,9 @@ tmp143:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 253 18
+	loc	0 265 18
 	ld	hl, (_tabSelection)
-	loc	0 253 17 is_stmt 0
+	loc	0 265 17 is_stmt 0
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
@@ -1262,12 +1289,12 @@ BB5_3:
 	lea	hl, ix - 16
 	private	tmp145
 tmp145:
-	loc	0 257 16 is_stmt 1
+	loc	0 269 16 is_stmt 1
 	ld	(ix - 19), hl
 	ld	hl, (_tabSelection)
 	private	tmp146
 tmp146:
-	loc	0 257 16 is_stmt 0
+	loc	0 269 16 is_stmt 0
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
@@ -1277,7 +1304,7 @@ tmp146:
 	ld	e, 58
 	private	tmp147
 tmp147:
-	loc	0 261 40 is_stmt 1
+	loc	0 273 40 is_stmt 1
 	lea	bc, iy
 	ld	a, d
 	call	__fcmp
@@ -1295,11 +1322,11 @@ BB5_7:
 	ld	iy, _tabSelection
 	private	tmp150
 tmp150:
-	loc	0 255 40 is_stmt 1
+	loc	0 267 40 is_stmt 1
 	push	hl
 	pop	de
 	dec	de
-	loc	0 255 45 is_stmt 0
+	loc	0 267 45 is_stmt 0
 	ld	bc, 3
 	call	__imulu
 	private	tmp151
@@ -1310,7 +1337,7 @@ tmp151:
 	ld	hl, (iy)
 	ld	(ix - 19), hl
 	ld	bc, 12
-	loc	0 255 27
+	loc	0 267 27
 	ex	de, hl
 	call	__imulu
 	private	tmp152
@@ -1328,7 +1355,7 @@ tmp153:
 	pop	de
 	add	iy, de
 	ld	hl, (iy)
-	loc	0 255 9
+	loc	0 267 9
 	ld	de, 86
 	push	de
 	ld	de, 16
@@ -1339,23 +1366,23 @@ tmp154:
 BB5_8:
 	loc	0 0 9
 	ld	a, d
-	loc	0 257 16 is_stmt 1
+	loc	0 269 16 is_stmt 1
 	ld	de, 1
 	or	a, a
 	sbc	hl, de
 	jp	nz, BB5_25
 	private	tmp155
 tmp155:
-	loc	0 275 45
+	loc	0 290 45
 	lea	bc, iy
 	call	__ftol
 	private	tmp156
 tmp156:
 	push	bc
 	pop	de
-	loc	0 275 79 is_stmt 0
+	loc	0 290 79 is_stmt 0
 	ld	hl, (_tabSelection+6)
-	loc	0 275 60
+	loc	0 290 60
 	ld	iy, _tabSettingValue+12
 	ld	bc, 3
 	call	__imulu
@@ -1365,7 +1392,7 @@ tmp157:
 	pop	bc
 	add	iy, bc
 	ld	hl, (iy)
-	loc	0 275 9
+	loc	0 290 9
 	push	hl
 	push	de
 	ld	hl, _.str.43
@@ -1390,19 +1417,19 @@ BB5_11:
 	ld	c, h
 	private	tmp160
 tmp160:
-	loc	0 261 32 is_stmt 1
+	loc	0 273 32 is_stmt 1
 	bit	0, a
 	jr	nz, BB5_13
 	loc	0 0 32 is_stmt 0
 	lea	hl, iy
 BB5_13:
-	loc	0 261 32
+	loc	0 273 32
 	bit	0, a
 	jr	nz, BB5_15
 	loc	0 0 32
 	ld	c, d
 BB5_15:
-	loc	0 261 26
+	loc	0 273 26
 	push	bc
 	push	hl
 	call	_ceilf
@@ -1413,14 +1440,14 @@ tmp161:
 	ld	a, e
 	pop	hl
 	pop	hl
-	loc	0 261 20
+	loc	0 273 20
 	call	__ftol
 	private	tmp162
 tmp162:
 	ld	(ix - 22), bc
 	private	tmp163
 tmp163:
-	loc	0 263 9 is_stmt 1
+	loc	0 275 9 is_stmt 1
 	push	bc
 	private	tmp164
 tmp164:
@@ -1437,10 +1464,10 @@ tmp165:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 265 28
+	loc	0 280 28
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
-	loc	0 265 22 is_stmt 0
+	loc	0 280 22 is_stmt 0
 	call	__imulu
 	private	tmp166
 tmp166:
@@ -1448,7 +1475,7 @@ tmp166:
 	pop	de
 	ld	hl, _theme
 	add	hl, de
-	loc	0 265 9
+	loc	0 280 9
 	ld	l, (hl)
 	push	hl
 	call	_gfx_SetColor
@@ -1457,7 +1484,7 @@ tmp167:
 	pop	hl
 	private	tmp168
 tmp168:
-	loc	0 233 9 is_stmt 1
+	loc	0 245 9 is_stmt 1
 	ld	de, 10
 	private	tmp169
 tmp169:
@@ -1477,7 +1504,7 @@ tmp171:
 	ld	iy, 8
 	jr	BB5_22
 BB5_17:
-	loc	0 234 9 is_stmt 1
+	loc	0 246 9 is_stmt 1
 	ld	de, 100
 	ld	hl, (ix - 22)
 	or	a, a
@@ -1503,7 +1530,7 @@ BB5_20:
 BB5_21:
 	ld	de, 86
 BB5_22:
-	loc	0 266 9 is_stmt 1
+	loc	0 281 9 is_stmt 1
 	push	iy
 	push	bc
 	push	de
@@ -1537,12 +1564,12 @@ tmp176:
 BB5_25:
 	or	a, a
 	sbc	hl, hl
-	loc	0 284 5 is_stmt 1
+	loc	0 327 5 is_stmt 1
 	push	hl
 	call	_gfx_SetMonospaceFont
 	private	tmp177
 tmp177:
-	loc	0 286 1
+	loc	0 329 1
 	ld	sp, ix
 	pop	ix
 	cfi_def_cfa sp, 3
@@ -1560,63 +1587,55 @@ func_end5:
 _tabNavigation:
 	private	func_begin6
 func_begin6:
-	loc	0 288 0
+	loc	0 331 0
 	cfi_startproc
-	ld	hl, -12
+	ld	hl, -6
 	call	__frameset
 	private	tmp179
 tmp179:
 	cfi_def_cfa ix, 6
 	cfi_offset ix, -6
-	ld	hl, (ix + 6)
-	private	tmp180
-tmp180:
-	ld	(ix - 3), hl
-	private	tmp181
-tmp181:
-	loc	0 290 21 prologue_end
+	loc	0 333 21 prologue_end
 	ld	hl, (_cursor+3)
-	private	tmp182
-tmp182:
-	loc	0 290 5 is_stmt 0
+	loc	0 333 5 is_stmt 0
 	push	hl
 	call	_drawModeElement
-	private	tmp183
-tmp183:
+	private	tmp180
+tmp180:
 	loc	0 0 5
-	ld	bc, (ix + 9)
-	private	tmp184
-tmp184:
-	loc	0 290 5
+	ld	bc, (ix + 6)
+	private	tmp181
+tmp181:
+	loc	0 333 5
 	pop	hl
-	loc	0 292 9 is_stmt 1
+	loc	0 335 9 is_stmt 1
 	ld	de, 5
 	push	bc
 	pop	hl
 	or	a, a
 	sbc	hl, de
-	jp	nc, BB6_53
-	private	tmp185
-tmp185:
+	jp	nc, BB6_57
+	private	tmp182
+tmp182:
 	loc	0 0 9 is_stmt 0
 	ld	iy, 1
-	loc	0 292 9
+	loc	0 335 9
 	ld	hl, JTI6_0
 	add	hl, bc
 	add	hl, bc
 	add	hl, bc
 	ld	hl, (hl)
 	jp	(hl)
-	private	tmp186
-tmp186:
+	private	tmp183
+tmp183:
 BB6_2:
-	loc	0 294 13 is_stmt 1
+	loc	0 337 13 is_stmt 1
 	ld	de, (_cursor)
 	ld	iy, (_cursor+3)
-	loc	0 294 28 is_stmt 0
+	loc	0 337 28 is_stmt 0
 	ld	bc, 1
-	private	tmp187
-tmp187:
+	private	tmp184
+tmp184:
 	push	de
 	pop	hl
 	or	a, a
@@ -1627,28 +1646,28 @@ tmp187:
 	or	a, a
 	sbc	hl, bc
 	jp	nz, BB6_22
-	private	tmp188
-tmp188:
-	loc	0 296 25 is_stmt 1
+	private	tmp185
+tmp185:
+	loc	0 339 25 is_stmt 1
 	ld	hl, (_tabSelection)
-	loc	0 296 23 is_stmt 0
+	loc	0 339 23 is_stmt 0
 	ld	(_cursor+3), hl
-	loc	0 298 31 is_stmt 1
+	loc	0 341 31 is_stmt 1
 	ld	de, 1
 	ld	(_themeLabelVisible), de
-	loc	0 300 13
+	loc	0 343 13
 	push	hl
 	jp	BB6_8
-	private	tmp189
-tmp189:
+	private	tmp186
+tmp186:
 BB6_5:
-	loc	0 316 13
+	loc	0 359 13
 	ld	de, (_cursor)
 	ld	iy, (_cursor+3)
-	loc	0 316 28 is_stmt 0
+	loc	0 359 28 is_stmt 0
 	ld	bc, 1
-	private	tmp190
-tmp190:
+	private	tmp187
+tmp187:
 	push	de
 	pop	hl
 	or	a, a
@@ -1659,39 +1678,39 @@ tmp190:
 	or	a, a
 	sbc	hl, bc
 	jp	z, BB6_24
-	private	tmp191
-tmp191:
+	private	tmp188
+tmp188:
 	loc	0 0 28
 	ld	hl, 2
-	private	tmp192
-tmp192:
-	loc	0 320 23 is_stmt 1
+	private	tmp189
+tmp189:
+	loc	0 363 23 is_stmt 1
 	ld	(_cursor+3), hl
-	loc	0 322 31
+	loc	0 365 31
 	dec	hl
 	ld	(_themeLabelVisible), hl
-	loc	0 324 13
+	loc	0 367 13
 	push	iy
-	private	tmp193
-tmp193:
+	private	tmp190
+tmp190:
 BB6_8:
 	loc	0 0 0 is_stmt 0
 	call	_drawModeElement
-	private	tmp194
-tmp194:
+	private	tmp191
+tmp191:
 	pop	hl
 	ld	hl, 2
 	jp	BB6_16
 BB6_9:
-	private	tmp195
-tmp195:
-	loc	0 340 13 is_stmt 1
+	private	tmp192
+tmp192:
+	loc	0 383 13 is_stmt 1
 	ld	bc, (_cursor)
-	private	tmp196
-tmp196:
+	private	tmp193
+tmp193:
 	loc	0 0 13 is_stmt 0
 	ld	iy, (_cursor+3)
-	loc	0 340 28
+	loc	0 383 28
 	ld	de, 1
 	push	bc
 	pop	hl
@@ -1706,290 +1725,289 @@ tmp196:
 	loc	0 0 28
 	or	a, a
 	sbc	hl, hl
-	private	tmp197
-tmp197:
-	loc	0 342 23 is_stmt 1
+	private	tmp194
+tmp194:
+	loc	0 385 23 is_stmt 1
 	ld	(_cursor+3), hl
 	jp	BB6_15
-	private	tmp198
-tmp198:
+	private	tmp195
+tmp195:
 BB6_12:
-	loc	0 370 13
+	loc	0 413 13
 	ld	de, (_cursor)
-	private	tmp199
-tmp199:
-	loc	0 370 13 is_stmt 0
+	private	tmp196
+tmp196:
+	loc	0 413 13 is_stmt 0
 	ld	bc, 1
-	private	tmp200
-tmp200:
+	private	tmp197
+tmp197:
 	push	de
 	pop	hl
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB6_40
-	private	tmp201
-tmp201:
-	loc	0 372 17 is_stmt 1
+	jp	nz, BB6_41
+	private	tmp198
+tmp198:
+	loc	0 415 17 is_stmt 1
 	ld	hl, (_cursor+3)
-	private	tmp202
-tmp202:
-	loc	0 372 17 is_stmt 0
+	private	tmp199
+tmp199:
+	loc	0 415 17 is_stmt 0
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB6_46
-	private	tmp203
-tmp203:
-	loc	0 374 27 is_stmt 1
+	jp	nz, BB6_47
+	private	tmp200
+tmp200:
+	loc	0 417 27 is_stmt 1
 	ld	(_cursor+3), iy
-	loc	0 376 17
+	loc	0 419 17
 	or	a, a
 	sbc	hl, hl
-	private	tmp204
-tmp204:
+	private	tmp201
+tmp201:
 BB6_15:
 	loc	0 0 0 is_stmt 0
 	push	hl
 	call	_drawModeElement
-	private	tmp205
-tmp205:
+	private	tmp202
+tmp202:
 	pop	hl
 	ld	hl, 1
-	private	tmp206
-tmp206:
+	private	tmp203
+tmp203:
 BB6_16:
 	push	hl
 	call	_drawModeElement
-	private	tmp207
-tmp207:
-	jp	BB6_52
+	private	tmp204
+tmp204:
+	jp	BB6_56
 BB6_17:
-	private	tmp208
-tmp208:
-	lea	hl, ix - 3
-	private	tmp209
-tmp209:
-	loc	0 400 13 is_stmt 1
-	ld	(ix - 6), hl
+	private	tmp205
+tmp205:
+	loc	0 443 13 is_stmt 1
 	ld	de, (_cursor)
 	ld	iy, (_cursor+3)
-	loc	0 400 28 is_stmt 0
+	loc	0 443 28 is_stmt 0
 	ld	bc, 1
-	private	tmp210
-tmp210:
+	private	tmp206
+tmp206:
 	push	de
 	pop	hl
 	or	a, a
 	sbc	hl, bc
-	inc	bc
 	jp	nz, BB6_30
 	lea	hl, iy
+	ld	bc, 2
 	or	a, a
 	sbc	hl, bc
 	jp	z, BB6_30
-	private	tmp211
-tmp211:
-	loc	0 402 28 is_stmt 1
+	private	tmp207
+tmp207:
+	loc	0 445 28 is_stmt 1
 	ld	hl, (_tabSelection)
-	private	tmp212
-tmp212:
-	loc	0 404 29
+	private	tmp208
+tmp208:
+	loc	0 447 29
 	ld	(_tabSelection), iy
-	loc	0 406 13
+	loc	0 449 13
 	push	hl
 	call	_drawModeElement
-	private	tmp213
-tmp213:
+	private	tmp209
+tmp209:
 	pop	hl
-	loc	0 407 29
+	loc	0 450 29
 	ld	hl, (_tabSelection)
-	loc	0 407 13 is_stmt 0
+	loc	0 450 13 is_stmt 0
 	push	hl
 	call	_drawModeElement
-	private	tmp214
-tmp214:
+	private	tmp210
+tmp210:
 	pop	hl
 	ld	de, 4
 	ld	bc, 0
 BB6_20:
-	private	tmp215
-tmp215:
-	loc	0 409 13 is_stmt 1
+	private	tmp211
+tmp211:
+	loc	0 452 13 is_stmt 1
 	push	bc
 	pop	hl
 	or	a, a
 	sbc	hl, de
-	jp	z, BB6_39
-	private	tmp216
-tmp216:
-	loc	0 411 17
+	jp	z, BB6_50
+	private	tmp212
+tmp212:
+	loc	0 454 17
 	push	bc
-	ld	(ix - 9), bc
+	ld	(ix - 3), bc
 	call	_drawValueElement
-	private	tmp217
-tmp217:
+	private	tmp213
+tmp213:
 	loc	0 0 17 is_stmt 0
-	ld	bc, (ix - 9)
+	ld	bc, (ix - 3)
 	ld	de, 4
-	loc	0 411 17
+	loc	0 454 17
 	pop	hl
-	private	tmp218
-tmp218:
-	loc	0 409 37 is_stmt 1
+	private	tmp214
+tmp214:
+	loc	0 452 37 is_stmt 1
 	inc	bc
-	private	tmp219
-tmp219:
+	private	tmp215
+tmp215:
 	loc	0 0 37 is_stmt 0
 	jp	BB6_20
-	private	tmp220
-tmp220:
+	private	tmp216
+tmp216:
 BB6_22:
-	loc	0 303 20 is_stmt 1
+	loc	0 346 20 is_stmt 1
 	ld	bc, 3
 	ex	de, hl
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB6_53
-	private	tmp221
-tmp221:
-	loc	0 307 36
+	jp	nz, BB6_57
+	private	tmp217
+tmp217:
+	loc	0 350 36
 	lea	hl, iy
 	inc	hl
 	jp	BB6_26
-	private	tmp222
-tmp222:
+	private	tmp218
+tmp218:
 BB6_24:
-	loc	0 327 20
+	loc	0 370 20
 	ld	bc, 3
 	ex	de, hl
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB6_53
-	private	tmp223
-tmp223:
-	loc	0 331 36
+	jp	nz, BB6_57
+	private	tmp219
+tmp219:
+	loc	0 374 36
 	lea	hl, iy
 	ld	de, 2
 	add	hl, de
-	private	tmp224
-tmp224:
+	private	tmp220
+tmp220:
 BB6_26:
 	loc	0 0 0 is_stmt 0
 	ld	bc, 3
 	call	__irems
-	private	tmp225
-tmp225:
+	private	tmp221
+tmp221:
 	ld	(_cursor+3), hl
 	push	iy
 	call	_drawThemeElement
-	private	tmp226
-tmp226:
+	private	tmp222
+tmp222:
 	pop	hl
 	ld	hl, (_cursor+3)
 	push	hl
 	call	_drawThemeElement
-	private	tmp227
-tmp227:
-	jp	BB6_52
+	private	tmp223
+tmp223:
+	jp	BB6_56
 BB6_27:
-	private	tmp228
-tmp228:
-	loc	0 347 20 is_stmt 1
+	private	tmp224
+tmp224:
+	loc	0 390 20 is_stmt 1
 	ld	de, 2
 	push	bc
 	pop	hl
 	or	a, a
 	sbc	hl, de
-	jp	nz, BB6_53
-	private	tmp229
-tmp229:
-	loc	0 349 17
+	jp	nz, BB6_57
+	private	tmp225
+tmp225:
+	loc	0 392 17
 	lea	hl, iy
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB6_49
+	jp	nz, BB6_53
 	loc	0 0 17 is_stmt 0
 	ld	hl, 1
-	private	tmp230
-tmp230:
-	loc	0 358 27 is_stmt 1
+	private	tmp226
+tmp226:
+	loc	0 401 27 is_stmt 1
 	ld	(_cursor), hl
-	loc	0 359 27
+	loc	0 402 27
 	ld	(_cursor+3), hl
-	loc	0 361 17
+	loc	0 404 17
 	push	hl
-	jp	BB6_48
-	private	tmp231
-tmp231:
+	jp	BB6_49
+	private	tmp227
+tmp227:
 BB6_30:
-	loc	0 421 35
+	loc	0 0 17 is_stmt 0
+	ld	(ix - 3), iy
+	private	tmp228
+tmp228:
+	loc	0 472 35 is_stmt 1
 	push	de
 	pop	hl
 	ld	bc, 1
 	or	a, a
 	sbc	hl, bc
+	inc	bc
 	jp	nz, BB6_35
-	lea	hl, iy
-	ld	bc, 2
+	ld	hl, (ix - 3)
 	or	a, a
 	sbc	hl, bc
 	jp	nz, BB6_35
-	private	tmp232
-tmp232:
-	loc	0 423 23
+	private	tmp229
+tmp229:
+	loc	0 474 23
 	ld	hl, 3
 	ld	(_cursor), hl
 	ld	bc, 0
-	loc	0 424 23
+	loc	0 475 23
 	ld	(_cursor+3), bc
 	ld	de, 3
 BB6_33:
-	private	tmp233
-tmp233:
-	loc	0 426 13
+	private	tmp230
+tmp230:
+	loc	0 477 13
 	push	bc
 	pop	hl
 	or	a, a
 	sbc	hl, de
-	jp	z, BB6_53
+	jp	z, BB6_57
+	private	tmp231
+tmp231:
+	loc	0 479 17
+	push	bc
+	ld	(ix - 3), bc
+	call	_drawThemeElement
+	private	tmp232
+tmp232:
+	loc	0 0 17 is_stmt 0
+	ld	bc, (ix - 3)
+	ld	de, 3
+	loc	0 479 17
+	pop	hl
+	private	tmp233
+tmp233:
+	loc	0 477 37 is_stmt 1
+	inc	bc
 	private	tmp234
 tmp234:
-	loc	0 428 17
-	push	bc
-	ld	(ix - 6), bc
-	call	_drawThemeElement
-	private	tmp235
-tmp235:
-	loc	0 0 17 is_stmt 0
-	ld	bc, (ix - 6)
-	ld	de, 3
-	loc	0 428 17
-	pop	hl
-	private	tmp236
-tmp236:
-	loc	0 426 37 is_stmt 1
-	inc	bc
-	private	tmp237
-tmp237:
 	loc	0 0 37 is_stmt 0
 	jp	BB6_33
-	private	tmp238
-tmp238:
+	private	tmp235
+tmp235:
 BB6_35:
-	loc	0 432 20 is_stmt 1
+	loc	0 483 20 is_stmt 1
 	push	de
 	pop	hl
-	ld	bc, 2
 	or	a, a
 	sbc	hl, bc
-	ld	(ix - 9), iy
-	jp	nz, BB6_43
-	private	tmp239
-tmp239:
-	loc	0 434 22
+	ld	bc, 3
+	jp	nz, BB6_44
+	private	tmp236
+tmp236:
+	loc	0 485 22
 	ld	hl, (_tabSelection)
-	loc	0 434 21 is_stmt 0
+	loc	0 485 21 is_stmt 0
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
@@ -1999,200 +2017,311 @@ tmp239:
 	ld	iy, 2
 	lea	hl, iy
 BB6_38:
-	private	tmp240
-tmp240:
+	private	tmp237
+tmp237:
 	ld	bc, 3
-	loc	0 436 28 is_stmt 1
+	loc	0 487 28 is_stmt 1
 	call	__imulu
-	private	tmp241
-tmp241:
+	private	tmp238
+tmp238:
 	push	hl
 	pop	de
 	ld	hl, _tabSelection
 	add	hl, de
-	ld	(ix - 12), hl
+	ld	(ix - 6), hl
 	ld	bc, (hl)
-	private	tmp242
-tmp242:
-	loc	0 438 29
-	ld	de, (ix - 9)
+	private	tmp239
+tmp239:
+	loc	0 489 29
+	ld	de, (ix - 3)
 	ld	(hl), de
-	loc	0 440 13
+	loc	0 491 13
 	push	bc
 	call	_drawValueElement
-	private	tmp243
-tmp243:
+	private	tmp240
+tmp240:
 	pop	hl
-	loc	0 441 30
-	ld	hl, (ix - 12)
+	loc	0 492 30
+	ld	hl, (ix - 6)
 	ld	hl, (hl)
-	loc	0 441 13 is_stmt 0
+	loc	0 492 13 is_stmt 0
 	push	hl
 	call	_drawValueElement
-	private	tmp244
-tmp244:
+	private	tmp241
+tmp241:
 	pop	hl
-	private	tmp245
-tmp245:
-BB6_39:
-	loc	0 0 13
 	ld	hl, -65
+	loc	0 494 13 is_stmt 1
 	push	hl
 	ld	hl, -8388608
 	push	hl
 	call	_drawNumber
-	private	tmp246
-tmp246:
+	private	tmp242
+tmp242:
 	pop	hl
 	pop	hl
-	private	tmp247
-tmp247:
-	ld	hl, (ix - 6)
-	private	tmp248
-tmp248:
+	loc	0 497 18
+	ld	hl, 0
+	ld	(_head), hl
+	loc	0 498 13
+	ld	hl, _head
 	push	hl
-	private	tmp249
-tmp249:
 	call	_freeAllNodes
-	private	tmp250
-tmp250:
+	private	tmp243
+tmp243:
 	pop	hl
-	ld	hl, (ix - 6)
-	private	tmp251
-tmp251:
-	push	hl
+	loc	0 499 13
 	call	_generateWords
-	private	tmp252
-tmp252:
-	pop	hl
-	ld	de, (ix - 3)
-	private	tmp253
-tmp253:
+	private	tmp244
+tmp244:
+	loc	0 500 24
+	ld	de, (_head)
+	loc	0 500 36 is_stmt 0
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
+	loc	0 500 30
 	call	__imulu
-	private	tmp254
-tmp254:
+	private	tmp245
+tmp245:
 	push	hl
 	pop	bc
 	ld	hl, _theme
 	add	hl, bc
+	loc	0 500 13
 	push	hl
 	push	de
 	call	_printNodes
-	private	tmp255
-tmp255:
+	private	tmp246
+tmp246:
 	pop	hl
-	jp	BB6_52
-	private	tmp256
-tmp256:
-BB6_40:
-	loc	0 389 35 is_stmt 1
+	pop	hl
+	ld	bc, 0
+BB6_39:
+	private	tmp247
+tmp247:
+	loc	0 502 13 is_stmt 1
+	push	bc
+	pop	hl
+	ld	de, 3
+	or	a, a
+	sbc	hl, de
+	jp	z, BB6_57
+	private	tmp248
+tmp248:
+	loc	0 504 28
+	ld	hl, (_head)
+	loc	0 504 17 is_stmt 0
+	push	bc
+	push	hl
+	ld	(ix - 3), bc
+	call	_lineColMax
+	private	tmp249
+tmp249:
+	loc	0 0 17
+	ld	bc, (ix - 3)
+	loc	0 504 17
+	pop	hl
+	pop	hl
+	private	tmp250
+tmp250:
+	loc	0 502 50 is_stmt 1
+	inc	bc
+	private	tmp251
+tmp251:
+	loc	0 0 50 is_stmt 0
+	jp	BB6_39
+	private	tmp252
+tmp252:
+BB6_41:
+	loc	0 432 35 is_stmt 1
 	ld	bc, 2
 	ex	de, hl
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB6_53
+	jp	nz, BB6_57
 	loc	0 0 35 is_stmt 0
 	ld	de, (_cursor+3)
-	loc	0 389 35
+	loc	0 432 35
 	ld	bc, 3
 	push	de
 	pop	hl
 	or	a, a
 	sbc	hl, bc
-	jp	z, BB6_53
-	private	tmp257
-tmp257:
-	loc	0 391 22 is_stmt 1
+	jp	z, BB6_57
+	private	tmp253
+tmp253:
+	loc	0 434 22 is_stmt 1
 	push	de
 	pop	hl
 	inc	hl
 	ld	(_cursor+3), hl
-	loc	0 393 13
+	loc	0 436 13
 	push	de
-	jp	BB6_50
-	private	tmp258
-tmp258:
-BB6_43:
-	loc	0 432 20
-	ld	bc, 3
+	jp	BB6_54
+	private	tmp254
+tmp254:
+BB6_44:
+	loc	0 483 20
 	ex	de, hl
 	or	a, a
 	sbc	hl, bc
 	ld	iy, 1
-	jp	nz, BB6_53
-	private	tmp259
-tmp259:
-	loc	0 453 27
-	ld	hl, (ix - 9)
+	jp	nz, BB6_57
+	private	tmp255
+tmp255:
+	loc	0 512 27
+	ld	hl, (ix - 3)
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	z, BB6_54
-	private	tmp260
-tmp260:
+	jp	z, BB6_58
+	private	tmp256
+tmp256:
 	loc	0 0 27 is_stmt 0
 	ld	a, 0
-	jp	BB6_55
-BB6_46:
-	private	tmp261
-tmp261:
-	loc	0 372 17 is_stmt 1
+	jp	BB6_59
+BB6_47:
+	private	tmp257
+tmp257:
+	loc	0 415 17 is_stmt 1
 	or	a, a
 	sbc	hl, bc
-	jr	nz, BB6_53
-	private	tmp262
-tmp262:
-	loc	0 381 27
+	jp	nz, BB6_57
+	private	tmp258
+tmp258:
+	loc	0 424 27
 	ld	hl, 2
 	ld	(_cursor), hl
 	or	a, a
 	sbc	hl, hl
-	loc	0 382 27
+	loc	0 425 27
 	ld	(_cursor+3), hl
-	loc	0 384 17
+	loc	0 427 17
 	push	iy
-	private	tmp263
-tmp263:
-BB6_48:
+	private	tmp259
+tmp259:
+BB6_49:
 	loc	0 0 0 is_stmt 0
 	call	_drawModeElement
-	private	tmp264
-tmp264:
+	private	tmp260
+tmp260:
 	pop	hl
 	or	a, a
 	sbc	hl, hl
-	jr	BB6_51
-BB6_49:
+	jp	BB6_55
+BB6_50:
+	ld	hl, -65
+	private	tmp261
+tmp261:
+	loc	0 458 13 is_stmt 1
+	push	hl
+	ld	hl, -8388608
+	push	hl
+	call	_drawNumber
+	private	tmp262
+tmp262:
+	pop	hl
+	pop	hl
+	loc	0 461 18
+	ld	hl, 0
+	ld	(_head), hl
+	loc	0 462 13
+	ld	hl, _head
+	push	hl
+	call	_freeAllNodes
+	private	tmp263
+tmp263:
+	pop	hl
+	loc	0 463 13
+	call	_generateWords
+	private	tmp264
+tmp264:
+	loc	0 464 24
+	ld	de, (_head)
+	loc	0 464 36 is_stmt 0
+	ld	hl, (_tabSelection+9)
+	ld	bc, 7
+	loc	0 464 30
+	call	__imulu
 	private	tmp265
 tmp265:
-	loc	0 351 26 is_stmt 1
+	push	hl
+	pop	bc
+	ld	hl, _theme
+	add	hl, bc
+	loc	0 464 13
+	push	hl
+	push	de
+	call	_printNodes
+	private	tmp266
+tmp266:
+	pop	hl
+	pop	hl
+	ld	de, 3
+	ld	bc, 0
+BB6_51:
+	private	tmp267
+tmp267:
+	loc	0 466 13 is_stmt 1
+	push	bc
+	pop	hl
+	or	a, a
+	sbc	hl, de
+	jp	z, BB6_57
+	private	tmp268
+tmp268:
+	loc	0 468 28
+	ld	hl, (_head)
+	loc	0 468 17 is_stmt 0
+	push	bc
+	push	hl
+	ld	(ix - 3), bc
+	call	_lineColMax
+	private	tmp269
+tmp269:
+	loc	0 0 17
+	ld	bc, (ix - 3)
+	ld	de, 3
+	loc	0 468 17
+	pop	hl
+	pop	hl
+	private	tmp270
+tmp270:
+	loc	0 466 50 is_stmt 1
+	inc	bc
+	private	tmp271
+tmp271:
+	loc	0 0 50 is_stmt 0
+	jp	BB6_51
+	private	tmp272
+tmp272:
+BB6_53:
+	loc	0 394 26 is_stmt 1
 	lea	hl, iy
 	dec	hl
 	ld	(_cursor+3), hl
-	loc	0 353 17
+	loc	0 396 17
 	push	iy
-	private	tmp266
-tmp266:
-BB6_50:
+	private	tmp273
+tmp273:
+BB6_54:
 	loc	0 0 0 is_stmt 0
 	call	_drawValueElement
-	private	tmp267
-tmp267:
+	private	tmp274
+tmp274:
 	pop	hl
 	ld	hl, (_cursor+3)
-BB6_51:
+BB6_55:
 	push	hl
 	call	_drawValueElement
-	private	tmp268
-tmp268:
-BB6_52:
+	private	tmp275
+tmp275:
+BB6_56:
 	pop	hl
-	private	tmp269
-tmp269:
-BB6_53:
-	loc	0 482 5 is_stmt 1
+	private	tmp276
+tmp276:
+BB6_57:
+	loc	0 541 5 is_stmt 1
 	or	a, a
 	sbc	hl, hl
 	ld	sp, ix
@@ -2200,47 +2329,47 @@ BB6_53:
 	cfi_def_cfa sp, 3
 	cfi_restore ix
 	ret
-BB6_54:
+BB6_58:
 	loc	0 0 5 is_stmt 0
 	ld	a, -1
-BB6_55:
+BB6_59:
 	ld	(ix - 6), a
 	ld	bc, 3
-	private	tmp270
-tmp270:
-	loc	0 459 32 is_stmt 1
+	private	tmp277
+tmp277:
+	loc	0 518 32 is_stmt 1
 	ld	hl, (_tabSelection+9)
-	loc	0 459 48 is_stmt 0
-	ld	de, (ix - 9)
+	loc	0 518 48 is_stmt 0
+	ld	de, (ix - 3)
 	add	hl, de
-	loc	0 459 61
+	loc	0 518 61
 	call	__irems
-	private	tmp271
-tmp271:
-	loc	0 459 29
+	private	tmp278
+tmp278:
+	loc	0 518 29
 	ld	(_tabSelection+9), hl
-	loc	0 461 23 is_stmt 1
+	loc	0 520 23 is_stmt 1
 	ld	(_cursor), iy
 	ld	de, 2
-	loc	0 462 23
+	loc	0 521 23
 	ld	(_cursor+3), de
 	ld	bc, 7
-	loc	0 464 26
+	loc	0 523 26
 	call	__imulu
-	private	tmp272
-tmp272:
+	private	tmp279
+tmp279:
 	push	hl
 	pop	de
 	ld	hl, _theme
 	add	hl, de
-	loc	0 464 13 is_stmt 0
+	loc	0 523 13 is_stmt 0
 	ld	l, (hl)
 	push	hl
 	call	_gfx_SetColor
-	private	tmp273
-tmp273:
+	private	tmp280
+tmp280:
 	pop	hl
-	loc	0 466 13 is_stmt 1
+	loc	0 525 13 is_stmt 1
 	ld	hl, 40
 	push	hl
 	ld	hl, 64
@@ -2250,39 +2379,36 @@ tmp273:
 	ld	hl, 54
 	push	hl
 	call	_gfx_FillRectangle
-	private	tmp274
-tmp274:
+	private	tmp281
+tmp281:
 	pop	hl
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 468 31
+	loc	0 527 31
 	ld	hl, 1
 	ld	(_themeLabelVisible), hl
-	loc	0 470 13
+	loc	0 529 13
 	inc	hl
 	push	hl
 	call	_drawModeElement
-	private	tmp275
-tmp275:
+	private	tmp282
+tmp282:
 	pop	hl
-	private	tmp276
-tmp276:
-	loc	0 472 17
+	private	tmp283
+tmp283:
+	loc	0 531 17
 	bit	0, (ix - 6)
-	jp	nz, BB6_53
-	private	tmp277
-tmp277:
-	loc	0 474 17
-	ld	hl, (ix + 6)
-	push	hl
-	call	_drawScreen
-	private	tmp278
-tmp278:
+	private	tmp284
+tmp284:
+	loc	0 533 17
+	call	z, _drawScreen
+	private	tmp285
+tmp285:
 	loc	0 0 17 is_stmt 0
-	jp	BB6_52
-	private	tmp279
-tmp279:
+	jp	BB6_57
+	private	tmp286
+tmp286:
 	section	.text,"ax",@progbits
 	private	func_end6
 func_end6:
@@ -2297,290 +2423,79 @@ JTI6_0:
 	dl	BB6_17
 
 	section	.text,"ax",@progbits
-	public	_drawScreen
-_drawScreen:
-	private	func_begin7
-func_begin7:
-	loc	0 672 0 is_stmt 1
-	cfi_startproc
-	call	__frameset0
-	private	tmp280
-tmp280:
-	cfi_def_cfa ix, 6
-	cfi_offset ix, -6
-	scf
-	sbc	hl, hl
-	private	tmp281
-tmp281:
-	loc	0 674 5 prologue_end
-	push	hl
-	call	_gfx_SetTextTransparentColor
-	private	tmp282
-tmp282:
-	pop	hl
-	loc	0 676 26
-	ld	hl, (_tabSelection+9)
-	ld	bc, 7
-	loc	0 676 20 is_stmt 0
-	call	__imulu
-	private	tmp283
-tmp283:
-	push	hl
-	pop	de
-	ld	hl, _theme
-	add	hl, de
-	loc	0 676 5
-	ld	l, (hl)
-	push	hl
-	call	_gfx_FillScreen
-	private	tmp284
-tmp284:
-	pop	hl
-	loc	0 678 30 is_stmt 1
-	ld	hl, (_tabSelection+9)
-	loc	0 678 24 is_stmt 0
-	ld	bc, 7
-	call	__imulu
-	private	tmp285
-tmp285:
-	push	hl
-	pop	de
-	ld	hl, _theme
-	add	hl, de
-	loc	0 678 5
-	ld	l, (hl)
-	push	hl
-	call	_gfx_SetTextBGColor
-	private	tmp286
-tmp286:
-	pop	hl
-	loc	0 679 30 is_stmt 1
-	ld	hl, (_tabSelection+9)
-	loc	0 679 24 is_stmt 0
-	ld	bc, 7
-	call	__imulu
-	private	tmp287
-tmp287:
-	push	hl
-	pop	de
-	ld	iy, _theme
-	add	iy, de
-	loc	0 679 5
-	ld	l, (iy + 3)
-	push	hl
-	call	_gfx_SetTextFGColor
-	private	tmp288
-tmp288:
-	pop	hl
-	loc	0 681 5 is_stmt 1
-	ld	hl, 14
-	push	hl
-	ld	hl, 30
-	push	hl
-	ld	hl, _.str.45
-	push	hl
-	call	_gfx_PrintStringXY
-	private	tmp289
-tmp289:
-	pop	hl
-	pop	hl
-	pop	hl
-	loc	0 683 30
-	ld	hl, (_tabSelection+9)
-	loc	0 683 24 is_stmt 0
-	ld	bc, 7
-	call	__imulu
-	private	tmp290
-tmp290:
-	push	hl
-	pop	de
-	ld	hl, _theme
-	add	hl, de
-	loc	0 683 5
-	ld	l, (hl)
-	push	hl
-	call	_gfx_SetTextBGColor
-	private	tmp291
-tmp291:
-	pop	hl
-	loc	0 684 30 is_stmt 1
-	ld	hl, (_tabSelection+9)
-	loc	0 684 24 is_stmt 0
-	ld	bc, 7
-	call	__imulu
-	private	tmp292
-tmp292:
-	push	hl
-	pop	de
-	ld	iy, _theme
-	add	iy, de
-	loc	0 684 5
-	ld	l, (iy + 1)
-	push	hl
-	call	_gfx_SetTextFGColor
-	private	tmp293
-tmp293:
-	pop	hl
-	ld	hl, 14
-	loc	0 686 5 is_stmt 1
-	push	hl
-	push	hl
-	ld	hl, _.str.46
-	push	hl
-	call	_gfx_PrintStringXY
-	private	tmp294
-tmp294:
-	pop	hl
-	pop	hl
-	pop	hl
-	ld	hl, -65
-	loc	0 688 5
-	push	hl
-	ld	hl, -8388608
-	push	hl
-	call	_drawNumber
-	private	tmp295
-tmp295:
-	pop	hl
-	pop	hl
-	loc	0 690 30
-	ld	hl, (_tabSelection+9)
-	loc	0 690 24 is_stmt 0
-	ld	bc, 7
-	call	__imulu
-	private	tmp296
-tmp296:
-	push	hl
-	pop	de
-	ld	hl, _theme
-	add	hl, de
-	loc	0 690 5
-	ld	l, (hl)
-	push	hl
-	call	_gfx_SetTextBGColor
-	private	tmp297
-tmp297:
-	pop	hl
-	loc	0 691 30 is_stmt 1
-	ld	hl, (_tabSelection+9)
-	loc	0 691 24 is_stmt 0
-	ld	bc, 7
-	call	__imulu
-	private	tmp298
-tmp298:
-	push	hl
-	pop	de
-	ld	iy, _theme
-	add	iy, de
-	loc	0 691 5
-	ld	l, (iy + 2)
-	push	hl
-	call	_gfx_SetTextFGColor
-	private	tmp299
-tmp299:
-	pop	hl
-	loc	0 693 5 is_stmt 1
-	call	_drawTab
-	private	tmp300
-tmp300:
-	loc	0 695 28
-	ld	hl, (_tabSelection+9)
-	loc	0 695 22 is_stmt 0
-	ld	bc, 7
-	call	__imulu
-	private	tmp301
-tmp301:
-	push	hl
-	pop	de
-	ld	hl, _theme
-	add	hl, de
-	loc	0 695 5
-	push	hl
-	ld	hl, (ix + 6)
-	private	tmp302
-tmp302:
-	push	hl
-	call	_printNodes
-	private	tmp303
-tmp303:
-	loc	0 697 1 is_stmt 1
-	ld	sp, ix
-	pop	ix
-	cfi_def_cfa sp, 3
-	cfi_restore ix
-	ret
-	private	tmp304
-tmp304:
-	section	.text,"ax",@progbits
-	private	func_end7
-func_end7:
-	cfi_endproc
-
-	section	.text,"ax",@progbits
 	public	_textInput
 _textInput:
-	private	func_begin8
-func_begin8:
-	loc	0 486 0
+	private	func_begin7
+func_begin7:
+	loc	0 545 0 is_stmt 1
 	cfi_startproc
-	ld	hl, -22
+	ld	hl, -13
 	call	__frameset
-	private	tmp305
-tmp305:
+	private	tmp287
+tmp287:
 	cfi_def_cfa ix, 6
 	cfi_offset ix, -6
-	ld	hl, (ix + 6)
-	ld	d, 0
-	ld	(ix - 12), de
-	lea	de, ix - 3
-	private	tmp306
-tmp306:
-	ld	(ix - 18), de
-	ld	(ix - 3), hl
-	private	tmp307
-tmp307:
-BB8_1:
-	loc	0 492 9 prologue_end
-	call	_kb_Scan
-	private	tmp308
-tmp308:
-	loc	0 0 9 is_stmt 0
-	ld	hl, _keyMap
-	ld	(ix - 6), hl
 	or	a, a
 	sbc	hl, hl
-	private	tmp309
-tmp309:
-BB8_2:
+	xor	a, a
+	private	tmp288
+tmp288:
+	ld	de, 11
+	ld	(ix - 12), hl
+	ld	(ix - 13), a
+	private	tmp289
+tmp289:
+BB7_1:
+	loc	0 551 13 prologue_end
+	ld	hl, (_regenCount)
+	private	tmp290
+tmp290:
+	loc	0 551 13 is_stmt 0
+	or	a, a
+	sbc	hl, de
+	call	pe, __setflag
+	private	tmp291
+tmp291:
+	jp	p, BB7_53
+	private	tmp292
+tmp292:
+	loc	0 553 9 is_stmt 1
+	call	_kb_Scan
+	private	tmp293
+tmp293:
+	loc	0 0 9 is_stmt 0
+	ld	hl, _keyMap
 	push	hl
-	pop	bc
-	private	tmp310
-tmp310:
-	loc	0 494 9 is_stmt 1
+	pop	iy
+	or	a, a
+	sbc	hl, hl
+BB7_3:
+	private	tmp294
+tmp294:
+	ld	(ix - 3), hl
+	private	tmp295
+tmp295:
+	loc	0 555 9 is_stmt 1
 	ld	de, 81
 	or	a, a
 	sbc	hl, de
-	jp	z, BB8_18
-	private	tmp311
-tmp311:
+	jp	z, BB7_20
+	private	tmp296
+tmp296:
 	loc	0 0 9 is_stmt 0
-	ld	(ix - 9), bc
-	private	tmp312
-tmp312:
-	loc	0 496 25 is_stmt 1
-	ld	hl, (ix - 6)
-	ld	de, (hl)
-	ld	hl, (ix - 12)
-	loc	0 496 35 is_stmt 0
+	ld	(ix - 6), iy
+	private	tmp297
+tmp297:
+	loc	0 557 25 is_stmt 1
+	ld	de, (iy)
+	loc	0 557 35 is_stmt 0
+	ld	h, 0
 	ld	l, d
-	ld	(ix - 12), hl
-	loc	0 496 17
+	loc	0 557 17
 	ld	c, 1
-	private	tmp313
-tmp313:
 	call	__sshl
-	private	tmp314
-tmp314:
+	private	tmp298
+tmp298:
 	ld	bc, 0
 	ld	c, l
 	ld	b, h
@@ -2588,119 +2503,130 @@ tmp314:
 	add	iy, bc
 	ld	l, (iy)
 	ld	h, (iy + 1)
-	ld	(ix - 15), hl
+	ld	(ix - 9), hl
 	ld	l, e
 	ld	h, d
 	ld.sis	bc, 255
 	call	__sand
-	private	tmp315
-tmp315:
+	private	tmp299
+tmp299:
 	ld	e, l
 	ld	d, h
-	loc	0 496 41
+	loc	0 557 41
 	ld	a, e
-	ld	hl, (ix - 15)
+	ld	hl, (ix - 9)
 	and	a, l
-	loc	0 496 53
+	loc	0 557 53
 	or	a, a
-	jp	z, BB8_11
-	loc	0 496 56
-	ld	bc, (ix - 9)
+	jp	z, BB7_10
+	private	tmp300
+tmp300:
+	loc	0 557 56
+	ld	bc, (ix - 3)
 	ld	hl, _keyEdge
 	add	hl, bc
 	ld	hl, (hl)
-	loc	0 496 72
+	loc	0 557 72
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB8_11
+	jp	nz, BB7_10
+	private	tmp301
+tmp301:
 	loc	0 0 72
 	ld	hl, (_cursor)
-	loc	0 496 72
+	loc	0 557 72
 	ld	bc, 3
 	or	a, a
 	sbc	hl, bc
-	jp	z, BB8_11
-	private	tmp316
-tmp316:
-	loc	0 498 27 is_stmt 1
-	ld	de, (ix - 3)
-	private	tmp317
-tmp317:
-	loc	0 498 39 is_stmt 0
+	jp	z, BB7_10
+	private	tmp302
+tmp302:
+	loc	0 559 27 is_stmt 1
+	ld	de, (_head)
+	loc	0 559 39 is_stmt 0
 	ld	hl, (_tabSelection+9)
-	loc	0 498 33
+	loc	0 559 33
 	ld	bc, 7
 	call	__imulu
-	private	tmp318
-tmp318:
+	private	tmp303
+tmp303:
 	push	hl
 	pop	bc
 	ld	iy, _theme
 	add	iy, bc
-	loc	0 498 57
-	ld	bc, (ix - 9)
-	ld	(ix - 15), bc
+	loc	0 559 57
+	ld	bc, (ix - 3)
+	ld	(ix - 9), bc
 	ld	hl, _keyCharacter
 	add	hl, bc
 	ld	hl, (hl)
-	loc	0 498 17
+	loc	0 559 17
 	push	hl
 	push	iy
 	push	de
 	call	_printChar
-	private	tmp319
-tmp319:
+	private	tmp304
+tmp304:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 500 28 is_stmt 1
+	loc	0 561 28 is_stmt 1
 	ld	hl, _keyEdge
-	ld	de, (ix - 15)
+	ld	de, (ix - 9)
 	add	hl, de
-	ld	iy, 1
-	ld	(hl), iy
-	private	tmp320
-tmp320:
-	loc	0 502 21
+	ld	de, 1
+	ld	(hl), de
+	private	tmp305
+tmp305:
+	loc	0 563 21
 	ld	hl, (_startedTyping)
-	private	tmp321
-tmp321:
-	loc	0 502 21 is_stmt 0
+	private	tmp306
+tmp306:
+	loc	0 563 21 is_stmt 0
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB8_16
-	private	tmp322
-tmp322:
-	loc	0 504 35 is_stmt 1
-	ld	(_startedTyping), iy
-	private	tmp323
-tmp323:
-	loc	0 506 25
+	ld	hl, (ix - 3)
+	ld	iy, (ix - 6)
+	jp	nz, BB7_19
+	private	tmp307
+tmp307:
+	loc	0 565 35 is_stmt 1
+	ld	hl, 1
+	ld	(_startedTyping), hl
+	loc	0 567 29
+	call	_clock
+	private	tmp308
+tmp308:
+	ld	(ix - 12), hl
+	ld	(ix - 13), e
+	private	tmp309
+tmp309:
+	loc	0 569 25
 	ld	hl, (_tabSelection)
-	private	tmp324
-tmp324:
-	loc	0 506 25 is_stmt 0
+	private	tmp310
+tmp310:
+	loc	0 569 25 is_stmt 0
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB8_9
-	private	tmp325
-tmp325:
-	loc	0 508 68 is_stmt 1
+	jp	nz, BB7_12
+	private	tmp311
+tmp311:
+	loc	0 571 68 is_stmt 1
 	ld	hl, (_tabSelection+3)
-	loc	0 508 49 is_stmt 0
+	loc	0 571 49 is_stmt 0
 	ld	bc, 3
 	call	__imulu
-	private	tmp326
-tmp326:
+	private	tmp312
+tmp312:
 	push	hl
 	pop	de
 	ld	hl, _tabSettingValue
 	add	hl, de
 	ld	bc, (hl)
-	loc	0 508 41
+	loc	0 571 41
 	push	bc
 	pop	hl
 	push	bc
@@ -2709,75 +2635,39 @@ tmp326:
 	sbc	hl, hl
 	ld	a, l
 	call	__ltof
-	private	tmp327
-tmp327:
-	loc	0 508 39
+	private	tmp313
+tmp313:
+	loc	0 571 39
 	ld	(_timer_seconds), bc
 	ld	(_timer_seconds+3), a
-	loc	0 510 33 is_stmt 1
-	call	_clock
-	private	tmp328
-tmp328:
-	loc	0 0 33 is_stmt 0
-	ld	iy, 1
-	loc	0 510 33
-	ld	(ix - 21), hl
-	ld	(ix - 22), e
-	private	tmp329
-tmp329:
-	loc	0 512 36 is_stmt 1
+	loc	0 573 36 is_stmt 1
 	or	a, a
 	sbc	hl, hl
 	ld	(_difference), hl
-	ld	hl, (ix - 12)
-	ld	a, h
+	xor	a, a
 	ld	(_difference+3), a
-	private	tmp330
-tmp330:
-BB8_9:
-	loc	0 516 25
-	ld	de, (_cursor)
-	private	tmp331
-tmp331:
-	loc	0 516 25 is_stmt 0
-	push	de
-	pop	hl
-	ld	bc, 1
-	or	a, a
-	sbc	hl, bc
-	jr	nz, BB8_13
-	private	tmp332
-tmp332:
-	loc	0 518 43 is_stmt 1
-	ld	(_themeLabelVisible), iy
-	loc	0 520 41
-	ld	hl, (_cursor+3)
-	loc	0 520 25 is_stmt 0
-	push	hl
-	call	_drawModeElement
-	private	tmp333
-tmp333:
-	loc	0 0 25
-	jr	BB8_15
-	private	tmp334
-tmp334:
-BB8_11:
-	loc	0 530 26 is_stmt 1
+	jp	BB7_13
+	private	tmp314
+tmp314:
+BB7_10:
+	loc	0 595 26
 	ld	l, (iy)
 	ld	h, (iy + 1)
-	loc	0 530 50 is_stmt 0
+	loc	0 595 50 is_stmt 0
 	ld	a, e
 	and	a, l
-	private	tmp335
-tmp335:
-	loc	0 530 24
+	private	tmp315
+tmp315:
+	loc	0 595 24
 	or	a, a
-	jr	nz, BB8_16
+	jp	nz, BB7_18
+	private	tmp316
+tmp316:
 	loc	0 0 24
-	ld	bc, (ix - 9)
-	private	tmp336
-tmp336:
-	loc	0 532 28 is_stmt 1
+	ld	bc, (ix - 3)
+	private	tmp317
+tmp317:
+	loc	0 597 28 is_stmt 1
 	push	bc
 	pop	de
 	ld	hl, _keyEdge
@@ -2786,71 +2676,118 @@ tmp336:
 	ld	(hl), de
 	push	bc
 	pop	hl
-	jr	BB8_17
-	private	tmp337
-tmp337:
-BB8_13:
-	loc	0 516 25
+	ld	iy, (ix - 6)
+	jp	BB7_19
+	private	tmp318
+tmp318:
+BB7_12:
+	loc	0 577 57
+	ld	hl, (_tabSelection+6)
+	loc	0 577 38 is_stmt 0
+	ld	bc, 3
+	call	__imulu
+	private	tmp319
+tmp319:
+	push	hl
+	pop	de
+	ld	hl, _tabSettingValue+12
+	add	hl, de
+	ld	hl, (hl)
+	loc	0 577 25
+	push	hl
+	call	_setWordLimit
+	private	tmp320
+tmp320:
+	pop	hl
+	private	tmp321
+tmp321:
+BB7_13:
+	loc	0 581 25 is_stmt 1
+	ld	de, (_cursor)
+	private	tmp322
+tmp322:
+	loc	0 581 25 is_stmt 0
+	push	de
+	pop	hl
+	ld	bc, 1
+	or	a, a
+	sbc	hl, bc
+	jp	nz, BB7_15
+	private	tmp323
+tmp323:
+	loc	0 583 43 is_stmt 1
+	ld	hl, 1
+	ld	(_themeLabelVisible), hl
+	loc	0 585 41
+	ld	hl, (_cursor+3)
+	loc	0 585 25 is_stmt 0
+	push	hl
+	call	_drawModeElement
+	private	tmp324
+tmp324:
+	loc	0 0 25
+	jp	BB7_17
+	private	tmp325
+tmp325:
+BB7_15:
+	loc	0 581 25 is_stmt 1
 	ex	de, hl
 	ld	de, 2
 	or	a, a
 	sbc	hl, de
-	jr	nz, BB8_16
-	private	tmp338
-tmp338:
-	loc	0 524 42
+	jp	nz, BB7_18
+	private	tmp326
+tmp326:
+	loc	0 589 42
 	ld	hl, (_cursor+3)
-	loc	0 524 25 is_stmt 0
+	loc	0 589 25 is_stmt 0
 	push	hl
 	call	_drawValueElement
-	private	tmp339
-tmp339:
-BB8_15:
+	private	tmp327
+tmp327:
+BB7_17:
 	loc	0 0 0
 	pop	hl
-	private	tmp340
-tmp340:
-BB8_16:
-	ld	hl, (ix - 9)
-BB8_17:
-	private	tmp341
-tmp341:
-	loc	0 494 9 is_stmt 1
+	private	tmp328
+tmp328:
+BB7_18:
+	ld	iy, (ix - 6)
+	ld	hl, (ix - 3)
+	private	tmp329
+tmp329:
+BB7_19:
+	loc	0 555 9 is_stmt 1
 	ld	de, 3
 	add	hl, de
-	private	tmp342
-tmp342:
-	ld	iy, (ix - 6)
+	private	tmp330
+tmp330:
 	lea	iy, iy + 2
-	ld	(ix - 6), iy
-	jp	BB8_2
-	private	tmp343
-tmp343:
-BB8_18:
+	jp	BB7_3
+	private	tmp331
+tmp331:
+BB7_20:
 	loc	0 0 9 is_stmt 0
 	ld	hl, _tabKeyEdge
-	ld	(ix - 9), hl
+	push	hl
+	pop	bc
 	ld	hl, _tabKeyMap
+	ld	(ix - 3), hl
+	or	a, a
+	sbc	hl, hl
+BB7_21:
 	ld	(ix - 6), hl
-	ld	bc, 0
-BB8_19:
-	private	tmp344
-tmp344:
-	loc	0 538 9 is_stmt 1
-	push	bc
-	pop	hl
+	private	tmp332
+tmp332:
+	loc	0 603 9 is_stmt 1
 	ld	de, 4
 	or	a, a
 	sbc	hl, de
-	jp	z, BB8_27
-	private	tmp345
-tmp345:
-	loc	0 0 9 is_stmt 0
-	ld	(ix - 15), bc
-	private	tmp346
-tmp346:
-	loc	0 540 17 is_stmt 1
+	jp	z, BB7_30
+	private	tmp333
+tmp333:
+	loc	0 605 17
 	ld	hl, -720866
+	ld	(ix - 9), bc
 	push	de
 	ld	e, (hl)
 	inc	hl
@@ -2858,68 +2795,64 @@ tmp346:
 	ld	iyl, e
 	ld	iyh, d
 	pop	de
-	loc	0 540 30 is_stmt 0
-	ld	hl, (ix - 6)
+	loc	0 605 30 is_stmt 0
+	ld	hl, (ix - 3)
 	ld	hl, (hl)
-	loc	0 540 17
+	loc	0 605 17
 	ld.sis	bc, 255
-	private	tmp347
-tmp347:
 	call	__sand
-	private	tmp348
-tmp348:
+	private	tmp334
+tmp334:
 	ld	e, l
 	ld	d, h
-	loc	0 540 28
+	loc	0 605 28
 	ld	a, e
 	and	a, iyl
-	loc	0 540 43
+	ld	bc, (ix - 9)
+	loc	0 605 43
 	or	a, a
-	jp	z, BB8_24
-	loc	0 540 46
-	ld	hl, (ix - 9)
+	jp	z, BB7_26
+	private	tmp335
+tmp335:
+	loc	0 0 43
+	push	bc
+	pop	hl
+	loc	0 605 46
 	ld	hl, (hl)
-	loc	0 540 65
+	loc	0 605 65
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB8_24
+	jp	nz, BB7_26
+	private	tmp336
+tmp336:
 	loc	0 0 65
 	ld	hl, (_startedTyping)
-	loc	0 540 65
+	loc	0 605 65
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB8_24
-	private	tmp349
-tmp349:
-	loc	0 542 31 is_stmt 1
-	ld	hl, (ix - 3)
-	private	tmp350
-tmp350:
-	loc	0 542 17 is_stmt 0
-	ld	de, (ix - 15)
-	push	de
+	jp	nz, BB7_26
+	private	tmp337
+tmp337:
+	loc	0 607 17 is_stmt 1
+	ld	hl, (ix - 6)
 	push	hl
 	call	_tabNavigation
-	private	tmp351
-tmp351:
-	loc	0 0 17
-	ld	bc, (ix - 15)
-	loc	0 542 17
+	private	tmp338
+tmp338:
+	loc	0 0 17 is_stmt 0
+	ld	iy, (ix - 9)
+	loc	0 607 17
 	pop	hl
-	pop	hl
-	ld	iy, 1
-	ld	hl, (ix - 9)
-	loc	0 544 31 is_stmt 1
-	ld	(hl), iy
-	push	hl
-	pop	iy
-	jr	BB8_26
-	private	tmp352
-tmp352:
-BB8_24:
-	loc	0 546 26
+	loc	0 609 31 is_stmt 1
+	ld	hl, 1
+	lea	bc, iy
+	jp	BB7_28
+	private	tmp339
+tmp339:
+BB7_26:
+	loc	0 611 26
 	ld	hl, -720866
 	push	de
 	ld	e, (hl)
@@ -2928,44 +2861,47 @@ BB8_24:
 	ld	l, e
 	ld	h, d
 	pop	de
-	loc	0 546 37 is_stmt 0
+	loc	0 611 37 is_stmt 0
 	ld	a, e
 	and	a, l
-	private	tmp353
-tmp353:
-	loc	0 546 24
+	private	tmp340
+tmp340:
+	loc	0 611 24
 	or	a, a
-	ld	iy, (ix - 9)
-	ld	bc, (ix - 15)
-	jr	nz, BB8_26
-	private	tmp354
-tmp354:
-	loc	0 548 31 is_stmt 1
+	jp	nz, BB7_29
+	private	tmp341
+tmp341:
+	loc	0 613 31 is_stmt 1
 	or	a, a
 	sbc	hl, hl
+	push	bc
+	pop	iy
+	private	tmp342
+tmp342:
+BB7_28:
+	loc	0 0 0 is_stmt 0
 	ld	(iy), hl
-	private	tmp355
-tmp355:
-BB8_26:
-	loc	0 538 33
-	inc	bc
-	private	tmp356
-tmp356:
-	loc	0 0 33 is_stmt 0
-	lea	hl, iy
-	loc	0 538 9
-	ld	iy, (ix - 6)
+	private	tmp343
+tmp343:
+BB7_29:
+	ld	hl, (ix - 6)
+	loc	0 603 33 is_stmt 1
+	inc	hl
+	private	tmp344
+tmp344:
+	loc	0 603 9 is_stmt 0
+	ld	iy, (ix - 3)
 	lea	iy, iy + 2
-	ld	(ix - 6), iy
-	push	hl
+	ld	(ix - 3), iy
+	push	bc
 	pop	iy
 	lea	iy, iy + 3
-	ld	(ix - 9), iy
-	jp	BB8_19
-	private	tmp357
-tmp357:
-BB8_27:
-	loc	0 554 13 is_stmt 1
+	lea	bc, iy
+	jp	BB7_21
+	private	tmp345
+tmp345:
+BB7_30:
+	loc	0 619 13 is_stmt 1
 	ld	hl, -720868
 	push	de
 	ld	e, (hl)
@@ -2974,49 +2910,43 @@ BB8_27:
 	ld	l, e
 	ld	h, d
 	pop	de
-	loc	0 554 24 is_stmt 0
+	loc	0 619 24 is_stmt 0
 	ld.sis	bc, 1
 	call	__sand
-	private	tmp358
-tmp358:
-	loc	0 554 39
+	private	tmp346
+tmp346:
+	loc	0 619 39
 	bit	0, l
-	jp	z, BB8_31
+	jr	z, BB7_34
 	loc	0 0 39
 	ld	hl, (_tabKeyEdge+12)
-	loc	0 554 39
+	loc	0 619 39
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB8_31
+	jr	nz, BB7_34
 	loc	0 0 39
 	ld	hl, (_startedTyping)
-	loc	0 554 39
+	loc	0 619 39
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	nz, BB8_31
-	private	tmp359
-tmp359:
-	loc	0 556 27 is_stmt 1
-	ld	hl, (ix - 3)
-	private	tmp360
-tmp360:
-	loc	0 556 13 is_stmt 0
-	ld	de, 4
-	push	de
+	jr	nz, BB7_34
+	private	tmp347
+tmp347:
+	loc	0 621 13 is_stmt 1
+	ld	hl, 4
 	push	hl
 	call	_tabNavigation
-	private	tmp361
-tmp361:
-	pop	hl
+	private	tmp348
+tmp348:
 	pop	hl
 	ld	hl, 1
-	jr	BB8_32
-	private	tmp362
-tmp362:
-BB8_31:
-	loc	0 560 22 is_stmt 1
+	jr	BB7_35
+	private	tmp349
+tmp349:
+BB7_34:
+	loc	0 625 22
 	ld	hl, -720868
 	push	de
 	ld	e, (hl)
@@ -3025,22 +2955,22 @@ BB8_31:
 	ld	l, e
 	ld	h, d
 	pop	de
-	loc	0 560 33 is_stmt 0
+	loc	0 625 33 is_stmt 0
 	ld.sis	bc, 1
 	call	__sand
-	private	tmp363
-tmp363:
-	loc	0 560 20
+	private	tmp350
+tmp350:
+	loc	0 625 20
 	bit	0, l
 	ld	hl, 0
-	jr	nz, BB8_33
-BB8_32:
+	jr	nz, BB7_36
+BB7_35:
 	loc	0 0 0
 	ld	(_tabKeyEdge+12), hl
-	private	tmp364
-tmp364:
-BB8_33:
-	loc	0 566 13 is_stmt 1
+	private	tmp351
+tmp351:
+BB7_36:
+	loc	0 631 13 is_stmt 1
 	ld	hl, -720868
 	push	de
 	ld	e, (hl)
@@ -3049,51 +2979,36 @@ BB8_33:
 	ld	l, e
 	ld	h, d
 	pop	de
-	loc	0 566 24 is_stmt 0
+	loc	0 631 24 is_stmt 0
 	ld	a, l
-	private	tmp365
-tmp365:
-	loc	0 566 13
+	private	tmp352
+tmp352:
+	loc	0 631 13
 	bit	6, a
-	jp	nz, BB8_50
-	private	tmp366
-tmp366:
-	loc	0 572 12 is_stmt 1
+	jp	nz, BB7_53
+	private	tmp353
+tmp353:
+	loc	0 637 12 is_stmt 1
 	call	_getSelectionLine
-	private	tmp367
-tmp367:
-	loc	0 572 12 is_stmt 0
+	private	tmp354
+tmp354:
+	loc	0 637 53 is_stmt 0
 	ld	de, 2
 	or	a, a
 	sbc	hl, de
-	jp	nz, BB8_38
-	private	tmp368
-tmp368:
-	loc	0 574 37 is_stmt 1
-	ld	hl, _malloc
-	push	hl
-	ld	hl, 8
-	push	hl
-	ld	hl, -112
-	push	hl
-	call	_gfx_AllocSprite
-	private	tmp369
-tmp369:
-	pop	de
-	pop	de
-	pop	de
-	private	tmp370
-tmp370:
-	loc	0 575 17
+	jp	nz, BB7_42
+	loc	0 637 57
+	call	_finishedPrinting
+	private	tmp355
+tmp355:
+	loc	0 637 12
 	add	hl, bc
-	private	tmp371
-tmp371:
 	or	a, a
 	sbc	hl, bc
-	jp	z, BB8_50
-	loc	0 0 17 is_stmt 0
-	ld	(ix - 6), hl
-	loc	0 577 37 is_stmt 1
+	jp	nz, BB7_42
+	private	tmp356
+tmp356:
+	loc	0 639 37 is_stmt 1
 	ld	hl, _malloc
 	push	hl
 	ld	hl, 8
@@ -3101,73 +3016,99 @@ tmp371:
 	ld	hl, -112
 	push	hl
 	call	_gfx_AllocSprite
-	private	tmp372
-tmp372:
+	private	tmp357
+tmp357:
+	loc	0 0 37 is_stmt 0
+	ld	de, 8
+	loc	0 639 37
+	pop	bc
+	pop	bc
+	pop	bc
+	private	tmp358
+tmp358:
+	loc	0 640 17 is_stmt 1
+	add	hl, bc
+	private	tmp359
+tmp359:
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB7_53
+	loc	0 0 17 is_stmt 0
+	ld	(ix - 3), hl
+	loc	0 642 37 is_stmt 1
+	ld	hl, _malloc
+	push	hl
+	push	de
+	ld	hl, -112
+	push	hl
+	call	_gfx_AllocSprite
+	private	tmp360
+tmp360:
 	push	hl
 	pop	de
 	pop	hl
 	pop	hl
 	pop	hl
-	private	tmp373
-tmp373:
-	loc	0 578 17
+	private	tmp361
+tmp361:
+	loc	0 643 17
 	push	de
 	pop	hl
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	z, BB8_49
-	private	tmp374
-tmp374:
+	jp	z, BB7_52
+	private	tmp362
+tmp362:
 	loc	0 0 17 is_stmt 0
 	ld	hl, 118
-	loc	0 580 13 is_stmt 1
+	loc	0 645 13 is_stmt 1
 	push	hl
 	ld	hl, 16
 	push	hl
-	ld	hl, (ix - 6)
+	ld	hl, (ix - 3)
 	push	hl
-	ld	(ix - 9), de
+	ld	(ix - 6), de
 	call	_gfx_GetSprite
-	private	tmp375
-tmp375:
+	private	tmp363
+tmp363:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 581 13
+	loc	0 646 13
 	ld	hl, 118
 	push	hl
 	ld	hl, 160
 	push	hl
-	ld	hl, (ix - 9)
+	ld	hl, (ix - 6)
 	push	hl
 	call	_gfx_GetSprite
-	private	tmp376
-tmp376:
+	private	tmp364
+tmp364:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 583 32
+	loc	0 648 32
 	ld	hl, (_tabSelection+9)
 	ld	de, 7
 	push	de
 	pop	bc
-	loc	0 583 26 is_stmt 0
+	loc	0 648 26 is_stmt 0
 	call	__imulu
-	private	tmp377
-tmp377:
+	private	tmp365
+tmp365:
 	push	hl
 	pop	de
 	ld	hl, _theme
 	add	hl, de
-	loc	0 583 13
+	loc	0 648 13
 	ld	l, (hl)
 	push	hl
 	call	_gfx_SetColor
-	private	tmp378
-tmp378:
+	private	tmp366
+tmp366:
 	pop	hl
-	loc	0 584 13 is_stmt 1
+	loc	0 649 13 is_stmt 1
 	ld	hl, 40
 	push	hl
 	ld	hl, 288
@@ -3177,107 +3118,99 @@ tmp378:
 	ld	hl, 16
 	push	hl
 	call	_gfx_FillRectangle
-	private	tmp379
-tmp379:
+	private	tmp367
+tmp367:
 	pop	hl
 	pop	hl
 	pop	hl
 	pop	hl
-	private	tmp380
-tmp380:
-	loc	0 586 13
-	ld	hl, (ix - 18)
-	private	tmp381
-tmp381:
+	loc	0 651 13
+	ld	hl, _head
 	push	hl
-	private	tmp382
-tmp382:
 	call	_clearNodeLine
-	private	tmp383
-tmp383:
+	private	tmp368
+tmp368:
 	pop	hl
-	loc	0 588 24
-	ld	de, (ix - 3)
-	private	tmp384
-tmp384:
-	loc	0 588 36 is_stmt 0
+	loc	0 653 24
+	ld	de, (_head)
+	loc	0 653 36 is_stmt 0
 	ld	hl, (_tabSelection+9)
-	loc	0 588 30
+	loc	0 653 30
 	ld	bc, 7
 	call	__imulu
-	private	tmp385
-tmp385:
+	private	tmp369
+tmp369:
 	push	hl
 	pop	bc
 	ld	hl, _theme
 	add	hl, bc
-	loc	0 588 13
+	loc	0 653 13
 	push	hl
 	push	de
 	call	_printNodes
-	private	tmp386
-tmp386:
+	private	tmp370
+tmp370:
 	pop	hl
 	pop	hl
-	loc	0 590 13 is_stmt 1
+	loc	0 655 13 is_stmt 1
 	ld	hl, 102
 	push	hl
 	ld	hl, 16
 	push	hl
-	ld	hl, (ix - 6)
+	ld	hl, (ix - 3)
 	push	hl
 	call	_gfx_Sprite
-	private	tmp387
-tmp387:
+	private	tmp371
+tmp371:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 591 13
+	loc	0 656 13
 	ld	hl, 102
 	push	hl
 	ld	hl, 160
 	push	hl
-	ld	hl, (ix - 9)
+	ld	hl, (ix - 6)
 	push	hl
 	call	_gfx_Sprite
-	private	tmp388
-tmp388:
+	private	tmp372
+tmp372:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 593 13
+	loc	0 658 13
+	ld	hl, (ix - 3)
+	push	hl
+	call	_free
+	private	tmp373
+tmp373:
+	pop	hl
+	loc	0 659 13
 	ld	hl, (ix - 6)
 	push	hl
 	call	_free
-	private	tmp389
-tmp389:
+	private	tmp374
+tmp374:
 	pop	hl
-	loc	0 594 13
-	ld	hl, (ix - 9)
-	push	hl
-	call	_free
-	private	tmp390
-tmp390:
-	pop	hl
-	loc	0 596 32
+	loc	0 661 32
 	ld	hl, (_tabSelection+9)
-	loc	0 596 26 is_stmt 0
+	loc	0 661 26 is_stmt 0
 	ld	bc, 7
 	call	__imulu
-	private	tmp391
-tmp391:
+	private	tmp375
+tmp375:
 	push	hl
 	pop	de
 	ld	iy, _theme
 	add	iy, de
-	loc	0 596 13
+	loc	0 661 13
 	ld	l, (iy + 1)
 	push	hl
 	call	_gfx_SetColor
-	private	tmp392
-tmp392:
+	private	tmp376
+tmp376:
 	pop	hl
-	loc	0 598 13 is_stmt 1
+	loc	0 663 13 is_stmt 1
 	ld	hl, 8
 	push	hl
 	ld	hl, 2
@@ -3287,206 +3220,193 @@ tmp392:
 	ld	hl, 16
 	push	hl
 	call	_gfx_FillRectangle
-	private	tmp393
-tmp393:
+	private	tmp377
+tmp377:
 	pop	hl
 	pop	hl
 	pop	hl
 	pop	hl
-	private	tmp394
-tmp394:
-BB8_38:
-	loc	0 602 23
+	private	tmp378
+tmp378:
+BB7_42:
+	loc	0 667 13
+	ld	hl, (_startedTyping)
+	private	tmp379
+tmp379:
+	loc	0 667 13 is_stmt 0
+	ld	de, 1
+	or	a, a
+	sbc	hl, de
+	jp	nz, BB7_48
+	private	tmp380
+tmp380:
+	loc	0 669 27 is_stmt 1
 	call	_clock
-	private	tmp395
-tmp395:
-	loc	0 603 31
-	ld	bc, (ix - 21)
-	ld	a, (ix - 22)
+	private	tmp381
+tmp381:
+	loc	0 670 35
+	ld	bc, (ix - 12)
+	ld	a, (ix - 13)
 	call	__lsub
-	private	tmp396
-tmp396:
+	private	tmp382
+tmp382:
 	push	hl
 	pop	bc
 	ld	a, e
-	loc	0 603 19 is_stmt 0
+	loc	0 670 23 is_stmt 0
 	call	__ultof
-	private	tmp397
-tmp397:
-	loc	0 603 40
+	private	tmp383
+tmp383:
+	loc	0 670 44
 	or	a, a
 	sbc	hl, hl
 	ld	e, 56
 	call	__fmul
-	private	tmp398
-tmp398:
-	loc	0 0 40
-	ld	(ix - 6), bc
-	loc	0 603 17
-	ld	(_elapsed), bc
-	ld	(ix - 9), a
-	ld	(_elapsed+3), a
-	private	tmp399
-tmp399:
-	loc	0 605 13 is_stmt 1
-	ld	bc, (_startedTyping)
-	ld	iy, (_tabSelection)
-	loc	0 605 32 is_stmt 0
+	private	tmp384
+tmp384:
 	push	bc
-	pop	hl
-	ld	de, 1
-	or	a, a
-	sbc	hl, de
-	jr	nz, BB8_41
-	private	tmp400
-tmp400:
-	lea	hl, iy
+	pop	de
+	ld	iyl, a
+	loc	0 670 21
+	ld	(_elapsed), de
+	ld	(_elapsed+3), a
+	private	tmp385
+tmp385:
+	loc	0 672 17 is_stmt 1
+	ld	hl, (_tabSelection)
+	private	tmp386
+tmp386:
+	loc	0 672 17 is_stmt 0
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	nz, BB8_41
-	private	tmp401
-tmp401:
-	loc	0 607 26 is_stmt 1
+	jr	nz, BB7_45
+	private	tmp387
+tmp387:
+	loc	0 674 30 is_stmt 1
 	ld	bc, (_timer_seconds)
 	ld	a, (_timer_seconds+3)
-	loc	0 607 40 is_stmt 0
-	ld	hl, (ix - 6)
-	ld	e, (ix - 9)
+	loc	0 674 44 is_stmt 0
+	ex	de, hl
+	ld	e, iyl
 	call	__fsub
-	private	tmp402
-tmp402:
+	private	tmp388
+tmp388:
 	ld	l, a
-	loc	0 607 24
+	loc	0 674 28
 	ld	(_difference), bc
 	ld	(_difference+3), a
-	jr	BB8_44
-	private	tmp403
-tmp403:
-BB8_41:
-	loc	0 611 39 is_stmt 1
-	push	bc
-	pop	hl
+	jr	BB7_47
+	private	tmp389
+tmp389:
+BB7_45:
+	loc	0 672 17 is_stmt 1
 	ld	de, 1
 	or	a, a
 	sbc	hl, de
-	jr	nz, BB8_45
-	lea	hl, iy
-	ld	de, 1
-	or	a, a
-	sbc	hl, de
-	jr	nz, BB8_45
-	private	tmp404
-tmp404:
-	loc	0 613 32
+	jr	nz, BB7_48
+	private	tmp390
+tmp390:
+	loc	0 680 36
 	call	_getWordsTyped
-	private	tmp405
-tmp405:
+	private	tmp391
+tmp391:
 	push	hl
 	pop	bc
-	loc	0 613 24 is_stmt 0
+	loc	0 680 28 is_stmt 0
 	push	bc
 	pop	iy
 	add	iy, iy
 	sbc	hl, hl
 	ld	a, l
 	call	__ltof
-	private	tmp406
-tmp406:
+	private	tmp392
+tmp392:
 	ld	l, a
-	private	tmp407
-tmp407:
-BB8_44:
+	private	tmp393
+tmp393:
+BB7_47:
 	loc	0 0 0
 	push	hl
 	push	bc
 	call	_drawNumber
-	private	tmp408
-tmp408:
+	private	tmp394
+tmp394:
 	pop	hl
 	pop	hl
-	private	tmp409
-tmp409:
-BB8_45:
-	loc	0 617 15 is_stmt 1
+	private	tmp395
+tmp395:
+BB7_48:
+	loc	0 686 15 is_stmt 1
 	ld	bc, (_difference)
 	ld	a, (_difference+3)
 	ld	iy, (_tabSelection)
-	loc	0 617 30 is_stmt 0
+	loc	0 686 30 is_stmt 0
 	or	a, a
 	sbc	hl, hl
-	ld	de, (ix - 12)
-	ld	e, d
+	ld	e, h
 	call	__fcmp
-	private	tmp410
-tmp410:
-	jp	p, BB8_47
+	private	tmp396
+tmp396:
+	loc	0 0 30
+	ld	de, 11
+	loc	0 686 30
+	jp	p, BB7_50
 	lea	hl, iy
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jp	z, BB8_1
-BB8_47:
-	loc	0 617 59
-	call	_getWordsTyped
-	private	tmp411
-tmp411:
-	push	hl
-	pop	iy
-	loc	0 617 97
-	ld	hl, (_tabSelection+6)
-	loc	0 617 78
-	ld	bc, 3
-	call	__imulu
-	private	tmp412
-tmp412:
-	push	hl
-	pop	de
-	ld	hl, _tabSettingValue+12
-	add	hl, de
-	ld	hl, (hl)
-	loc	0 617 114
-	ld	de, (_tabSelection)
-	lea	bc, iy
-	private	tmp413
-tmp413:
-	loc	0 617 5
+	jp	z, BB7_1
+BB7_50:
+	loc	0 686 60
+	call	_finishedTyping
+	private	tmp397
+tmp397:
+	loc	0 0 60
+	ld	de, 11
+	private	tmp398
+tmp398:
+	loc	0 686 5
+	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	call	pe, __setflag
-	private	tmp414
-tmp414:
-	jp	m, BB8_50
-	ex	de, hl
-	ld	de, 1
+	jp	nz, BB7_53
+	private	tmp399
+tmp399:
+	loc	0 0 0
+	ld	hl, (_tabSelection)
+	private	tmp400
+tmp400:
+	loc	0 686 5
+	ld	bc, 1
 	or	a, a
-	sbc	hl, de
-	jp	z, BB8_1
-	jp	BB8_50
-BB8_49:
-	private	tmp415
-tmp415:
-	loc	0 578 29 is_stmt 1
-	ld	hl, (ix - 6)
+	sbc	hl, bc
+	jp	z, BB7_1
+	jp	BB7_53
+BB7_52:
+	private	tmp401
+tmp401:
+	loc	0 643 29 is_stmt 1
+	ld	hl, (ix - 3)
 	push	hl
 	call	_free
-	private	tmp416
-tmp416:
+	private	tmp402
+tmp402:
 	pop	hl
-	private	tmp417
-tmp417:
-BB8_50:
-	loc	0 619 1
+	private	tmp403
+tmp403:
+BB7_53:
+	loc	0 688 1
 	ld	sp, ix
 	pop	ix
 	cfi_def_cfa sp, 3
 	cfi_restore ix
 	ret
-	private	tmp418
-tmp418:
+	private	tmp404
+tmp404:
 	section	.text,"ax",@progbits
-	private	func_end8
-func_end8:
+	private	func_end7
+func_end7:
 	cfi_endproc
 	file	5 "/Users/evan/ti-workspace" "CEdev/include/time.h" md5 0xe5c4101d3ba5f3a5bf30d183fe598adb
 	file	6 "/Users/evan/ti-workspace" "CEdev/include/cdefs.h" md5 0x0894ea5ac057d8787ea29df39deb1453
@@ -3494,36 +3414,36 @@ func_end8:
 	section	.text,"ax",@progbits
 	public	_drawTab
 _drawTab:
-	private	func_begin9
-func_begin9:
-	loc	0 621 0
+	private	func_begin8
+func_begin8:
+	loc	0 690 0
 	cfi_startproc
 	ld	hl, -3
 	call	__frameset
-	private	tmp419
-tmp419:
+	private	tmp405
+tmp405:
 	cfi_def_cfa ix, 6
 	cfi_offset ix, -6
 	loc	0 0 0 is_stmt 0
 	ld	iy, _theme
-	loc	0 623 24 prologue_end is_stmt 1
+	loc	0 692 24 prologue_end is_stmt 1
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
-	loc	0 623 18 is_stmt 0
+	loc	0 692 18 is_stmt 0
 	call	__imulu
-	private	tmp420
-tmp420:
+	private	tmp406
+tmp406:
 	push	hl
 	pop	de
 	add	iy, de
-	loc	0 623 5
+	loc	0 692 5
 	ld	l, (iy + 5)
 	push	hl
 	call	_gfx_SetColor
-	private	tmp421
-tmp421:
+	private	tmp407
+tmp407:
 	pop	hl
-	loc	0 625 5 is_stmt 1
+	loc	0 694 5 is_stmt 1
 	ld	hl, 24
 	push	hl
 	ld	hl, 264
@@ -3533,13 +3453,13 @@ tmp421:
 	ld	hl, 28
 	push	hl
 	call	_gfx_FillRectangle
-	private	tmp422
-tmp422:
+	private	tmp408
+tmp408:
 	pop	hl
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 627 5
+	loc	0 696 5
 	ld	hl, 6
 	push	hl
 	ld	hl, 48
@@ -3547,12 +3467,12 @@ tmp422:
 	ld	hl, 28
 	push	hl
 	call	_gfx_FillCircle
-	private	tmp423
-tmp423:
+	private	tmp409
+tmp409:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 628 5
+	loc	0 697 5
 	ld	hl, 6
 	push	hl
 	ld	hl, 48
@@ -3560,12 +3480,12 @@ tmp423:
 	ld	hl, 292
 	push	hl
 	call	_gfx_FillCircle
-	private	tmp424
-tmp424:
+	private	tmp410
+tmp410:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 630 5
+	loc	0 699 5
 	ld	hl, 6
 	push	hl
 	ld	hl, 59
@@ -3573,12 +3493,12 @@ tmp424:
 	ld	hl, 28
 	push	hl
 	call	_gfx_FillCircle
-	private	tmp425
-tmp425:
+	private	tmp411
+tmp411:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 631 5
+	loc	0 700 5
 	ld	hl, 6
 	push	hl
 	ld	hl, 59
@@ -3586,14 +3506,14 @@ tmp425:
 	ld	hl, 292
 	push	hl
 	call	_gfx_FillCircle
-	private	tmp426
-tmp426:
+	private	tmp412
+tmp412:
 	pop	hl
 	pop	hl
 	pop	hl
-	private	tmp427
-tmp427:
-	loc	0 635 9
+	private	tmp413
+tmp413:
+	loc	0 704 9
 	ld	hl, 12
 	push	hl
 	ld	hl, 6
@@ -3603,13 +3523,13 @@ tmp427:
 	ld	hl, 22
 	push	hl
 	call	_gfx_FillRectangle
-	private	tmp428
-tmp428:
+	private	tmp414
+tmp414:
 	pop	hl
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 636 9
+	loc	0 705 9
 	ld	hl, 12
 	push	hl
 	ld	hl, 6
@@ -3619,84 +3539,84 @@ tmp428:
 	ld	hl, 293
 	push	hl
 	call	_gfx_FillRectangle
-	private	tmp429
-tmp429:
+	private	tmp415
+tmp415:
 	pop	hl
 	pop	hl
 	pop	hl
 	pop	hl
-	private	tmp430
-tmp430:
-	loc	0 640 23
+	private	tmp416
+tmp416:
+	loc	0 709 23
 	ld	hl, 1
 	ld	(_themeLabelVisible), hl
 	ld	de, 3
 	ld	bc, 0
-BB9_1:
-	private	tmp431
-tmp431:
-	loc	0 642 5
+BB8_1:
+	private	tmp417
+tmp417:
+	loc	0 711 5
 	push	bc
 	pop	hl
 	or	a, a
 	sbc	hl, de
-	jp	z, BB9_3
-	private	tmp432
-tmp432:
-	loc	0 644 9
+	jp	z, BB8_3
+	private	tmp418
+tmp418:
+	loc	0 713 9
 	push	bc
 	ld	(ix - 3), bc
 	call	_drawModeElement
-	private	tmp433
-tmp433:
+	private	tmp419
+tmp419:
 	loc	0 0 9 is_stmt 0
 	ld	bc, (ix - 3)
 	ld	de, 3
-	loc	0 644 9
+	loc	0 713 9
 	pop	hl
-	private	tmp434
-tmp434:
-	loc	0 642 29 is_stmt 1
+	private	tmp420
+tmp420:
+	loc	0 711 29 is_stmt 1
 	inc	bc
-	private	tmp435
-tmp435:
+	private	tmp421
+tmp421:
 	loc	0 0 29 is_stmt 0
-	jp	BB9_1
-	private	tmp436
-tmp436:
-BB9_3:
-	loc	0 648 24 is_stmt 1
+	jp	BB8_1
+	private	tmp422
+tmp422:
+BB8_3:
+	loc	0 717 24 is_stmt 1
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
-	loc	0 648 18 is_stmt 0
+	loc	0 717 18 is_stmt 0
 	call	__imulu
-	private	tmp437
-tmp437:
+	private	tmp423
+tmp423:
 	push	hl
 	pop	de
 	ld	hl, _theme
 	add	hl, de
-	loc	0 648 5
+	loc	0 717 5
 	ld	l, (hl)
 	push	hl
 	call	_gfx_SetColor
-	private	tmp438
-tmp438:
+	private	tmp424
+tmp424:
 	pop	hl
 	ld	hl, 3
-	loc	0 650 5 is_stmt 1
+	loc	0 719 5 is_stmt 1
 	push	hl
 	ld	hl, 51
 	push	hl
 	ld	hl, 179
 	push	hl
 	call	_gfx_FillCircle
-	private	tmp439
-tmp439:
+	private	tmp425
+tmp425:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 651 5
+	loc	0 720 5
 	ld	hl, 3
 	push	hl
 	ld	hl, 57
@@ -3704,12 +3624,12 @@ tmp439:
 	ld	hl, 179
 	push	hl
 	call	_gfx_FillCircle
-	private	tmp440
-tmp440:
+	private	tmp426
+tmp426:
 	pop	hl
 	pop	hl
 	pop	hl
-	loc	0 653 5
+	loc	0 722 5
 	ld	hl, 6
 	push	hl
 	inc	hl
@@ -3719,120 +3639,120 @@ tmp440:
 	ld	hl, 176
 	push	hl
 	call	_gfx_FillRectangle
-	private	tmp441
-tmp441:
+	private	tmp427
+tmp427:
 	pop	hl
 	pop	hl
 	pop	hl
 	pop	hl
 	ld	bc, 4
 	ld	de, 0
-BB9_4:
-	private	tmp442
-tmp442:
-	loc	0 655 5
+BB8_4:
+	private	tmp428
+tmp428:
+	loc	0 724 5
 	push	de
 	pop	hl
 	or	a, a
 	sbc	hl, bc
-	jp	z, BB9_6
-	private	tmp443
-tmp443:
-	loc	0 657 9
+	jp	z, BB8_6
+	private	tmp429
+tmp429:
+	loc	0 726 9
 	push	de
 	ld	(ix - 3), de
 	call	_drawValueElement
-	private	tmp444
-tmp444:
+	private	tmp430
+tmp430:
 	loc	0 0 9 is_stmt 0
 	ld	bc, 4
 	ld	de, (ix - 3)
-	loc	0 657 9
+	loc	0 726 9
 	pop	hl
-	private	tmp445
-tmp445:
-	loc	0 655 29 is_stmt 1
+	private	tmp431
+tmp431:
+	loc	0 724 29 is_stmt 1
 	inc	de
-	private	tmp446
-tmp446:
+	private	tmp432
+tmp432:
 	loc	0 0 29 is_stmt 0
-	jp	BB9_4
-	private	tmp447
-tmp447:
-BB9_6:
-	loc	0 661 30 is_stmt 1
+	jp	BB8_4
+	private	tmp433
+tmp433:
+BB8_6:
+	loc	0 730 30 is_stmt 1
 	ld	hl, (_tabSelection+9)
 	ld	bc, 7
-	loc	0 661 24 is_stmt 0
+	loc	0 730 24 is_stmt 0
 	call	__imulu
-	private	tmp448
-tmp448:
+	private	tmp434
+tmp434:
 	push	hl
 	pop	de
 	ld	hl, _theme
 	add	hl, de
-	loc	0 661 5
+	loc	0 730 5
 	ld	l, (hl)
 	push	hl
 	call	_gfx_SetTextBGColor
-	private	tmp449
-tmp449:
+	private	tmp435
+tmp435:
 	pop	hl
-	loc	0 662 30 is_stmt 1
+	loc	0 731 30 is_stmt 1
 	ld	hl, (_tabSelection+9)
-	loc	0 662 24 is_stmt 0
+	loc	0 731 24 is_stmt 0
 	ld	bc, 7
 	call	__imulu
-	private	tmp450
-tmp450:
+	private	tmp436
+tmp436:
 	push	hl
 	pop	de
 	ld	iy, _theme
 	add	iy, de
-	loc	0 662 5
+	loc	0 731 5
 	ld	l, (iy + 2)
 	push	hl
 	call	_gfx_SetTextFGColor
-	private	tmp451
-tmp451:
+	private	tmp437
+tmp437:
 	pop	hl
-	loc	0 664 24 is_stmt 1
+	loc	0 733 24 is_stmt 1
 	ld	hl, (_tabSelection+9)
-	loc	0 664 18 is_stmt 0
+	loc	0 733 18 is_stmt 0
 	ld	bc, 7
 	call	__imulu
-	private	tmp452
-tmp452:
+	private	tmp438
+tmp438:
 	push	hl
 	pop	de
 	ld	iy, _theme
 	add	iy, de
-	loc	0 664 5
+	loc	0 733 5
 	ld	l, (iy + 2)
 	push	hl
 	call	_gfx_SetColor
-	private	tmp453
-tmp453:
+	private	tmp439
+tmp439:
 	pop	hl
-	loc	0 666 24 is_stmt 1
+	loc	0 735 24 is_stmt 1
 	ld	hl, (_tabSelection+9)
-	loc	0 666 18 is_stmt 0
+	loc	0 735 18 is_stmt 0
 	ld	bc, 7
 	call	__imulu
-	private	tmp454
-tmp454:
+	private	tmp440
+tmp440:
 	push	hl
 	pop	de
 	ld	hl, _theme
 	add	hl, de
-	loc	0 666 5
+	loc	0 735 5
 	ld	l, (hl)
 	push	hl
 	call	_gfx_SetColor
-	private	tmp455
-tmp455:
+	private	tmp441
+tmp441:
 	pop	hl
-	loc	0 668 5 is_stmt 1
+	loc	0 737 5 is_stmt 1
 	ld	hl, 218
 	push	hl
 	ld	hl, 226
@@ -3840,16 +3760,280 @@ tmp455:
 	ld	hl, _.str.44
 	push	hl
 	call	_gfx_PrintStringXY
-	private	tmp456
-tmp456:
-	loc	0 670 1
+	private	tmp442
+tmp442:
+	loc	0 739 1
 	ld	sp, ix
 	pop	ix
 	cfi_def_cfa sp, 3
 	cfi_restore ix
 	ret
+	private	tmp443
+tmp443:
+	section	.text,"ax",@progbits
+	private	func_end8
+func_end8:
+	cfi_endproc
+
+	section	.text,"ax",@progbits
+	public	_drawScreen
+_drawScreen:
+	private	func_begin9
+func_begin9:
+	loc	0 741 0
+	cfi_startproc
+	scf
+	sbc	hl, hl
+	private	tmp444
+tmp444:
+	loc	0 743 5 prologue_end
+	push	hl
+	cfi_adjust_cfa_offset 3
+	call	_gfx_SetTextTransparentColor
+	private	tmp445
+tmp445:
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	loc	0 745 26
+	ld	hl, (_tabSelection+9)
+	ld	bc, 7
+	loc	0 745 20 is_stmt 0
+	call	__imulu
+	private	tmp446
+tmp446:
+	push	hl
+	cfi_adjust_cfa_offset 3
+	pop	de
+	cfi_adjust_cfa_offset -3
+	ld	hl, _theme
+	add	hl, de
+	loc	0 745 5
+	ld	l, (hl)
+	push	hl
+	cfi_adjust_cfa_offset 3
+	call	_gfx_FillScreen
+	private	tmp447
+tmp447:
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	loc	0 747 30 is_stmt 1
+	ld	hl, (_tabSelection+9)
+	loc	0 747 24 is_stmt 0
+	ld	bc, 7
+	call	__imulu
+	private	tmp448
+tmp448:
+	push	hl
+	cfi_adjust_cfa_offset 3
+	pop	de
+	cfi_adjust_cfa_offset -3
+	ld	hl, _theme
+	add	hl, de
+	loc	0 747 5
+	ld	l, (hl)
+	push	hl
+	cfi_adjust_cfa_offset 3
+	call	_gfx_SetTextBGColor
+	private	tmp449
+tmp449:
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	loc	0 748 30 is_stmt 1
+	ld	hl, (_tabSelection+9)
+	loc	0 748 24 is_stmt 0
+	ld	bc, 7
+	call	__imulu
+	private	tmp450
+tmp450:
+	push	hl
+	cfi_adjust_cfa_offset 3
+	pop	de
+	cfi_adjust_cfa_offset -3
+	ld	iy, _theme
+	add	iy, de
+	loc	0 748 5
+	ld	l, (iy + 3)
+	push	hl
+	cfi_adjust_cfa_offset 3
+	call	_gfx_SetTextFGColor
+	private	tmp451
+tmp451:
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	loc	0 750 5 is_stmt 1
+	ld	hl, 14
+	push	hl
+	cfi_adjust_cfa_offset 3
+	ld	hl, 30
+	push	hl
+	cfi_adjust_cfa_offset 3
+	ld	hl, _.str.45
+	push	hl
+	cfi_adjust_cfa_offset 3
+	call	_gfx_PrintStringXY
+	private	tmp452
+tmp452:
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	loc	0 752 30
+	ld	hl, (_tabSelection+9)
+	loc	0 752 24 is_stmt 0
+	ld	bc, 7
+	call	__imulu
+	private	tmp453
+tmp453:
+	push	hl
+	cfi_adjust_cfa_offset 3
+	pop	de
+	cfi_adjust_cfa_offset -3
+	ld	hl, _theme
+	add	hl, de
+	loc	0 752 5
+	ld	l, (hl)
+	push	hl
+	cfi_adjust_cfa_offset 3
+	call	_gfx_SetTextBGColor
+	private	tmp454
+tmp454:
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	loc	0 753 30 is_stmt 1
+	ld	hl, (_tabSelection+9)
+	loc	0 753 24 is_stmt 0
+	ld	bc, 7
+	call	__imulu
+	private	tmp455
+tmp455:
+	push	hl
+	cfi_adjust_cfa_offset 3
+	pop	de
+	cfi_adjust_cfa_offset -3
+	ld	iy, _theme
+	add	iy, de
+	loc	0 753 5
+	ld	l, (iy + 1)
+	push	hl
+	cfi_adjust_cfa_offset 3
+	call	_gfx_SetTextFGColor
+	private	tmp456
+tmp456:
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	ld	hl, 14
+	loc	0 755 5 is_stmt 1
+	push	hl
+	cfi_adjust_cfa_offset 3
+	push	hl
+	cfi_adjust_cfa_offset 3
+	ld	hl, _.str.46
+	push	hl
+	cfi_adjust_cfa_offset 3
+	call	_gfx_PrintStringXY
 	private	tmp457
 tmp457:
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	ld	hl, -65
+	loc	0 757 5
+	push	hl
+	cfi_adjust_cfa_offset 3
+	ld	hl, -8388608
+	push	hl
+	cfi_adjust_cfa_offset 3
+	call	_drawNumber
+	private	tmp458
+tmp458:
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	loc	0 759 30
+	ld	hl, (_tabSelection+9)
+	loc	0 759 24 is_stmt 0
+	ld	bc, 7
+	call	__imulu
+	private	tmp459
+tmp459:
+	push	hl
+	cfi_adjust_cfa_offset 3
+	pop	de
+	cfi_adjust_cfa_offset -3
+	ld	hl, _theme
+	add	hl, de
+	loc	0 759 5
+	ld	l, (hl)
+	push	hl
+	cfi_adjust_cfa_offset 3
+	call	_gfx_SetTextBGColor
+	private	tmp460
+tmp460:
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	loc	0 760 30 is_stmt 1
+	ld	hl, (_tabSelection+9)
+	loc	0 760 24 is_stmt 0
+	ld	bc, 7
+	call	__imulu
+	private	tmp461
+tmp461:
+	push	hl
+	cfi_adjust_cfa_offset 3
+	pop	de
+	cfi_adjust_cfa_offset -3
+	ld	iy, _theme
+	add	iy, de
+	loc	0 760 5
+	ld	l, (iy + 2)
+	push	hl
+	cfi_adjust_cfa_offset 3
+	call	_gfx_SetTextFGColor
+	private	tmp462
+tmp462:
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	loc	0 762 5 is_stmt 1
+	call	_drawTab
+	private	tmp463
+tmp463:
+	loc	0 764 16
+	ld	de, (_head)
+	loc	0 764 28 is_stmt 0
+	ld	hl, (_tabSelection+9)
+	loc	0 764 22
+	ld	bc, 7
+	call	__imulu
+	private	tmp464
+tmp464:
+	push	hl
+	cfi_adjust_cfa_offset 3
+	pop	bc
+	cfi_adjust_cfa_offset -3
+	ld	hl, _theme
+	add	hl, bc
+	loc	0 764 5
+	push	hl
+	cfi_adjust_cfa_offset 3
+	push	de
+	cfi_adjust_cfa_offset 3
+	call	_printNodes
+	private	tmp465
+tmp465:
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	pop	hl
+	cfi_adjust_cfa_offset -3
+	loc	0 766 1 is_stmt 1
+	ret
+	private	tmp466
+tmp466:
 	section	.text,"ax",@progbits
 	private	func_end9
 func_end9:
@@ -3860,64 +4044,64 @@ func_end9:
 _main:
 	private	func_begin10
 func_begin10:
-	loc	0 699 0
+	loc	0 768 0
 	cfi_startproc
-	ld	hl, -9
+	ld	hl, -48
 	call	__frameset
-	private	tmp458
-tmp458:
+	private	tmp467
+tmp467:
 	cfi_def_cfa ix, 6
 	cfi_offset ix, -6
 	ld	hl, 0
-	private	tmp459
-tmp459:
-	loc	0 701 11 prologue_end
+	private	tmp468
+tmp468:
+	loc	0 770 11 prologue_end
 	push	hl
 	call	_time
-	private	tmp460
-tmp460:
+	private	tmp469
+tmp469:
 	pop	de
-	loc	0 701 5 is_stmt 0
+	loc	0 770 5 is_stmt 0
 	push	hl
 	call	_srand
-	private	tmp461
-tmp461:
+	private	tmp470
+tmp470:
 	pop	hl
-	loc	0 703 19 is_stmt 1
+	loc	0 772 19 is_stmt 1
 	ld	hl, (_appvar)
-	loc	0 703 11 is_stmt 0
+	loc	0 772 11 is_stmt 0
 	ld	de, _.str.20
 	push	de
 	push	hl
 	call	_ti_Open
-	private	tmp462
-tmp462:
+	private	tmp471
+tmp471:
 	pop	hl
 	pop	hl
-	loc	0 703 9
+	loc	0 772 9
 	ld	(_var), a
-	loc	0 705 8 is_stmt 1
+	loc	0 774 8 is_stmt 1
 	or	a, a
 	jr	nz, BB10_2
-	private	tmp463
-tmp463:
-	loc	0 707 23
+	private	tmp472
+tmp472:
+	loc	0 776 23
 	ld	hl, (_appvar)
-	loc	0 707 15 is_stmt 0
+	loc	0 776 15 is_stmt 0
 	ld	de, _.str.25
 	push	de
 	push	hl
 	call	_ti_Open
-	private	tmp464
-tmp464:
+	private	tmp473
+tmp473:
 	ld	l, a
 	pop	de
 	pop	de
-	loc	0 707 13
+	loc	0 776 13
 	ld	(_var), a
-	private	tmp465
-tmp465:
-	loc	0 709 13 is_stmt 1
+	private	tmp474
+tmp474:
+	loc	0 778 13 is_stmt 1
 	push	hl
 	ld	hl, 4
 	push	hl
@@ -3926,39 +4110,39 @@ tmp465:
 	ld	hl, _tabSelection
 	push	hl
 	call	_ti_Write
-	private	tmp466
-tmp466:
+	private	tmp475
+tmp475:
 	pop	de
 	pop	de
 	pop	de
 	pop	de
-	private	tmp467
-tmp467:
-	loc	0 709 13 is_stmt 0
+	private	tmp476
+tmp476:
+	loc	0 778 13 is_stmt 0
 	ld	de, 4
 	or	a, a
 	sbc	hl, de
 	jp	nz, BB10_15
-	private	tmp468
-tmp468:
+	private	tmp477
+tmp477:
 BB10_2:
-	loc	0 719 19 is_stmt 1
+	loc	0 788 19 is_stmt 1
 	ld	hl, (_appvar)
-	loc	0 719 11 is_stmt 0
+	loc	0 788 11 is_stmt 0
 	ld	de, _.str.20
 	push	de
 	push	hl
 	call	_ti_Open
-	private	tmp469
-tmp469:
+	private	tmp478
+tmp478:
 	ld	l, a
 	pop	de
 	pop	de
-	loc	0 719 9
+	loc	0 788 9
 	ld	(_var), a
-	private	tmp470
-tmp470:
-	loc	0 721 9 is_stmt 1
+	private	tmp479
+tmp479:
+	loc	0 790 9 is_stmt 1
 	push	hl
 	ld	hl, 4
 	push	hl
@@ -3967,159 +4151,152 @@ tmp470:
 	ld	hl, _tabSelection
 	push	hl
 	call	_ti_Read
-	private	tmp471
-tmp471:
+	private	tmp480
+tmp480:
 	pop	de
 	pop	de
 	pop	de
 	pop	de
-	private	tmp472
-tmp472:
-	loc	0 721 9 is_stmt 0
+	private	tmp481
+tmp481:
+	loc	0 790 9 is_stmt 0
 	ld	de, 4
 	or	a, a
 	sbc	hl, de
 	jp	nz, BB10_6
 	loc	0 0 9
 	ld	hl, _themePalette
-	ld	(ix - 9), hl
-	lea	hl, ix - 3
-	loc	0 729 17 is_stmt 1
-	ld	(ix - 6), hl
+	ld	(ix - 47), hl
+	lea	hl, ix - 8
+	ld	(ix - 41), hl
+	lea	hl, ix - 16
+	ld	(ix - 38), hl
+	lea	hl, ix - 32
+	loc	0 798 17 is_stmt 1
+	ld	(ix - 44), hl
 	ld	hl, (_tabSelection)
-	loc	0 729 15 is_stmt 0
+	loc	0 798 15 is_stmt 0
 	ld	(_cursor+3), hl
-	private	tmp473
-tmp473:
-	loc	0 731 11 is_stmt 1
-	ld	hl, 0
-	ld	(ix - 3), hl
-	loc	0 733 5
+	loc	0 800 5 is_stmt 1
 	call	_gfx_Begin
-	private	tmp474
-tmp474:
-	loc	0 735 5
-	ld	hl, (ix - 6)
-	private	tmp475
-tmp475:
-	push	hl
+	private	tmp482
+tmp482:
+	loc	0 802 5
 	call	_generateWords
-	private	tmp476
-tmp476:
-	pop	hl
+	private	tmp483
+tmp483:
+	loc	0 0 5 is_stmt 0
 	ld	de, 3
 	ld	bc, 0
 BB10_4:
-	private	tmp477
-tmp477:
-	loc	0 737 5
+	private	tmp484
+tmp484:
+	loc	0 804 5 is_stmt 1
 	push	bc
 	pop	hl
 	or	a, a
 	sbc	hl, de
 	jp	z, BB10_8
-	private	tmp478
-tmp478:
-	loc	0 739 20
-	ld	hl, (ix - 3)
-	private	tmp479
-tmp479:
-	loc	0 739 9 is_stmt 0
-	push	bc
-	push	hl
-	ld	(ix - 6), bc
-	call	_lineColMax
-	private	tmp480
-tmp480:
-	loc	0 0 9
-	ld	bc, (ix - 6)
-	ld	de, 3
-	loc	0 739 9
-	pop	hl
-	pop	hl
-	private	tmp481
-tmp481:
-	loc	0 737 41 is_stmt 1
-	inc	bc
-	private	tmp482
-tmp482:
-	loc	0 0 41 is_stmt 0
-	jp	BB10_4
-	private	tmp483
-tmp483:
-BB10_6:
-	ld	hl, _.str.48
-	private	tmp484
-tmp484:
-	loc	0 723 9 is_stmt 1
-	push	hl
-	call	_os_PutStrFull
 	private	tmp485
 tmp485:
-	pop	hl
-BB10_7:
-	loc	0 724 17
-	call	_os_GetCSC
+	loc	0 806 20
+	ld	hl, (_head)
+	loc	0 806 9 is_stmt 0
+	push	bc
+	push	hl
+	ld	(ix - 35), bc
+	call	_lineColMax
 	private	tmp486
 tmp486:
-	loc	0 724 9 is_stmt 0
-	or	a, a
-	jr	z, BB10_7
-	jp	BB10_22
+	loc	0 0 9
+	ld	bc, (ix - 35)
+	ld	de, 3
+	loc	0 806 9
+	pop	hl
+	pop	hl
 	private	tmp487
 tmp487:
+	loc	0 804 42 is_stmt 1
+	inc	bc
+	private	tmp488
+tmp488:
+	loc	0 0 42 is_stmt 0
+	jp	BB10_4
+	private	tmp489
+tmp489:
+BB10_6:
+	ld	hl, _.str.48
+	private	tmp490
+tmp490:
+	loc	0 792 9 is_stmt 1
+	push	hl
+	call	_os_PutStrFull
+	private	tmp491
+tmp491:
+	pop	hl
+BB10_7:
+	loc	0 793 17
+	call	_os_GetCSC
+	private	tmp492
+tmp492:
+	loc	0 793 9 is_stmt 0
+	or	a, a
+	jr	z, BB10_7
+	jp	BB10_33
+	private	tmp493
+tmp493:
 BB10_8:
 	loc	0 0 9
 	ld	de, 42
 	ld	iy, 0
 BB10_9:
-	private	tmp488
-tmp488:
-	loc	0 743 5 is_stmt 1
+	private	tmp494
+tmp494:
+	loc	0 810 5 is_stmt 1
 	lea	hl, iy
 	or	a, a
 	sbc	hl, de
 	jp	z, BB10_11
-	private	tmp489
-tmp489:
+	private	tmp495
+tmp495:
 	loc	0 0 5 is_stmt 0
-	ld	(ix - 6), iy
-	ld	iy, (ix - 9)
-	private	tmp490
-tmp490:
-	loc	0 745 26 is_stmt 1
+	ld	(ix - 35), iy
+	ld	iy, (ix - 47)
+	private	tmp496
+tmp496:
+	loc	0 812 26 is_stmt 1
 	ld	de, (iy)
-	loc	0 745 24 is_stmt 0
-	ld	bc, (ix - 6)
+	loc	0 812 24 is_stmt 0
+	ld	bc, (ix - 35)
 	ld	hl, -1900032
 	add	hl, bc
 	ld	(hl), e
 	inc	hl
 	ld	(hl), d
-	private	tmp491
-tmp491:
-	loc	0 743 5 is_stmt 1
+	private	tmp497
+tmp497:
+	loc	0 810 5 is_stmt 1
 	ld	de, 2
-	ld	hl, (ix - 6)
-	private	tmp492
-tmp492:
+	ld	hl, (ix - 35)
+	private	tmp498
+tmp498:
 	add	hl, de
-	private	tmp493
-tmp493:
+	private	tmp499
+tmp499:
 	loc	0 0 5 is_stmt 0
-	ld	(ix - 6), hl
+	ld	(ix - 35), hl
 	ld	de, 42
-	loc	0 743 5
+	loc	0 810 5
 	lea	iy, iy + 3
-	ld	(ix - 9), iy
-	ld	iy, (ix - 6)
+	ld	(ix - 47), iy
+	ld	iy, (ix - 35)
 	jp	BB10_9
-	private	tmp494
-tmp494:
+	private	tmp500
+tmp500:
 BB10_11:
-	loc	0 749 14 is_stmt 1
+	loc	0 816 14 is_stmt 1
 	ld	hl, (_tabSelection)
-	loc	0 749 13 is_stmt 0
+	loc	0 816 13 is_stmt 0
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
@@ -4128,43 +4305,43 @@ BB10_11:
 	loc	0 0 13
 	ld	hl, 2
 BB10_13:
-	private	tmp495
-tmp495:
-	loc	0 751 47 is_stmt 1
+	private	tmp501
+tmp501:
+	loc	0 818 47 is_stmt 1
 	push	hl
 	pop	de
 	dec	de
 	ld	bc, 3
-	loc	0 751 52 is_stmt 0
+	loc	0 818 52 is_stmt 0
 	call	__imulu
-	private	tmp496
-tmp496:
+	private	tmp502
+tmp502:
 	push	hl
 	pop	bc
 	ld	hl, _tabSelection
 	add	hl, bc
 	ld	hl, (hl)
-	ld	(ix - 6), hl
+	ld	(ix - 35), hl
 	ld	bc, 12
-	loc	0 751 29
+	loc	0 818 29
 	ex	de, hl
 	call	__imulu
-	private	tmp497
-tmp497:
+	private	tmp503
+tmp503:
 	push	hl
 	pop	de
 	ld	iy, _tabSettingValue
 	add	iy, de
-	ld	hl, (ix - 6)
+	ld	hl, (ix - 35)
 	ld	bc, 3
 	call	__imulu
-	private	tmp498
-tmp498:
+	private	tmp504
+tmp504:
 	push	hl
 	pop	de
 	add	iy, de
 	ld	bc, (iy)
-	loc	0 751 21
+	loc	0 818 21
 	push	bc
 	pop	hl
 	push	bc
@@ -4173,75 +4350,119 @@ tmp498:
 	sbc	hl, hl
 	ld	a, l
 	call	__ltof
-	private	tmp499
-tmp499:
-	loc	0 751 19
-	ld	(_timer_seconds), bc
-	ld	(_timer_seconds+3), a
-	loc	0 753 16 is_stmt 1
-	ld	hl, (ix - 3)
-	private	tmp500
-tmp500:
-	loc	0 753 5 is_stmt 0
-	push	hl
-	call	_drawScreen
-	private	tmp501
-tmp501:
-	pop	hl
-	loc	0 755 15 is_stmt 1
-	ld	hl, (ix - 3)
-	private	tmp502
-tmp502:
-	loc	0 755 5 is_stmt 0
-	push	hl
-	call	_textInput
-	private	tmp503
-tmp503:
-	pop	hl
-	loc	0 757 5 is_stmt 1
-	call	_gfx_End
-	private	tmp504
-tmp504:
-	loc	0 759 9
-	ld	hl, (_tabSelection)
-	loc	0 0 0 is_stmt 0
-	ld	(ix - 6), hl
-	call	_getWordsTyped
 	private	tmp505
 tmp505:
-	push	hl
-	pop	bc
-	inc	bc
-	push	bc
-	pop	hl
-	push	bc
-	pop	iy
-	add	iy, iy
-	sbc	hl, hl
-	ld	a, l
-	call	__ltof
+	loc	0 818 19
+	ld	(_timer_seconds), bc
+	ld	(_timer_seconds+3), a
+	loc	0 820 5 is_stmt 1
+	call	_drawScreen
 	private	tmp506
 tmp506:
-	push	bc
-	pop	iy
-	ld	d, a
+	loc	0 822 5
+	call	_textInput
 	private	tmp507
 tmp507:
-	loc	0 759 9
-	ld	hl, (ix - 6)
+	loc	0 824 26
+	ld	hl, (_tabSelection+9)
+	ld	bc, 7
+	loc	0 824 20 is_stmt 0
+	call	__imulu
+	private	tmp508
+tmp508:
+	push	hl
+	pop	de
+	ld	hl, _theme
+	add	hl, de
+	loc	0 824 5
+	ld	l, (hl)
+	push	hl
+	call	_gfx_FillScreen
+	private	tmp509
+tmp509:
+	pop	hl
+	loc	0 826 30 is_stmt 1
+	ld	hl, (_tabSelection+9)
+	loc	0 826 24 is_stmt 0
+	ld	bc, 7
+	call	__imulu
+	private	tmp510
+tmp510:
+	push	hl
+	pop	de
+	ld	hl, _theme
+	add	hl, de
+	loc	0 826 5
+	ld	l, (hl)
+	push	hl
+	call	_gfx_SetTextBGColor
+	private	tmp511
+tmp511:
+	pop	hl
+	loc	0 827 30 is_stmt 1
+	ld	hl, (_tabSelection+9)
+	loc	0 827 24 is_stmt 0
+	ld	bc, 7
+	call	__imulu
+	private	tmp512
+tmp512:
+	push	hl
+	pop	de
+	ld	iy, _theme
+	add	iy, de
+	loc	0 827 5
+	ld	l, (iy + 2)
+	push	hl
+	call	_gfx_SetTextFGColor
+	private	tmp513
+tmp513:
+	pop	hl
+	loc	0 829 5 is_stmt 1
+	ld	hl, 218
+	push	hl
+	ld	hl, 226
+	push	hl
+	ld	hl, _.str.44
+	push	hl
+	call	_gfx_PrintStringXY
+	private	tmp514
+tmp514:
+	pop	hl
+	pop	hl
+	pop	hl
+	private	tmp515
+tmp515:
+	loc	0 832 20
+	call	_getAccuracy
+	private	tmp516
+tmp516:
+	ld	(ix - 35), hl
+	private	tmp517
+tmp517:
+	loc	0 834 9
+	ld	hl, (_tabSelection)
+	private	tmp518
+tmp518:
+	loc	0 834 9 is_stmt 0
 	add	hl, bc
 	or	a, a
 	sbc	hl, bc
-	jr	nz, BB10_17
-	private	tmp508
-tmp508:
-	loc	0 761 73 is_stmt 1
+	jp	nz, BB10_17
+	private	tmp519
+tmp519:
+	loc	0 836 22 is_stmt 1
+	call	_getWordsTyped
+	private	tmp520
+tmp520:
+	push	hl
+	pop	de
+	loc	0 836 60 is_stmt 0
 	ld	hl, (_tabSelection+3)
 	ld	bc, 3
-	loc	0 761 54 is_stmt 0
+	loc	0 836 41
 	call	__imulu
-	private	tmp509
-tmp509:
+	private	tmp521
+tmp521:
 	push	hl
 	pop	bc
 	ld	hl, _tabSettingValue
@@ -4249,95 +4470,429 @@ tmp509:
 	ld	bc, (hl)
 	push	bc
 	pop	hl
-	ld	a, d
-	lea	de, iy
 	push	bc
 	pop	iy
 	add	iy, iy
-	push	de
-	pop	iy
-	ld	d, a
 	sbc	hl, hl
 	ld	a, l
 	call	__ltof
-	private	tmp510
-tmp510:
-	loc	0 0 54
-	jr	BB10_18
-	private	tmp511
-tmp511:
+	private	tmp522
+tmp522:
+	ld	(ix - 47), bc
+	jp	BB10_18
+	private	tmp523
+tmp523:
 BB10_15:
+	loc	0 0 0
 	ld	hl, _.str.47
-	private	tmp512
-tmp512:
-	loc	0 711 13 is_stmt 1
+	private	tmp524
+tmp524:
+	loc	0 780 13 is_stmt 1
 	push	hl
 	call	_os_PutStrFull
-	private	tmp513
-tmp513:
+	private	tmp525
+tmp525:
 	pop	hl
 BB10_16:
-	loc	0 712 21
+	loc	0 781 21
 	call	_os_GetCSC
-	private	tmp514
-tmp514:
-	loc	0 712 13 is_stmt 0
+	private	tmp526
+tmp526:
+	loc	0 781 13 is_stmt 0
 	or	a, a
 	jr	z, BB10_16
-	jp	BB10_22
-	private	tmp515
-tmp515:
+	jp	BB10_33
+	private	tmp527
+tmp527:
 BB10_17:
-	loc	0 765 54 is_stmt 1
-	ld	bc, (_elapsed)
+	loc	0 840 41 is_stmt 1
+	ld	hl, (_tabSelection+6)
+	loc	0 840 22 is_stmt 0
+	ld	iy, _tabSettingValue+12
+	ld	bc, 3
+	call	__imulu
+	private	tmp528
+tmp528:
+	push	hl
+	pop	de
+	add	iy, de
+	ld	de, (iy)
+	loc	0 840 61
+	ld	hl, (_elapsed)
+	ld	(ix - 47), hl
 	ld	a, (_elapsed+3)
-	private	tmp516
-tmp516:
+	private	tmp529
+tmp529:
 BB10_18:
-	loc	0 0 0 is_stmt 0
+	loc	0 0 0
+	ld	(ix - 48), a
+	private	tmp530
+tmp530:
+	push	de
+	pop	hl
+	push	de
+	pop	iy
+	add	iy, iy
+	sbc	hl, hl
+	push	de
+	pop	bc
+	ld	a, l
+	call	__ltof
+	private	tmp531
+tmp531:
+	push	bc
+	pop	iy
+	ld	d, a
+	ld	bc, (ix - 47)
+	ld	a, (ix - 48)
 	ld	hl, 7340032
 	ld	e, 66
 	call	__fdiv
-	private	tmp517
-tmp517:
+	private	tmp532
+tmp532:
 	push	bc
 	pop	hl
 	ld	e, a
 	lea	bc, iy
 	ld	a, d
 	call	__fdiv
-	private	tmp518
-tmp518:
-	ld	l, a
+	private	tmp533
+tmp533:
+	call	__ftol
+	private	tmp534
+tmp534:
+	ld	(ix - 47), bc
+	private	tmp535
+tmp535:
+	ld	hl, 54
+	private	tmp536
+tmp536:
+	loc	0 844 5 is_stmt 1
 	push	hl
-	push	bc
+	push	hl
 	ld	hl, _.str.49
 	push	hl
-	call	_printf
-	private	tmp519
-tmp519:
+	call	_gfx_PrintStringXY
+	private	tmp537
+tmp537:
 	pop	hl
 	pop	hl
 	pop	hl
-	private	tmp520
-tmp520:
-	loc	0 769 19 is_stmt 1
+	loc	0 845 5
+	ld	hl, 99
+	push	hl
+	ld	hl, 54
+	push	hl
+	ld	hl, _.str.50
+	push	hl
+	call	_gfx_PrintStringXY
+	private	tmp538
+tmp538:
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, 144
+	loc	0 846 5
+	push	hl
+	ld	hl, 54
+	push	hl
+	ld	hl, _.str.51
+	push	hl
+	call	_gfx_PrintStringXY
+	private	tmp539
+tmp539:
+	pop	hl
+	pop	hl
+	pop	hl
+	loc	0 848 5
+	ld	hl, 144
+	push	hl
+	ld	hl, 134
+	push	hl
+	ld	hl, _.str.52
+	push	hl
+	call	_gfx_PrintStringXY
+	private	tmp540
+tmp540:
+	pop	hl
+	pop	hl
+	pop	hl
+	loc	0 850 5
+	ld	hl, 144
+	push	hl
+	ld	hl, 229
+	push	hl
+	ld	hl, _.str.53
+	push	hl
+	call	_gfx_PrintStringXY
+	private	tmp541
+tmp541:
+	pop	hl
+	pop	hl
+	pop	hl
+	loc	0 855 5
+	ld	hl, (ix - 47)
+	private	tmp542
+tmp542:
+	push	hl
+	ld	hl, _.str.42
+	private	tmp543
+tmp543:
+	push	hl
+	ld	hl, 8
+	push	hl
+	ld	hl, (ix - 41)
+	push	hl
+	call	_snprintf
+	private	tmp544
+tmp544:
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	loc	0 856 5
+	ld	hl, (ix - 35)
+	push	hl
+	ld	hl, _.str.54
+	push	hl
+	ld	hl, 8
+	push	hl
+	ld	hl, (ix - 38)
+	push	hl
+	call	_snprintf
+	private	tmp545
+tmp545:
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	loc	0 858 30
+	ld	hl, (_tabSelection+9)
+	ld	bc, 7
+	loc	0 858 24 is_stmt 0
+	call	__imulu
+	private	tmp546
+tmp546:
+	push	hl
+	pop	de
+	ld	hl, _theme
+	add	hl, de
+	loc	0 858 5
+	ld	l, (hl)
+	push	hl
+	call	_gfx_SetTextBGColor
+	private	tmp547
+tmp547:
+	pop	hl
+	loc	0 859 30 is_stmt 1
+	ld	hl, (_tabSelection+9)
+	loc	0 859 24 is_stmt 0
+	ld	bc, 7
+	call	__imulu
+	private	tmp548
+tmp548:
+	push	hl
+	pop	de
+	ld	iy, _theme
+	add	iy, de
+	loc	0 859 5
+	ld	l, (iy + 1)
+	push	hl
+	call	_gfx_SetTextFGColor
+	private	tmp549
+tmp549:
+	pop	hl
+	private	tmp550
+tmp550:
+	loc	0 863 9 is_stmt 1
+	ld	hl, (_tabSelection)
+	loc	0 863 25 is_stmt 0
+	add	hl, bc
+	or	a, a
+	sbc	hl, bc
+	jp	z, BB10_20
+	private	tmp551
+tmp551:
+	loc	0 0 25
+	ld	a, 0
+	jp	BB10_21
+	private	tmp552
+tmp552:
+BB10_20:
+	ld	a, -1
+	private	tmp553
+tmp553:
+BB10_21:
+	loc	0 863 9
+	ld	hl, (_tabSelection+6)
+	ld	iy, _tabSetting+12
+	ld	bc, 3
+	call	__imulu
+	private	tmp554
+tmp554:
+	push	hl
+	pop	de
+	add	iy, de
+	ld	hl, (_tabSelection+3)
+	call	__imulu
+	private	tmp555
+tmp555:
+	push	hl
+	pop	de
+	ld	hl, _tabSetting
+	add	hl, de
+	bit	0, a
+	jp	nz, BB10_23
+	private	tmp556
+tmp556:
+	loc	0 0 9
+	lea	hl, iy
+	private	tmp557
+tmp557:
+BB10_23:
+	loc	0 863 9
+	bit	0, a
+	ld	de, _.str.55
+	jp	nz, BB10_25
+	private	tmp558
+tmp558:
+	loc	0 0 9
+	ld	de, _.str.56
+	private	tmp559
+tmp559:
+BB10_25:
+	ld	hl, (hl)
+	push	hl
+	push	de
+	ld	hl, 16
+	push	hl
+	ld	hl, (ix - 44)
+	push	hl
+	call	_snprintf
+	private	tmp560
+tmp560:
+	pop	hl
+	pop	hl
+	pop	hl
+	pop	hl
+	private	tmp561
+tmp561:
+	loc	0 873 5 is_stmt 1
+	ld	hl, 158
+	push	hl
+	ld	hl, 54
+	push	hl
+	ld	hl, (ix - 44)
+	push	hl
+	call	_gfx_PrintStringXY
+	private	tmp562
+tmp562:
+	pop	hl
+	pop	hl
+	pop	hl
+	ld	hl, 2
+	loc	0 875 5
+	push	hl
+	push	hl
+	call	_gfx_SetTextScale
+	private	tmp563
+tmp563:
+	pop	hl
+	pop	hl
+	loc	0 877 5
+	ld	hl, 68
+	push	hl
+	ld	hl, 54
+	push	hl
+	ld	hl, (ix - 41)
+	push	hl
+	call	_gfx_PrintStringXY
+	private	tmp564
+tmp564:
+	pop	hl
+	pop	hl
+	pop	hl
+	loc	0 878 5
+	ld	hl, 113
+	push	hl
+	ld	hl, 54
+	push	hl
+	ld	hl, (ix - 38)
+	push	hl
+	call	_gfx_PrintStringXY
+	private	tmp565
+tmp565:
+	pop	hl
+	pop	hl
+	pop	hl
+	private	tmp566
+tmp566:
+BB10_26:
+	loc	0 882 9
+	call	_kb_Scan
+	private	tmp567
+tmp567:
+	loc	0 0 9 is_stmt 0
+	ld	iy, -720868
+	private	tmp568
+tmp568:
+	loc	0 884 14 is_stmt 1
+	ld	l, (iy)
+	ld	h, (iy + 1)
+	loc	0 884 37 is_stmt 0
+	ld	a, l
+	cp	a, 1
+	jp	z, BB10_29
+	private	tmp569
+tmp569:
+	loc	0 884 40
+	ld	l, (iy)
+	ld	h, (iy + 1)
+	loc	0 884 63
+	ld	a, l
+	cp	a, 64
+	jp	z, BB10_29
+	private	tmp570
+tmp570:
+	loc	0 884 66
+	ld	hl, -720878
+	push	de
+	ld	e, (hl)
+	inc	hl
+	ld	d, (hl)
+	ld	l, e
+	ld	h, d
+	pop	de
+	private	tmp571
+tmp571:
+	loc	0 884 5
+	ld	a, l
+	cp	a, 64
+	jp	nz, BB10_26
+	private	tmp572
+tmp572:
+BB10_29:
+	loc	0 886 5 is_stmt 1
+	call	_gfx_End
+	private	tmp573
+tmp573:
+	loc	0 888 19
 	ld	hl, (_appvar)
-	loc	0 769 11 is_stmt 0
+	loc	0 888 11 is_stmt 0
 	ld	de, _.str.25
 	push	de
 	push	hl
 	call	_ti_Open
-	private	tmp521
-tmp521:
+	private	tmp574
+tmp574:
 	ld	l, a
 	pop	de
 	pop	de
-	loc	0 769 9
+	loc	0 888 9
 	ld	(_var), a
-	private	tmp522
-tmp522:
-	loc	0 771 9 is_stmt 1
+	private	tmp575
+tmp575:
+	loc	0 890 9 is_stmt 1
 	push	hl
 	ld	hl, 4
 	push	hl
@@ -4346,65 +4901,69 @@ tmp522:
 	ld	hl, _tabSelection
 	push	hl
 	call	_ti_Write
-	private	tmp523
-tmp523:
+	private	tmp576
+tmp576:
 	pop	de
 	pop	de
 	pop	de
 	pop	de
-	private	tmp524
-tmp524:
-	loc	0 771 9 is_stmt 0
+	private	tmp577
+tmp577:
+	loc	0 890 9 is_stmt 0
 	ld	de, 4
 	or	a, a
 	sbc	hl, de
-	jr	nz, BB10_20
-	loc	0 779 14 is_stmt 1
+	jp	nz, BB10_31
+	private	tmp578
+tmp578:
+	loc	0 898 14 is_stmt 1
 	ld	a, (_var)
 	ld	l, a
-	loc	0 779 5 is_stmt 0
+	loc	0 898 5 is_stmt 0
 	push	hl
 	call	_ti_Close
-	private	tmp525
-tmp525:
+	private	tmp579
+tmp579:
 	pop	hl
-	loc	0 780 9 is_stmt 1
+	loc	0 899 9 is_stmt 1
 	xor	a, a
 	ld	(_var), a
 	sbc	hl, hl
-	jr	BB10_23
-BB10_20:
-	private	tmp526
-tmp526:
-	loc	0 773 9
-	ld	hl, _.str.50
+	jp	BB10_34
+	private	tmp580
+tmp580:
+BB10_31:
+	loc	0 892 9
+	ld	hl, _.str.57
 	push	hl
 	call	_os_PutStrFull
-	private	tmp527
-tmp527:
+	private	tmp581
+tmp581:
 	pop	hl
-BB10_21:
-	loc	0 774 17
+	private	tmp582
+tmp582:
+BB10_32:
+	loc	0 893 17
 	call	_os_GetCSC
-	private	tmp528
-tmp528:
-	loc	0 774 9 is_stmt 0
+	private	tmp583
+tmp583:
+	loc	0 893 9 is_stmt 0
 	or	a, a
-	jr	z, BB10_21
-	private	tmp529
-tmp529:
-BB10_22:
+	jp	z, BB10_32
+	private	tmp584
+tmp584:
+BB10_33:
 	loc	0 0 9
 	ld	hl, 1
-BB10_23:
-	loc	0 784 1 is_stmt 1
+BB10_34:
+	loc	0 903 1 is_stmt 1
 	ld	sp, ix
 	pop	ix
 	cfi_def_cfa sp, 3
 	cfi_restore ix
 	ret
-	private	tmp530
-tmp530:
+	private	tmp585
+tmp585:
 	section	.text,"ax",@progbits
 	private	func_end10
 func_end10:
@@ -4722,6 +5281,16 @@ _difference:
 _themeLabelVisible:
 	rb	3
 
+	section	.bss,"aw",@nobits
+	public	_head
+_head:
+	rb	3
+
+	section	.bss,"aw",@nobits
+	public	_regenCount
+_regenCount:
+	rb	3
+
 	section	.rodata,"a",@progbits
 	private	_.str.39
 _.str.39:
@@ -4805,7 +5374,7 @@ _elapsed:
 	section	.rodata,"a",@progbits
 	private	_.str.44
 _.str.44:
-	db	"v1.0.0", 0
+	db	"v1.0", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.45
@@ -4835,11 +5404,46 @@ _.str.48:
 	section	.rodata,"a",@progbits
 	private	_.str.49
 _.str.49:
-	db	"WPM: %f", 10, 0
+	db	"wpm", 0
 
 	section	.rodata,"a",@progbits
 	private	_.str.50
 _.str.50:
+	db	"acc", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.51
+_.str.51:
+	db	"test type", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.52
+_.str.52:
+	db	"charcters", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.53
+_.str.53:
+	db	"time", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.54
+_.str.54:
+	db	"%d%%", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.55
+_.str.55:
+	db	"timed %s", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.56
+_.str.56:
+	db	"words %s", 0
+
+	section	.rodata,"a",@progbits
+	private	_.str.57
+_.str.57:
 	db	"Failed save", 0
 
 	section	.debug_loclists,"",@progbits
@@ -4883,38 +5487,6 @@ loclists_table_base0:
 	private	debug_loc0
 debug_loc0:
 	db	4
-	uleb128	tmp4-func_begin0
-	uleb128	tmp5-func_begin0
-	db	9
-	db	114
-	db	0
-	db	17
-	db	15
-	db	28
-	db	17
-	db	127
-	db	27
-	db	159
-	db	4
-	uleb128	tmp10-func_begin0
-	uleb128	tmp11-func_begin0
-	db	12
-	db	114
-	db	0
-	db	17
-	db	15
-	db	28
-	db	17
-	db	127
-	db	27
-	db	17
-	db	1
-	db	34
-	db	159
-	db	0
-	private	debug_loc1
-debug_loc1:
-	db	4
 	uleb128	tmp19-func_begin0
 	uleb128	tmp33-func_begin0
 	db	1
@@ -4925,8 +5497,8 @@ debug_loc1:
 	db	1
 	db	80
 	db	0
-	private	debug_loc2
-debug_loc2:
+	private	debug_loc1
+debug_loc1:
 	db	4
 	uleb128	tmp24-func_begin0
 	uleb128	tmp25-func_begin0
@@ -4947,8 +5519,8 @@ debug_loc2:
 	db	116
 	db	0
 	db	0
-	private	debug_loc3
-debug_loc3:
+	private	debug_loc2
+debug_loc2:
 	db	4
 	uleb128	tmp88-func_begin0
 	uleb128	tmp94-func_begin0
@@ -4974,8 +5546,8 @@ debug_loc3:
 	db	116
 	db	9
 	db	0
-	private	debug_loc4
-debug_loc4:
+	private	debug_loc3
+debug_loc3:
 	db	4
 	uleb128	tmp88-func_begin0
 	uleb128	tmp94-func_begin0
@@ -4984,16 +5556,16 @@ debug_loc4:
 	db	0
 	db	159
 	db	0
-	private	debug_loc5
-debug_loc5:
+	private	debug_loc4
+debug_loc4:
 	db	4
 	uleb128	tmp150-func_begin0
 	uleb128	tmp151-func_begin0
 	db	1
 	db	82
 	db	0
-	private	debug_loc6
-debug_loc6:
+	private	debug_loc5
+debug_loc5:
 	db	4
 	uleb128	tmp163-func_begin0
 	uleb128	tmp164-func_begin0
@@ -5006,8 +5578,8 @@ debug_loc6:
 	db	116
 	db	0
 	db	0
-	private	debug_loc7
-debug_loc7:
+	private	debug_loc6
+debug_loc6:
 	db	4
 	uleb128	tmp168-func_begin0
 	uleb128	tmp169-func_begin0
@@ -5015,132 +5587,112 @@ debug_loc7:
 	db	116
 	db	0
 	db	0
-	private	debug_loc8
-debug_loc8:
+	private	debug_loc7
+debug_loc7:
 	db	4
-	uleb128	tmp180-func_begin0
-	uleb128	tmp182-func_begin0
-	db	1
-	db	82
-	db	4
-	uleb128	tmp247-func_begin0
-	uleb128	tmp248-func_begin0
-	db	3
-	db	116
-	db	6
-	db	6
-	db	4
-	uleb128	tmp249-func_begin0
-	uleb128	tmp251-func_begin0
-	db	3
-	db	116
-	db	6
-	db	6
-	db	4
-	uleb128	tmp251-func_begin0
-	uleb128	tmp252-func_begin0
-	db	2
-	db	114
-	db	0
-	db	4
-	uleb128	tmp253-func_begin0
-	uleb128	tmp255-func_begin0
-	db	1
-	db	81
-	db	0
-	private	debug_loc9
-debug_loc9:
-	db	4
+	uleb128	tmp181-func_begin0
 	uleb128	tmp184-func_begin0
+	db	1
+	db	80
+	db	4
+	uleb128	tmp186-func_begin0
 	uleb128	tmp187-func_begin0
 	db	1
 	db	80
 	db	4
-	uleb128	tmp189-func_begin0
-	uleb128	tmp190-func_begin0
+	uleb128	tmp192-func_begin0
+	uleb128	tmp193-func_begin0
 	db	1
 	db	80
 	db	4
 	uleb128	tmp195-func_begin0
-	uleb128	tmp196-func_begin0
+	uleb128	tmp197-func_begin0
 	db	1
 	db	80
 	db	4
-	uleb128	tmp198-func_begin0
-	uleb128	tmp200-func_begin0
+	uleb128	tmp205-func_begin0
+	uleb128	tmp206-func_begin0
 	db	1
 	db	80
+	db	0
+	private	debug_loc8
+debug_loc8:
 	db	4
 	uleb128	tmp208-func_begin0
-	uleb128	tmp210-func_begin0
+	uleb128	tmp209-func_begin0
+	db	1
+	db	82
+	db	0
+	private	debug_loc9
+debug_loc9:
+	db	4
+	uleb128	tmp211-func_begin0
+	uleb128	tmp213-func_begin0
+	db	1
+	db	80
+	db	4
+	uleb128	tmp215-func_begin0
+	uleb128	tmp216-func_begin0
 	db	1
 	db	80
 	db	0
 	private	debug_loc10
 debug_loc10:
 	db	4
-	uleb128	tmp212-func_begin0
-	uleb128	tmp213-func_begin0
+	uleb128	tmp230-func_begin0
+	uleb128	tmp232-func_begin0
 	db	1
-	db	82
+	db	80
+	db	4
+	uleb128	tmp234-func_begin0
+	uleb128	tmp235-func_begin0
+	db	1
+	db	80
 	db	0
 	private	debug_loc11
 debug_loc11:
 	db	4
-	uleb128	tmp215-func_begin0
-	uleb128	tmp217-func_begin0
+	uleb128	tmp237-func_begin0
+	uleb128	tmp238-func_begin0
 	db	1
-	db	80
-	db	4
-	uleb128	tmp219-func_begin0
-	uleb128	tmp220-func_begin0
-	db	1
-	db	80
+	db	82
 	db	0
 	private	debug_loc12
 debug_loc12:
 	db	4
-	uleb128	tmp233-func_begin0
-	uleb128	tmp235-func_begin0
-	db	1
-	db	80
-	db	4
-	uleb128	tmp237-func_begin0
-	uleb128	tmp238-func_begin0
+	uleb128	tmp239-func_begin0
+	uleb128	tmp240-func_begin0
 	db	1
 	db	80
 	db	0
 	private	debug_loc13
 debug_loc13:
 	db	4
-	uleb128	tmp240-func_begin0
-	uleb128	tmp241-func_begin0
+	uleb128	tmp247-func_begin0
+	uleb128	tmp249-func_begin0
 	db	1
-	db	82
+	db	80
+	db	4
+	uleb128	tmp251-func_begin0
+	uleb128	tmp252-func_begin0
+	db	1
+	db	80
 	db	0
 	private	debug_loc14
 debug_loc14:
 	db	4
-	uleb128	tmp242-func_begin0
-	uleb128	tmp243-func_begin0
-	db	1
-	db	80
-	db	0
-	private	debug_loc15
-debug_loc15:
-	db	4
-	uleb128	tmp259-func_begin0
-	uleb128	tmp260-func_begin0
+	uleb128	tmp255-func_begin0
+	uleb128	tmp256-func_begin0
 	db	3
 	db	17
 	db	0
 	db	159
 	db	4
-	uleb128	tmp270-func_begin0
-	uleb128	tmp276-func_begin0
+	uleb128	tmp277-func_begin0
+	uleb128	tmp283-func_begin0
 	db	15
 	db	116
-	db	6
+	db	0
 	db	148
 	db	3
 	db	168
@@ -5149,77 +5701,45 @@ debug_loc15:
 	db	"ØÄÄ", 0
 	db	159
 	db	0
+	private	debug_loc15
+debug_loc15:
+	db	4
+	uleb128	tmp267-func_begin0
+	uleb128	tmp269-func_begin0
+	db	1
+	db	80
+	db	4
+	uleb128	tmp271-func_begin0
+	uleb128	tmp272-func_begin0
+	db	1
+	db	80
+	db	0
 	private	debug_loc16
 debug_loc16:
 	db	4
-	uleb128	tmp302-func_begin0
-	uleb128	tmp303-func_begin0
-	db	1
-	db	82
+	uleb128	tmp288-func_begin0
+	uleb128	tmp289-func_begin0
+	db	2
+	db	48
+	db	159
 	db	0
 	private	debug_loc17
 debug_loc17:
 	db	4
-	uleb128	tmp306-func_begin0
-	uleb128	tmp307-func_begin0
-	db	1
-	db	82
-	db	4
-	uleb128	tmp317-func_begin0
-	uleb128	tmp319-func_begin0
-	db	1
-	db	81
-	db	4
-	uleb128	tmp350-func_begin0
-	uleb128	tmp351-func_begin0
-	db	1
-	db	82
-	db	4
-	uleb128	tmp360-func_begin0
-	uleb128	tmp361-func_begin0
-	db	1
-	db	82
-	db	4
-	uleb128	tmp380-func_begin0
-	uleb128	tmp381-func_begin0
-	db	3
+	uleb128	tmp295-func_begin0
+	uleb128	tmp329-func_begin0
+	db	8
 	db	116
-	db	4
-	db	6
-	db	4
-	uleb128	tmp381-func_begin0
-	uleb128	tmp382-func_begin0
-	db	2
-	db	114
-	db	0
-	db	4
-	uleb128	tmp382-func_begin0
-	uleb128	tmp384-func_begin0
+	db	10
+	db	148
 	db	3
-	db	116
-	db	4
-	db	6
-	db	4
-	uleb128	tmp384-func_begin0
-	uleb128	tmp386-func_begin0
-	db	1
-	db	81
-	db	0
-	private	debug_loc18
-debug_loc18:
-	db	4
-	uleb128	tmp310-func_begin0
-	uleb128	tmp313-func_begin0
-	db	6
-	db	112
-	db	0
 	db	17
 	db	3
 	db	27
 	db	159
 	db	4
-	uleb128	tmp341-func_begin0
-	uleb128	tmp342-func_begin0
+	uleb128	tmp329-func_begin0
+	uleb128	tmp330-func_begin0
 	db	9
 	db	114
 	db	0
@@ -5231,115 +5751,85 @@ debug_loc18:
 	db	34
 	db	159
 	db	0
+	private	debug_loc18
+debug_loc18:
+	db	4
+	uleb128	tmp332-func_begin0
+	uleb128	tmp344-func_begin0
+	db	2
+	db	116
+	db	7
+	db	4
+	uleb128	tmp344-func_begin0
+	uleb128	tmp345-func_begin0
+	db	1
+	db	82
+	db	0
 	private	debug_loc19
 debug_loc19:
 	db	4
-	uleb128	tmp344-func_begin0
-	uleb128	tmp347-func_begin0
+	uleb128	tmp358-func_begin0
+	uleb128	tmp359-func_begin0
 	db	1
-	db	80
-	db	4
-	uleb128	tmp356-func_begin0
-	uleb128	tmp357-func_begin0
-	db	1
-	db	80
+	db	82
 	db	0
 	private	debug_loc20
 debug_loc20:
 	db	4
-	uleb128	tmp370-func_begin0
-	uleb128	tmp371-func_begin0
+	uleb128	tmp361-func_begin0
+	uleb128	tmp363-func_begin0
 	db	1
-	db	82
+	db	81
+	db	4
+	uleb128	tmp401-func_begin0
+	uleb128	tmp402-func_begin0
+	db	1
+	db	81
 	db	0
 	private	debug_loc21
 debug_loc21:
 	db	4
-	uleb128	tmp373-func_begin0
-	uleb128	tmp375-func_begin0
+	uleb128	tmp417-func_begin0
+	uleb128	tmp419-func_begin0
 	db	1
-	db	81
+	db	80
 	db	4
-	uleb128	tmp415-func_begin0
-	uleb128	tmp416-func_begin0
+	uleb128	tmp421-func_begin0
+	uleb128	tmp422-func_begin0
 	db	1
-	db	81
+	db	80
 	db	0
 	private	debug_loc22
 debug_loc22:
 	db	4
-	uleb128	tmp431-func_begin0
+	uleb128	tmp428-func_begin0
+	uleb128	tmp430-func_begin0
+	db	1
+	db	81
+	db	4
+	uleb128	tmp432-func_begin0
 	uleb128	tmp433-func_begin0
 	db	1
-	db	80
-	db	4
-	uleb128	tmp435-func_begin0
-	uleb128	tmp436-func_begin0
-	db	1
-	db	80
+	db	81
 	db	0
 	private	debug_loc23
 debug_loc23:
 	db	4
-	uleb128	tmp442-func_begin0
-	uleb128	tmp444-func_begin0
+	uleb128	tmp484-func_begin0
+	uleb128	tmp486-func_begin0
 	db	1
-	db	81
+	db	80
 	db	4
-	uleb128	tmp446-func_begin0
-	uleb128	tmp447-func_begin0
+	uleb128	tmp488-func_begin0
+	uleb128	tmp489-func_begin0
 	db	1
-	db	81
+	db	80
 	db	0
 	private	debug_loc24
 debug_loc24:
 	db	4
-	uleb128	tmp474-func_begin0
-	uleb128	tmp475-func_begin0
-	db	3
-	db	116
-	db	3
-	db	6
-	db	4
-	uleb128	tmp475-func_begin0
-	uleb128	tmp476-func_begin0
-	db	2
-	db	114
-	db	0
-	db	4
-	uleb128	tmp479-func_begin0
-	uleb128	tmp480-func_begin0
-	db	1
-	db	82
-	db	4
-	uleb128	tmp500-func_begin0
-	uleb128	tmp501-func_begin0
-	db	1
-	db	82
-	db	4
-	uleb128	tmp502-func_begin0
-	uleb128	tmp503-func_begin0
-	db	1
-	db	82
-	db	0
-	private	debug_loc25
-debug_loc25:
-	db	4
-	uleb128	tmp477-func_begin0
-	uleb128	tmp480-func_begin0
-	db	1
-	db	80
-	db	4
-	uleb128	tmp482-func_begin0
-	uleb128	tmp483-func_begin0
-	db	1
-	db	80
-	db	0
-	private	debug_loc26
-debug_loc26:
-	db	4
-	uleb128	tmp488-func_begin0
-	uleb128	tmp490-func_begin0
+	uleb128	tmp494-func_begin0
+	uleb128	tmp496-func_begin0
 	db	6
 	db	117
 	db	0
@@ -5348,11 +5838,11 @@ debug_loc26:
 	db	27
 	db	159
 	db	4
-	uleb128	tmp491-func_begin0
-	uleb128	tmp492-func_begin0
+	uleb128	tmp497-func_begin0
+	uleb128	tmp498-func_begin0
 	db	11
 	db	116
-	db	3
+	db	13
 	db	148
 	db	3
 	db	17
@@ -5363,8 +5853,8 @@ debug_loc26:
 	db	34
 	db	159
 	db	4
-	uleb128	tmp492-func_begin0
-	uleb128	tmp493-func_begin0
+	uleb128	tmp498-func_begin0
+	uleb128	tmp499-func_begin0
 	db	9
 	db	114
 	db	0
@@ -5376,13 +5866,56 @@ debug_loc26:
 	db	34
 	db	159
 	db	0
+	private	debug_loc25
+debug_loc25:
+	db	4
+	uleb128	tmp501-func_begin0
+	uleb128	tmp502-func_begin0
+	db	1
+	db	82
+	db	0
+	private	debug_loc26
+debug_loc26:
+	db	4
+	uleb128	tmp515-func_begin0
+	uleb128	tmp523-func_begin0
+	db	3
+	db	17
+	db	0
+	db	159
+	db	4
+	uleb128	tmp527-func_begin0
+	uleb128	tmp530-func_begin0
+	db	3
+	db	17
+	db	0
+	db	159
+	db	4
+	uleb128	tmp535-func_begin0
+	uleb128	tmp542-func_begin0
+	db	2
+	db	116
+	db	1
+	db	4
+	uleb128	tmp542-func_begin0
+	uleb128	tmp543-func_begin0
+	db	1
+	db	82
+	db	0
 	private	debug_loc27
 debug_loc27:
 	db	4
-	uleb128	tmp495-func_begin0
-	uleb128	tmp496-func_begin0
-	db	1
-	db	82
+	uleb128	tmp517-func_begin0
+	uleb128	tmp523-func_begin0
+	db	2
+	db	116
+	db	13
+	db	4
+	uleb128	tmp527-func_begin0
+	uleb128	tmp584-func_begin0
+	db	2
+	db	116
+	db	13
 	db	0
 	private	debug_list_header_end0
 debug_list_header_end0:
@@ -5512,6 +6045,34 @@ abbrev_start0:
 	db	0
 	db	0
 	db	11
+	db	19
+	db	1
+	db	3
+	db	37
+	db	11
+	db	11
+	db	58
+	db	11
+	db	59
+	db	11
+	db	0
+	db	0
+	db	12
+	db	13
+	db	0
+	db	3
+	db	37
+	db	73
+	db	19
+	db	58
+	db	11
+	db	59
+	db	11
+	db	56
+	db	11
+	db	0
+	db	0
+	db	13
 	db	52
 	db	0
 	db	73
@@ -5524,7 +6085,7 @@ abbrev_start0:
 	db	24
 	db	0
 	db	0
-	db	12
+	db	14
 	db	52
 	db	0
 	db	3
@@ -5539,14 +6100,14 @@ abbrev_start0:
 	db	24
 	db	0
 	db	0
-	db	13
+	db	15
 	db	53
 	db	0
 	db	73
 	db	19
 	db	0
 	db	0
-	db	14
+	db	16
 	db	46
 	db	1
 	db	17
@@ -5563,50 +6124,11 @@ abbrev_start0:
 	db	11
 	db	59
 	db	11
-	db	39
-	db	25
 	db	63
 	db	25
 	db	0
 	db	0
-	db	15
-	db	5
-	db	0
-	db	3
-	db	37
-	db	58
-	db	11
-	db	59
-	db	11
-	db	73
-	db	19
-	db	0
-	db	0
-	db	16
-	db	11
-	db	1
 	db	17
-	db	27
-	db	18
-	db	6
-	db	0
-	db	0
-	db	17
-	db	52
-	db	0
-	db	2
-	db	34
-	db	3
-	db	37
-	db	58
-	db	11
-	db	59
-	db	11
-	db	73
-	db	19
-	db	0
-	db	0
-	db	18
 	db	72
 	db	0
 	db	127
@@ -5615,7 +6137,31 @@ abbrev_start0:
 	db	27
 	db	0
 	db	0
+	db	18
+	db	46
+	db	1
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	11
+	db	39
+	db	25
+	db	60
+	db	25
+	db	63
+	db	25
+	db	0
+	db	0
 	db	19
+	db	5
+	db	0
+	db	73
+	db	19
+	db	0
+	db	0
+	db	20
 	db	46
 	db	1
 	db	3
@@ -5632,13 +6178,6 @@ abbrev_start0:
 	db	25
 	db	63
 	db	25
-	db	0
-	db	0
-	db	20
-	db	5
-	db	0
-	db	73
-	db	19
 	db	0
 	db	0
 	db	21
@@ -5678,34 +6217,29 @@ abbrev_start0:
 	db	0
 	db	0
 	db	23
-	db	19
+	db	46
 	db	1
+	db	17
+	db	27
+	db	18
+	db	6
+	db	64
+	db	24
+	db	122
+	db	25
 	db	3
 	db	37
-	db	11
-	db	11
 	db	58
 	db	11
 	db	59
 	db	11
+	db	39
+	db	25
+	db	63
+	db	25
 	db	0
 	db	0
 	db	24
-	db	13
-	db	0
-	db	3
-	db	37
-	db	73
-	db	19
-	db	58
-	db	11
-	db	59
-	db	11
-	db	56
-	db	11
-	db	0
-	db	0
-	db	25
 	db	5
 	db	0
 	db	2
@@ -5720,7 +6254,44 @@ abbrev_start0:
 	db	19
 	db	0
 	db	0
+	db	25
+	db	52
+	db	0
+	db	2
+	db	34
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	11
+	db	73
+	db	19
+	db	0
+	db	0
 	db	26
+	db	5
+	db	0
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	11
+	db	73
+	db	19
+	db	0
+	db	0
+	db	27
+	db	11
+	db	1
+	db	17
+	db	27
+	db	18
+	db	6
+	db	0
+	db	0
+	db	28
 	db	46
 	db	1
 	db	17
@@ -5735,7 +6306,7 @@ abbrev_start0:
 	db	19
 	db	0
 	db	0
-	db	27
+	db	29
 	db	5
 	db	0
 	db	2
@@ -5744,7 +6315,7 @@ abbrev_start0:
 	db	19
 	db	0
 	db	0
-	db	28
+	db	30
 	db	46
 	db	1
 	db	3
@@ -5764,29 +6335,14 @@ abbrev_start0:
 	db	1
 	db	0
 	db	0
-	db	29
+	db	31
 	db	11
 	db	1
 	db	85
 	db	35
 	db	0
 	db	0
-	db	30
-	db	52
-	db	0
-	db	2
-	db	24
-	db	3
-	db	37
-	db	58
-	db	11
-	db	59
-	db	5
-	db	73
-	db	19
-	db	0
-	db	0
-	db	31
+	db	32
 	db	52
 	db	0
 	db	2
@@ -5801,7 +6357,22 @@ abbrev_start0:
 	db	19
 	db	0
 	db	0
-	db	32
+	db	33
+	db	52
+	db	0
+	db	2
+	db	24
+	db	3
+	db	37
+	db	58
+	db	11
+	db	59
+	db	5
+	db	73
+	db	19
+	db	0
+	db	0
+	db	34
 	db	29
 	db	1
 	db	49
@@ -5818,7 +6389,7 @@ abbrev_start0:
 	db	11
 	db	0
 	db	0
-	db	33
+	db	35
 	db	5
 	db	0
 	db	2
@@ -5827,7 +6398,7 @@ abbrev_start0:
 	db	19
 	db	0
 	db	0
-	db	34
+	db	36
 	db	46
 	db	1
 	db	17
@@ -5852,7 +6423,7 @@ abbrev_start0:
 	db	25
 	db	0
 	db	0
-	db	35
+	db	37
 	db	5
 	db	0
 	db	2
@@ -5865,46 +6436,6 @@ abbrev_start0:
 	db	5
 	db	73
 	db	19
-	db	0
-	db	0
-	db	36
-	db	46
-	db	1
-	db	3
-	db	37
-	db	58
-	db	11
-	db	59
-	db	11
-	db	39
-	db	25
-	db	60
-	db	25
-	db	63
-	db	25
-	db	0
-	db	0
-	db	37
-	db	46
-	db	1
-	db	17
-	db	27
-	db	18
-	db	6
-	db	64
-	db	24
-	db	122
-	db	25
-	db	3
-	db	37
-	db	58
-	db	11
-	db	59
-	db	5
-	db	39
-	db	25
-	db	63
-	db	25
 	db	0
 	db	0
 	db	38
@@ -6038,17 +6569,17 @@ debug_info_start0:
 	dd	str_offsets_base0
 	dd	line_table_start0
 	db	2
-	db	70
+	db	79
 	dd	func_end10-func_begin0
 	dd	addr_table_base0
 	dd	rnglists_table_base0
 	dd	loclists_table_base0
 	db	2
-	db	82
+	db	86
 	db	7
 	db	1
 	db	2
-	db	81
+	db	85
 	db	7
 	db	3
 	db	3
@@ -6553,13 +7084,78 @@ debug_info_start0:
 	db	2
 	db	161
 	db	51
-	db	9
-	dd	799
+	db	3
+	db	22
+	dd	800
+
 	db	0
-	db	149
+	db	95
 	db	2
 	db	161
 	db	52
+	db	10
+	dd	805
+	db	7
+	dd	813
+	db	28
+	db	2
+	db	13
+	db	11
+	db	28
+	db	15
+	db	2
+	db	4
+	db	12
+	db	23
+	dd	864
+	db	2
+	db	6
+	db	0
+	db	12
+	db	24
+	dd	659
+	db	2
+	db	7
+	db	3
+	db	12
+	db	25
+	dd	659
+	db	2
+	db	8
+	db	6
+	db	12
+	db	26
+	dd	659
+	db	2
+	db	9
+	db	9
+	db	12
+	db	27
+	dd	869
+	db	2
+	db	11
+	db	12
+	db	0
+	db	10
+	dd	123
+	db	10
+	dd	813
+	db	3
+	db	29
+	dd	659
+
+	db	0
+	db	97
+	db	2
+	db	161
+	db	53
+	db	9
+	dd	895
+	db	0
+	db	161
+	db	2
+	db	161
+	db	54
 	db	4
 	dd	123
 	db	5
@@ -6567,97 +7163,77 @@ debug_info_start0:
 	db	6
 	db	0
 	db	9
-	dd	799
-	db	0
-	db	163
-	db	2
-	db	161
-	db	53
-	db	9
-	dd	799
+	dd	895
 	db	0
 	db	175
 	db	2
 	db	161
-	db	54
-	db	11
-	dd	507
+	db	55
+	db	9
+	dd	895
 	db	0
-	dw	263
+	db	187
 	db	2
 	db	161
-	db	55
-	db	11
-	dd	799
+	db	56
+	db	13
+	dd	507
 	db	0
 	dw	275
 	db	2
 	db	161
-	db	56
-	db	11
-	dd	111
-	db	0
-	dw	668
-	db	2
-	db	161
 	db	57
-	db	11
-	dd	875
+	db	13
+	dd	895
 	db	0
-	dw	681
+	dw	290
 	db	2
 	db	161
 	db	58
+	db	13
+	dd	960
+	db	0
+	dw	737
+	db	2
+	db	161
+	db	59
 	db	4
 	dd	123
 	db	5
 	dd	97
 	db	5
 	db	0
-	db	11
-	dd	507
+	db	13
+	dd	960
 	db	0
-	dw	686
-	db	2
-	db	161
-	db	59
-	db	11
-	dd	909
-	db	0
-	dw	711
+	dw	750
 	db	2
 	db	161
 	db	60
+	db	13
+	dd	507
+	db	0
+	dw	755
+	db	2
+	db	161
+	db	61
+	db	13
+	dd	1005
+	db	0
+	dw	780
+	db	2
+	db	161
+	db	62
 	db	4
 	dd	123
 	db	5
 	dd	97
 	db	13
 	db	0
-	db	11
-	dd	932
+	db	13
+	dd	1028
 	db	0
-	dw	723
-	db	2
-	db	161
-	db	61
-	db	4
-	dd	123
-	db	5
-	dd	97
-	db	16
-	db	0
-	db	11
-	dd	147
-	db	0
-	dw	761
-	db	2
-	db	161
-	db	62
-	db	11
-	dd	966
-	db	0
-	dw	773
+	dw	792
 	db	2
 	db	161
 	db	63
@@ -6665,17 +7241,92 @@ debug_info_start0:
 	dd	123
 	db	5
 	dd	97
+	db	16
+	db	0
+	db	13
+	dd	549
+	db	0
+	dw	844
+	db	2
+	db	161
+	db	64
+	db	13
+	dd	549
+	db	0
+	dw	845
+	db	2
+	db	161
+	db	65
+	db	13
+	dd	1073
+	db	0
+	dw	846
+	db	2
+	db	161
+	db	66
+	db	4
+	dd	123
+	db	5
+	dd	97
+	db	10
+	db	0
+	db	13
+	dd	1073
+	db	0
+	dw	848
+	db	2
+	db	161
+	db	67
+	db	13
+	dd	960
+	db	0
+	dw	850
+	db	2
+	db	161
+	db	68
+	db	13
+	dd	960
+	db	0
+	dw	856
+	db	2
+	db	161
+	db	69
+	db	13
+	dd	147
+	db	0
+	dw	865
+	db	2
+	db	161
+	db	70
+	db	13
+	dd	147
+	db	0
+	dw	869
+	db	2
+	db	161
+	db	71
+	db	13
+	dd	1151
+	db	0
+	dw	892
+	db	2
+	db	161
+	db	72
+	db	4
+	dd	123
+	db	5
+	dd	97
 	db	12
 	db	0
 	db	3
-	db	22
-	dd	989
+	db	30
+	dd	1174
 
 	db	0
 	db	71
 	db	2
 	db	161
-	db	64
+	db	73
 	db	4
 	dd	659
 	db	5
@@ -6683,14 +7334,14 @@ debug_info_start0:
 	db	27
 	db	0
 	db	3
-	db	23
-	dd	1012
+	db	31
+	dd	1197
 
 	db	0
 	db	72
 	db	2
 	db	161
-	db	65
+	db	74
 	db	4
 	dd	659
 	db	5
@@ -6698,1178 +7349,1053 @@ debug_info_start0:
 	db	5
 	db	0
 	db	3
-	db	24
+	db	32
 	dd	85
 
 	db	0
 	db	80
 	db	2
 	db	161
-	db	66
+	db	75
 	db	3
-	db	25
+	db	33
 	dd	763
 
 	db	0
 	db	91
 	db	2
 	db	161
-	db	67
-	db	12
-	db	26
-	dd	1057
+	db	76
+	db	14
+	db	34
+	dd	1242
 	db	0
 	db	29
 	db	2
 	db	161
-	db	68
+	db	77
 	db	4
-	dd	1069
+	dd	1254
 	db	5
 	dd	97
 	db	27
 	db	0
 	db	7
-	dd	1077
-	db	29
-	db	2
+	dd	1262
+	db	37
+	db	3
 	db	20
 	db	7
-	dd	1085
-	db	28
+	dd	1270
+	db	36
 	db	1
 	db	35
 	db	2
-	db	27
+	db	35
 	db	7
 	db	2
-	db	12
-	db	30
-	dd	1100
+	db	14
+	db	38
+	dd	1285
 	db	0
 	db	61
 	db	2
 	db	161
-	db	69
+	db	78
 	db	4
-	dd	1069
+	dd	1254
 	db	5
 	dd	97
 	db	5
 	db	0
 	db	10
-	dd	1117
-	db	13
-	dd	1077
+	dd	1302
+	db	15
+	dd	1262
 	db	10
-	dd	1077
-	db	14
-	db	70
+	dd	1262
+	db	16
+	db	79
 	dd	func_end0-func_begin0
 	db	1
-	db	84
+	db	87
 
-	db	83
+	db	87
 	db	0
-	db	95
+	db	99
 
-
-	db	15
-	db	94
-	db	0
-	db	95
-	dd	1335
-	db	16
-	db	71
-	dd	tmp12-tmp4
 	db	17
+	dd	1354
+	db	80
+	db	17
+	dd	1364
+	db	81
+	db	17
+	dd	1379
+	db	82
+	db	17
+	dd	1405
+	db	83
+	db	17
+	dd	1419
+	db	84
 	db	0
-	db	93
-	db	0
-	db	102
+	db	18
+	db	39
+	db	2
+	db	37
+
+
+
+	db	19
 	dd	659
 	db	0
-	db	18
-	dd	1187
-	db	72
-	db	18
-	dd	1202
-	db	73
-	db	18
-	dd	1228
-	db	74
-	db	18
-	dd	1316
-	db	75
-	db	0
-	db	19
-	db	31
-	db	3
+	db	20
+	db	40
+	db	4
 	dw	705
 
 	dd	85
 
 
-	db	20
+	db	19
 	dd	85
 	db	0
 	db	21
-	db	32
-	db	3
+	db	41
+	db	4
 	dw	875
 
 
 
-	db	20
+	db	19
 	dd	659
-	db	20
+	db	19
 	dd	659
-	db	20
+	db	19
 	dd	659
-	db	20
+	db	19
 	dd	659
 	db	0
 	db	22
-	db	33
-	db	4
+	db	42
+	db	2
 	db	15
 
-	dd	1242
+	dd	800
 
 
-	db	20
-	dd	1306
+	db	19
+	dd	864
 	db	0
-	db	10
-	dd	1247
-	db	7
-	dd	1255
-	db	39
-	db	4
-	db	13
-	db	23
-	db	39
-	db	15
-	db	4
-	db	4
-	db	24
-	db	34
-	dd	1306
-	db	4
-	db	6
-	db	0
-	db	24
-	db	35
-	dd	659
-	db	4
-	db	7
-	db	3
-	db	24
-	db	36
-	dd	659
-	db	4
-	db	8
-	db	6
-	db	24
-	db	37
-	dd	659
-	db	4
-	db	9
-	db	9
-	db	24
-	db	38
-	dd	1311
-	db	4
-	db	11
-	db	12
-	db	0
-	db	10
-	dd	123
-	db	10
-	dd	1255
 	db	22
-	db	40
-	db	4
+	db	43
+	db	2
 	db	17
 
 	dd	85
 
 
-	db	20
-	dd	1335
-	db	20
-	dd	1242
+	db	19
+	dd	1438
+	db	19
+	dd	800
 	db	0
 	db	10
-	dd	1242
-	db	14
-	db	76
+	dd	800
+	db	23
+	db	85
 	dd	func_end1-func_begin1
 	db	1
 	db	84
 
-	db	84
+	db	88
 	db	0
-	db	110
+	db	122
 
 
+	db	24
+	db	0
+	db	97
+	db	0
+	db	122
+	dd	659
 	db	25
 	db	1
-	db	95
+	db	98
 	db	0
-	db	110
-	dd	659
-	db	17
-	db	2
-	db	96
-	db	0
-	db	114
+	db	126
 	dd	85
-	db	18
-	dd	1478
-	db	77
-	db	18
-	dd	1493
-	db	78
-	db	18
-	dd	1187
-	db	79
-	db	18
-	dd	1508
-	db	80
-	db	18
-	dd	1187
-	db	81
-	db	18
-	dd	1541
-	db	82
-	db	18
-	dd	1541
-	db	83
-	db	18
-	dd	1567
-	db	84
-	db	18
-	dd	1187
-	db	85
-	db	18
-	dd	1567
+	db	17
+	dd	1581
 	db	86
-	db	18
-	dd	1187
+	db	17
+	dd	1596
 	db	87
-	db	18
-	dd	1202
+	db	17
+	dd	1364
 	db	88
-	db	18
-	dd	1603
+	db	17
+	dd	1611
 	db	89
-	db	18
-	dd	1508
+	db	17
+	dd	1364
 	db	90
-	db	18
-	dd	1187
+	db	17
+	dd	1644
 	db	91
-	db	18
-	dd	1508
+	db	17
+	dd	1644
 	db	92
-	db	18
-	dd	1478
+	db	17
+	dd	1670
 	db	93
-	db	18
-	dd	1603
+	db	17
+	dd	1364
 	db	94
+	db	17
+	dd	1670
+	db	95
+	db	17
+	dd	1364
+	db	96
+	db	17
+	dd	1379
+	db	97
+	db	17
+	dd	1706
+	db	98
+	db	17
+	dd	1611
+	db	99
+	db	17
+	dd	1364
+	db	100
+	db	17
+	dd	1611
+	db	101
+	db	17
+	dd	1581
+	db	102
+	db	17
+	dd	1706
+	db	103
 	db	0
-	db	19
-	db	41
-	db	3
+	db	20
+	db	44
+	db	4
 	dw	1259
 
 	dd	85
 
 
-	db	20
+	db	19
 	dd	85
 	db	0
-	db	19
-	db	42
-	db	3
+	db	20
+	db	45
+	db	4
 	dw	1250
 
 	dd	85
 
 
-	db	20
+	db	19
 	dd	85
 	db	0
 	db	21
-	db	43
-	db	3
+	db	46
+	db	4
 	dw	911
 
 
 
-	db	20
+	db	19
 	dd	659
-	db	20
+	db	19
 	dd	659
-	db	20
-	dd	1529
+	db	19
+	dd	1632
 	db	0
 	db	7
-	dd	1537
-	db	45
+	dd	1640
+	db	48
 	db	1
 	db	60
 	db	2
-	db	44
+	db	47
 	db	7
 	db	3
 	db	21
-	db	46
-	db	3
+	db	49
+	db	4
 	dw	775
 
 
 
-	db	20
+	db	19
 	dd	659
-	db	20
+	db	19
 	dd	659
-	db	20
+	db	19
 	dd	659
-	db	20
+	db	19
 	dd	659
 	db	0
 	db	21
-	db	47
-	db	3
+	db	50
+	db	4
 	dw	1011
 
 
 
-	db	20
+	db	19
 	dd	659
-	db	20
+	db	19
 	dd	659
-	db	20
+	db	19
 	dd	659
-	db	20
+	db	19
 	dd	659
-	db	20
+	db	19
 	dd	659
-	db	20
+	db	19
 	dd	659
 	db	0
 	db	21
-	db	48
-	db	3
+	db	51
+	db	4
 	dw	1212
 
 
 
-	db	20
+	db	19
 	dd	182
-	db	20
+	db	19
 	dd	659
-	db	20
-	dd	659
-	db	0
-	db	14
-	db	95
-	dd	func_end2-func_begin2
-	db	1
-	db	84
-
-	db	85
-	db	0
-	db	183
-
-
-	db	15
-	db	95
-	db	0
-	db	183
-	dd	659
-	db	17
-	db	3
-	db	97
-	db	0
-	db	204
-	dd	659
-	db	16
-	db	96
-	dd	tmp101-tmp89
-	db	17
-	db	4
-	db	93
-	db	0
-	db	206
+	db	19
 	dd	659
 	db	0
-	db	18
-	dd	1478
-	db	97
-	db	18
-	dd	1493
-	db	98
-	db	18
-	dd	1493
-	db	99
-	db	18
-	dd	1187
-	db	100
-	db	18
-	dd	1493
-	db	101
-	db	18
-	dd	1187
-	db	102
-	db	18
-	dd	1603
-	db	103
-	db	0
-	db	14
+	db	23
 	db	104
-	dd	func_end3-func_begin3
-	db	1
-	db	84
-
-	db	86
-	db	0
-	db	216
-
-
-	db	15
-	db	95
-	db	0
-	db	216
-	dd	659
-	db	18
-	dd	1478
-	db	105
-	db	18
-	dd	1493
-	db	106
-	db	18
-	dd	1493
-	db	107
-	db	18
-	dd	1603
-	db	108
-	db	0
-	db	26
-	db	109
-	dd	func_end4-func_begin4
-	db	1
-	db	84
-
-	dd	1775
-	db	27
-	db	1
-	db	85
-	dd	1783
-	db	0
-	db	28
-	db	49
-	db	0
-	db	231
-
-	dd	659
-
-
-	db	15
-	db	50
-	db	0
-	db	231
-	dd	659
-	db	0
-	db	14
-	db	110
-	dd	func_end5-func_begin5
-	db	1
-	db	84
-
-	db	87
-	db	0
-	db	241
-
-
-	db	15
-	db	25
-	db	0
-	db	241
-	dd	763
-	db	29
-	db	0
-	db	17
-	db	5
-	db	99
-	db	0
-	db	253
-	dd	659
-	db	0
-	db	29
-	db	1
-	db	30
-	db	2
-	db	145
-	db	6
-	db	98
-	db	0
-	dw	262
-	dd	932
-	db	31
-	db	6
-	db	100
-	db	0
-	dw	261
-	dd	659
-	db	32
-	dd	1775
-	db	111
-	dd	tmp172-tmp168
-	db	0
-	dw	266
-	db	37
-	db	33
-	db	7
-	dd	1783
-	db	0
-	db	0
-	db	16
-	db	112
-	dd	tmp159-tmp155
-	db	30
-	db	2
-	db	145
-	db	6
-	db	98
-	db	0
-	dw	274
-	dd	932
-	db	0
-	db	18
-	dd	1943
-	db	113
-	db	18
-	dd	1478
-	db	114
-	db	18
-	dd	1493
-	db	115
-	db	18
-	dd	1187
-	db	116
-	db	18
-	dd	1202
-	db	117
-	db	18
-	dd	1187
-	db	118
-	db	18
-	dd	1202
-	db	119
-	db	18
-	dd	1603
-	db	120
-	db	18
-	dd	1943
-	db	121
-	db	0
-	db	21
-	db	51
-	db	3
-	dw	1549
-
-
-
-	db	20
-	dd	85
-	db	0
-	db	34
-	db	122
-	dd	func_end6-func_begin6
-	db	1
-	db	84
-
-	db	88
-	db	0
-	dw	288
-
-	dd	659
-
-	db	35
-	db	8
-	db	94
-	db	0
-	dw	288
-	dd	1242
-	db	35
-	db	9
-	db	101
-	db	0
-	dw	288
-	dd	659
-	db	16
-	db	123
-	dd	tmp222-tmp221
-	db	30
-	db	1
-	db	85
-	db	102
-	db	0
-	dw	305
-	dd	659
-	db	0
-	db	16
-	db	124
-	dd	tmp193-tmp192
-	db	30
-	db	1
-	db	85
-	db	102
-	db	0
-	dw	318
-	dd	659
-	db	0
-	db	16
-	db	125
-	dd	tmp224-tmp223
-	db	30
-	db	1
-	db	85
-	db	102
-	db	0
-	dw	329
-	dd	659
-	db	0
-	db	16
-	db	126
-	dd	tmp220-tmp211
-	db	31
-	db	10
-	db	102
-	db	0
-	dw	402
-	dd	659
-	db	16
-	db	127
-	dd	tmp220-tmp215
-	db	31
-	db	11
-	db	93
-	db	0
-	dw	409
-	dd	659
-	db	0
-	db	0
-	db	16
-	db	"Ä"
-	dd	tmp238-tmp233
-	db	31
-	db	12
-	db	93
-	db	0
-	dw	426
-	dd	659
-	db	0
-	db	16
-	db	"Å"
-	dd	tmp245-tmp239
-	db	31
-	db	13
-	db	99
-	db	0
-	dw	434
-	dd	659
-	db	31
-	db	14
-	db	102
-	db	0
-	dw	436
-	dd	659
-	db	0
-	db	29
-	db	2
-	db	31
-	db	15
-	db	103
-	db	0
-	dw	451
-	dd	659
-	db	0
-	db	18
-	dd	1340
-	db	"Ç"
-	db	18
-	dd	1340
-	db	"É"
-	db	18
-	dd	1340
-	db	"Ñ"
-	db	18
-	dd	1340
-	db	"Ö"
-	db	18
-	dd	1340
-	db	"Ü"
-	db	18
-	dd	1340
-	db	"á"
-	db	18
-	dd	1624
-	db	"à"
-	db	18
-	dd	1711
-	db	"â"
-	db	18
-	dd	1711
-	db	"ä"
-	db	18
-	dd	1711
-	db	"ã"
-	db	18
-	dd	1624
-	db	"å"
-	db	18
-	dd	1624
-	db	"ç"
-	db	18
-	dd	1792
-	db	"é"
-	db	18
-	dd	2299
-	db	"è"
-	db	18
-	dd	1127
-	db	"ê"
-	db	18
-	dd	2309
-	db	"ë"
-	db	18
-	dd	1340
-	db	"í"
-	db	18
-	dd	1624
-	db	"ì"
-	db	18
-	dd	1624
-	db	"î"
-	db	18
-	dd	1187
-	db	"ï"
-	db	18
-	dd	1202
-	db	"ñ"
-	db	18
-	dd	1340
-	db	"ó"
-	db	18
-	dd	2329
-	db	"ò"
-	db	0
-	db	36
-	db	52
-	db	4
-	db	33
-
-
-
-	db	20
-	dd	1335
-	db	0
-	db	36
-	db	53
-	db	4
-	db	25
-
-
-
-	db	20
-	dd	1242
-	db	20
-	dd	2324
-	db	0
-	db	10
-	dd	80
-	db	37
-	db	"ô"
-	dd	func_end7-func_begin7
+	dd	func_end2-func_begin2
 	db	1
 	db	84
 
 	db	89
 	db	0
-	dw	672
+	db	195
 
 
-	db	35
-	db	16
-	db	94
+	db	26
+	db	97
 	db	0
-	dw	672
-	dd	1242
-	db	18
-	dd	2444
-	db	"ö"
-	db	18
-	dd	2459
-	db	"õ"
-	db	18
-	dd	1478
-	db	"ú"
-	db	18
-	dd	1493
-	db	"ù"
-	db	18
-	dd	1603
-	db	"û"
-	db	18
-	dd	1478
-	db	"ü"
-	db	18
-	dd	1493
-	db	"†"
-	db	18
-	dd	1603
-	db	"°"
-	db	18
-	dd	1792
-	db	"¢"
-	db	18
-	dd	1478
-	db	"£"
-	db	18
-	dd	1493
-	db	"§"
-	db	18
-	dd	2470
-	db	"•"
-	db	18
-	dd	2309
-	db	"¶"
+	db	195
+	dd	659
+	db	25
+	db	2
+	db	99
 	db	0
-	db	19
-	db	54
+	db	216
+	dd	659
+	db	27
+	db	105
+	dd	tmp101-tmp89
+	db	25
 	db	3
-	dw	1268
-
-	dd	85
-
-
-	db	20
-	dd	85
+	db	100
 	db	0
-	db	21
-	db	55
-	db	3
-	dw	739
-
-
-
-	db	20
-	dd	85
-	db	0
-	db	38
-	db	"ø"
-	dd	func_end9-func_begin9
-	db	1
-	db	84
-
-	db	91
-	db	0
-	dw	621
-
-	db	16
-	db	"¿"
-	dd	tmp436-tmp431
-	db	31
-	db	22
-	db	93
-	db	0
-	dw	642
+	db	218
 	dd	659
 	db	0
-	db	16
-	db	"¡"
-	dd	tmp447-tmp442
-	db	31
+	db	17
+	dd	1581
+	db	106
+	db	17
+	dd	1596
+	db	107
+	db	17
+	dd	1596
+	db	108
+	db	17
+	dd	1364
+	db	109
+	db	17
+	dd	1596
+	db	110
+	db	17
+	dd	1364
+	db	111
+	db	17
+	dd	1706
+	db	112
+	db	0
 	db	23
-	db	93
-	db	0
-	dw	655
-	dd	659
-	db	0
-	db	18
-	dd	1187
-	db	"¬"
-	db	18
-	dd	1202
-	db	"√"
-	db	18
-	dd	1508
-	db	"ƒ"
-	db	18
-	dd	1508
-	db	"≈"
-	db	18
-	dd	1508
-	db	"∆"
-	db	18
-	dd	1508
-	db	"«"
-	db	18
-	dd	1202
-	db	"»"
-	db	18
-	dd	1202
-	db	"…"
-	db	18
-	dd	1340
-	db	" "
-	db	18
-	dd	1187
-	db	"À"
-	db	18
-	dd	1508
-	db	"Ã"
-	db	18
-	dd	1508
-	db	"Õ"
-	db	18
-	dd	1202
-	db	"Œ"
-	db	18
-	dd	1624
-	db	"œ"
-	db	18
-	dd	1478
-	db	"–"
-	db	18
-	dd	1493
-	db	"—"
-	db	18
-	dd	1187
-	db	"“"
-	db	18
-	dd	1187
-	db	"”"
-	db	18
-	dd	1603
-	db	"‘"
-	db	0
-	db	37
-	db	"ß"
-	dd	func_end8-func_begin8
+	db	113
+	dd	func_end3-func_begin3
 	db	1
 	db	84
 
 	db	90
 	db	0
-	dw	486
+	db	228
 
 
-	db	35
+	db	26
+	db	97
+	db	0
+	db	228
+	dd	659
 	db	17
-	db	94
+	dd	1581
+	db	114
+	db	17
+	dd	1596
+	db	115
+	db	17
+	dd	1596
+	db	116
+	db	17
+	dd	1706
+	db	117
 	db	0
-	dw	486
-	dd	1242
-	db	39
-	db	106
-	db	0
-	dw	488
-	dd	2940
+	db	28
+	db	118
+	dd	func_end4-func_begin4
+	db	1
+	db	84
+
+	dd	1878
 	db	29
-	db	3
-	db	39
-	db	107
+	db	1
+	db	85
+	dd	1886
 	db	0
-	dw	602
-	dd	2940
-	db	16
-	db	"®"
-	dd	tmp343-tmp310
-	db	31
-	db	18
-	db	93
+	db	30
+	db	52
 	db	0
-	dw	494
+	db	243
+
+	dd	659
+
+
+	db	26
+	db	53
+	db	0
+	db	243
 	dd	659
 	db	0
-	db	16
-	db	"©"
-	dd	tmp357-tmp344
+	db	23
+	db	119
+	dd	func_end5-func_begin5
+	db	1
+	db	84
+
+	db	91
+	db	0
+	db	253
+
+
+	db	26
+	db	33
+	db	0
+	db	253
+	dd	763
 	db	31
-	db	19
-	db	93
 	db	0
-	dw	538
-	dd	659
-	db	0
-	db	29
+	db	32
 	db	4
+	db	102
+	db	0
+	dw	265
+	dd	659
+	db	0
 	db	31
-	db	20
+	db	1
+	db	33
+	db	2
+	db	145
+	db	6
+	db	101
+	db	0
+	dw	274
+	dd	1028
+	db	32
+	db	5
+	db	103
+	db	0
+	dw	273
+	dd	659
+	db	34
+	dd	1878
+	db	120
+	dd	tmp172-tmp168
+	db	0
+	dw	281
+	db	37
+	db	35
+	db	6
+	dd	1886
+	db	0
+	db	0
+	db	27
+	db	121
+	dd	tmp159-tmp155
+	db	33
+	db	2
+	db	145
+	db	6
+	db	101
+	db	0
+	dw	289
+	dd	1028
+	db	0
+	db	17
+	dd	2050
+	db	122
+	db	17
+	dd	1581
+	db	123
+	db	17
+	dd	1596
+	db	124
+	db	17
+	dd	1364
+	db	125
+	db	17
+	dd	1379
+	db	126
+	db	17
+	dd	1364
+	db	127
+	db	17
+	dd	1379
+	db	"Ä"
+	db	17
+	dd	1706
+	db	"Å"
+	db	17
+	dd	2050
+	db	"Ç"
+	db	0
+	db	21
+	db	54
+	db	4
+	dw	1549
+
+
+
+	db	19
+	dd	85
+	db	0
+	db	36
+	db	"É"
+	dd	func_end6-func_begin6
+	db	1
+	db	84
+
+	db	92
+	db	0
+	dw	331
+
+	dd	659
+
+	db	37
+	db	7
 	db	104
 	db	0
-	dw	574
-	dd	2977
-	db	31
-	db	21
+	dw	331
+	dd	659
+	db	27
+	db	"Ñ"
+	dd	tmp218-tmp217
+	db	33
+	db	1
+	db	85
 	db	105
 	db	0
-	dw	577
-	dd	2977
+	dw	348
+	dd	659
+	db	0
+	db	27
+	db	"Ö"
+	dd	tmp190-tmp189
+	db	33
+	db	1
+	db	85
+	db	105
+	db	0
+	dw	361
+	dd	659
+	db	0
+	db	27
+	db	"Ü"
+	dd	tmp220-tmp219
+	db	33
+	db	1
+	db	85
+	db	105
+	db	0
+	dw	372
+	dd	659
+	db	0
+	db	31
+	db	2
+	db	32
+	db	8
+	db	105
+	db	0
+	dw	445
+	dd	659
+	db	27
+	db	"á"
+	dd	tmp216-tmp211
+	db	32
+	db	9
+	db	100
+	db	0
+	dw	452
+	dd	659
+	db	0
+	db	27
+	db	"à"
+	dd	tmp272-tmp267
+	db	32
+	db	15
+	db	100
+	db	0
+	dw	466
+	dd	659
 	db	0
 	db	0
-	db	18
-	dd	2904
-	db	"™"
-	db	18
-	dd	2908
-	db	"´"
-	db	18
-	dd	2932
-	db	"¨"
-	db	18
-	dd	1340
-	db	"≠"
-	db	18
-	dd	1624
-	db	"Æ"
-	db	18
-	dd	1954
-	db	"Ø"
-	db	18
-	dd	1954
-	db	"∞"
-	db	18
-	dd	2952
-	db	"±"
-	db	18
-	dd	2952
-	db	"≤"
-	db	18
-	dd	3059
-	db	"≥"
-	db	18
-	dd	3059
-	db	"¥"
-	db	18
-	dd	1187
-	db	"µ"
-	db	18
-	dd	1202
-	db	"∂"
-	db	18
-	dd	3084
-	db	"∑"
-	db	18
-	dd	2309
-	db	"∏"
-	db	18
-	dd	3094
-	db	"π"
-	db	18
-	dd	3094
-	db	"∫"
-	db	18
-	dd	1187
-	db	"ª"
-	db	18
-	dd	1202
-	db	"º"
-	db	18
-	dd	2932
-	db	"Ω"
-	db	18
-	dd	1792
-	db	"æ"
+	db	27
+	db	"â"
+	dd	tmp235-tmp230
+	db	32
+	db	10
+	db	100
 	db	0
-	db	40
+	dw	477
+	dd	659
+	db	0
+	db	27
+	db	"ä"
+	dd	tmp252-tmp236
+	db	32
+	db	11
+	db	102
+	db	0
+	dw	485
+	dd	659
+	db	32
+	db	12
+	db	105
+	db	0
+	dw	487
+	dd	659
+	db	27
+	db	"ã"
+	dd	tmp252-tmp247
+	db	32
+	db	13
+	db	100
+	db	0
+	dw	502
+	dd	659
+	db	0
+	db	0
+	db	31
+	db	3
+	db	32
+	db	14
+	db	106
+	db	0
+	dw	510
+	dd	659
+	db	0
+	db	17
+	dd	1443
+	db	"å"
+	db	17
+	dd	1443
+	db	"ç"
+	db	17
+	dd	1443
+	db	"é"
+	db	17
+	dd	1443
+	db	"è"
+	db	17
+	dd	1443
+	db	"ê"
+	db	17
+	dd	1443
+	db	"ë"
+	db	17
+	dd	1727
+	db	"í"
+	db	17
+	dd	1814
+	db	"ì"
+	db	17
+	dd	1814
+	db	"î"
+	db	17
+	dd	1814
+	db	"ï"
+	db	17
+	dd	1727
+	db	"ñ"
+	db	17
+	dd	1727
+	db	"ó"
+	db	17
+	dd	1895
+	db	"ò"
+	db	17
+	dd	2475
+	db	"ô"
+	db	17
+	dd	1312
+	db	"ö"
+	db	17
+	dd	2485
+	db	"õ"
+	db	17
+	dd	2505
+	db	"ú"
+	db	17
+	dd	1443
+	db	"ù"
+	db	17
+	dd	1895
+	db	"û"
+	db	17
+	dd	2475
+	db	"ü"
+	db	17
+	dd	1312
+	db	"†"
+	db	17
+	dd	2485
+	db	"°"
+	db	17
+	dd	2505
+	db	"¢"
+	db	17
+	dd	1727
+	db	"£"
+	db	17
+	dd	1727
+	db	"§"
+	db	17
+	dd	1364
+	db	"•"
+	db	17
+	dd	1379
+	db	"¶"
+	db	17
+	dd	1443
+	db	"ß"
+	db	17
+	dd	2520
+	db	"®"
+	db	0
+	db	18
+	db	55
+	db	2
+	db	33
+
+
+
+	db	19
+	dd	1438
+	db	0
+	db	18
 	db	56
 	db	2
+	db	25
+
+
+
+	db	19
+	dd	800
+	db	19
+	dd	2500
+	db	0
+	db	10
+	dd	80
+	db	18
+	db	57
+	db	2
+	db	29
+
+
+
+	db	19
+	dd	800
+	db	19
+	dd	659
+	db	0
+	db	38
+	db	"Ÿ"
+	dd	func_end9-func_begin9
+	db	1
+	db	87
+
+	db	95
+	db	0
+	dw	741
+
+	db	17
+	dd	3283
+	db	"⁄"
+	db	17
+	dd	3298
+	db	"€"
+	db	17
+	dd	1581
+	db	"‹"
+	db	17
+	dd	1596
+	db	"›"
+	db	17
+	dd	1706
+	db	"ﬁ"
+	db	17
+	dd	1581
+	db	"ﬂ"
+	db	17
+	dd	1596
+	db	"‡"
+	db	17
+	dd	1706
+	db	"·"
+	db	17
+	dd	1895
+	db	"‚"
+	db	17
+	dd	1581
+	db	"„"
+	db	17
+	dd	1596
+	db	"‰"
+	db	17
+	dd	3100
+	db	"Â"
+	db	17
+	dd	2485
+	db	"Ê"
+	db	0
+	db	38
+	db	"©"
+	dd	func_end7-func_begin7
+	db	1
+	db	84
+
+	db	93
+	db	0
+	dw	545
+
+	db	32
+	db	16
+	db	107
+	db	0
+	dw	547
+	dd	2915
+	db	27
+	db	"™"
+	dd	tmp331-tmp295
+	db	32
+	db	17
+	db	100
+	db	0
+	dw	555
+	dd	659
+	db	0
+	db	27
+	db	"´"
+	dd	tmp345-tmp332
+	db	32
+	db	18
+	db	100
+	db	0
+	dw	603
+	dd	659
+	db	0
+	db	31
+	db	4
+	db	32
+	db	19
+	db	108
+	db	0
+	dw	639
+	dd	2952
+	db	32
+	db	20
+	db	109
+	db	0
+	dw	642
+	dd	2952
+	db	0
+	db	27
+	db	"¨"
+	dd	tmp395-tmp380
+	db	39
+	db	110
+	db	0
+	dw	669
+	dd	2915
+	db	0
+	db	17
+	dd	2879
+	db	"≠"
+	db	17
+	dd	2883
+	db	"Æ"
+	db	17
+	dd	2907
+	db	"Ø"
+	db	17
+	dd	1354
+	db	"∞"
+	db	17
+	dd	1443
+	db	"±"
+	db	17
+	dd	1727
+	db	"≤"
+	db	17
+	dd	2061
+	db	"≥"
+	db	17
+	dd	2061
+	db	"¥"
+	db	17
+	dd	2927
+	db	"µ"
+	db	17
+	dd	2927
+	db	"∂"
+	db	17
+	dd	3034
+	db	"∑"
+	db	17
+	dd	3034
+	db	"∏"
+	db	17
+	dd	1364
+	db	"π"
+	db	17
+	dd	1379
+	db	"∫"
+	db	17
+	dd	3059
+	db	"ª"
+	db	17
+	dd	2485
+	db	"º"
+	db	17
+	dd	3069
+	db	"Ω"
+	db	17
+	dd	3069
+	db	"æ"
+	db	17
+	dd	1364
+	db	"ø"
+	db	17
+	dd	1379
+	db	"¿"
+	db	17
+	dd	2907
+	db	"¡"
+	db	17
+	dd	1895
+	db	"¬"
+	db	0
+	db	40
+	db	58
+	db	3
 	db	26
 
 
 
 	db	22
-	db	57
-	db	4
+	db	59
+	db	2
 	db	27
 
 	dd	659
 
 
-	db	20
-	dd	1242
-	db	20
-	dd	2324
-	db	20
+	db	19
+	dd	800
+	db	19
+	dd	2500
+	db	19
 	dd	182
 	db	0
 	db	41
-	db	58
+	db	60
 	db	5
 	db	31
 
-	dd	2940
+	dd	2915
 
 
 	db	7
-	dd	2948
-	db	60
+	dd	2923
+	db	62
 	db	5
 	db	15
 	db	2
-	db	59
+	db	61
 	db	7
 	db	4
-	db	19
-	db	61
-	db	3
+	db	20
+	db	63
+	db	4
 	dw	622
 
-	dd	2977
+	dd	2952
 
 
-	db	20
+	db	19
 	dd	85
-	db	20
+	db	19
 	dd	85
-	db	20
-	dd	3034
+	db	19
+	dd	3009
 	db	0
 	db	10
-	dd	2982
+	dd	2957
 	db	7
-	dd	2990
-	db	65
-	db	3
+	dd	2965
+	db	67
+	db	4
 	db	78
-	db	23
-	db	65
+	db	11
+	db	67
 	db	2
-	db	3
+	db	4
 	db	74
-	db	24
-	db	62
+	db	12
+	db	64
 	dd	85
-	db	3
+	db	4
 	db	75
 	db	0
-	db	24
-	db	63
+	db	12
+	db	65
 	dd	85
-	db	3
+	db	4
 	db	76
 	db	1
-	db	24
-	db	64
-	dd	3023
-	db	3
+	db	12
+	db	66
+	dd	2998
+	db	4
 	db	77
 	db	2
 	db	0
@@ -7879,296 +8405,489 @@ debug_info_start0:
 	dd	97
 	db	0
 	db	10
-	dd	3039
+	dd	3014
 	db	43
-	dd	3050
+	dd	3025
 
-	db	20
-	dd	3051
+	db	19
+	dd	3026
 	db	0
 	db	44
 	db	7
-	dd	1537
-	db	66
+	dd	1640
+	db	68
 	db	6
 	db	34
-	db	19
-	db	67
-	db	3
+	db	20
+	db	69
+	db	4
 	dw	1317
 
-	dd	2977
+	dd	2952
 
 
-	db	20
-	dd	2977
-	db	20
+	db	19
+	dd	2952
+	db	19
 	dd	659
-	db	20
+	db	19
 	dd	659
 	db	0
-	db	36
-	db	68
-	db	4
+	db	18
+	db	70
+	db	2
 	db	23
 
 
 
-	db	20
-	dd	1335
+	db	19
+	dd	1438
 	db	0
 	db	21
-	db	69
-	db	3
+	db	71
+	db	4
 	dw	1277
 
 
 
-	db	20
-	dd	3115
-	db	20
+	db	19
+	dd	3090
+	db	19
 	dd	659
-	db	20
+	db	19
 	dd	659
 	db	0
 	db	10
-	dd	3120
+	dd	3095
 	db	6
-	dd	2982
-	db	34
+	dd	2957
+	db	38
+	db	"√"
+	dd	func_end8-func_begin8
+	db	1
+	db	84
+
+	db	94
+	db	0
+	dw	690
+
+	db	27
+	db	"ƒ"
+	dd	tmp422-tmp417
+	db	32
+	db	21
+	db	100
+	db	0
+	dw	711
+	dd	659
+	db	0
+	db	27
+	db	"≈"
+	dd	tmp433-tmp428
+	db	32
+	db	22
+	db	100
+	db	0
+	dw	724
+	dd	659
+	db	0
+	db	17
+	dd	1364
+	db	"∆"
+	db	17
+	dd	1379
+	db	"«"
+	db	17
+	dd	1611
+	db	"»"
+	db	17
+	dd	1611
+	db	"…"
+	db	17
+	dd	1611
+	db	" "
+	db	17
+	dd	1611
+	db	"À"
+	db	17
+	dd	1379
+	db	"Ã"
+	db	17
+	dd	1379
+	db	"Õ"
+	db	17
+	dd	1443
+	db	"Œ"
+	db	17
+	dd	1364
+	db	"œ"
+	db	17
+	dd	1611
+	db	"–"
+	db	17
+	dd	1611
+	db	"—"
+	db	17
+	dd	1379
+	db	"“"
+	db	17
+	dd	1727
+	db	"”"
+	db	17
+	dd	1581
+	db	"‘"
+	db	17
+	dd	1596
 	db	"’"
+	db	17
+	dd	1364
+	db	"÷"
+	db	17
+	dd	1364
+	db	"◊"
+	db	17
+	dd	1706
+	db	"ÿ"
+	db	0
+	db	20
+	db	72
+	db	4
+	dw	1268
+
+	dd	85
+
+
+	db	19
+	dd	85
+	db	0
+	db	21
+	db	73
+	db	4
+	dw	739
+
+
+
+	db	19
+	dd	85
+	db	0
+	db	36
+	db	"Á"
 	dd	func_end10-func_begin10
 	db	1
 	db	84
 
-	db	92
+	db	96
 	db	0
-	dw	699
+	dw	768
 
 	dd	659
 
-	db	31
-	db	24
-	db	94
+	db	33
+	db	2
+	db	145
+	db	40
+	db	111
 	db	0
-	dw	731
-	dd	1242
-	db	31
-	db	27
-	db	99
+	dw	852
+	dd	3866
+	db	33
+	db	2
+	db	145
+	db	32
+	db	112
 	db	0
-	dw	749
-	dd	659
+	dw	853
+	dd	3866
+	db	33
+	db	2
+	db	145
 	db	16
-	db	"÷"
-	dd	tmp483-tmp477
-	db	31
+	db	113
+	db	0
+	dw	861
+	dd	1028
+	db	32
 	db	25
-	db	93
+	db	102
 	db	0
-	dw	737
+	dw	816
 	dd	659
-	db	0
-	db	16
-	db	"◊"
-	dd	tmp494-tmp488
-	db	31
+	db	32
 	db	26
-	db	93
+	db	114
 	db	0
-	dw	743
+	dw	831
+	dd	659
+	db	32
+	db	27
+	db	115
+	db	0
+	dw	832
+	dd	659
+	db	27
+	db	"Ë"
+	dd	tmp489-tmp484
+	db	32
+	db	23
+	db	100
+	db	0
+	dw	804
 	dd	659
 	db	0
-	db	18
-	dd	3346
-	db	"ÿ"
-	db	18
-	dd	3373
-	db	"Ÿ"
-	db	18
-	dd	3383
-	db	"⁄"
-	db	18
-	dd	3383
-	db	"€"
-	db	18
-	dd	3402
-	db	"‹"
-	db	18
-	dd	3383
-	db	"›"
-	db	18
-	dd	3437
-	db	"ﬁ"
-	db	18
-	dd	1127
-	db	"ﬂ"
-	db	18
-	dd	3467
-	db	"‡"
-	db	18
-	dd	3482
-	db	"·"
-	db	18
-	dd	3496
-	db	"‚"
-	db	18
-	dd	2329
-	db	"„"
-	db	18
-	dd	2653
-	db	"‰"
-	db	18
-	dd	3504
-	db	"Â"
-	db	18
-	dd	3482
-	db	"Ê"
-	db	18
-	dd	3496
-	db	"Á"
-	db	18
-	dd	3383
-	db	"Ë"
-	db	18
-	dd	3402
+	db	27
 	db	"È"
-	db	18
-	dd	3509
+	dd	tmp500-tmp494
+	db	32
+	db	24
+	db	100
+	db	0
+	dw	810
+	dd	659
+	db	0
+	db	17
+	dd	3688
 	db	"Í"
-	db	18
-	dd	3482
+	db	17
+	dd	3715
 	db	"Î"
-	db	18
-	dd	3496
+	db	17
+	dd	3725
 	db	"Ï"
+	db	17
+	dd	3725
+	db	"Ì"
+	db	17
+	dd	3744
+	db	"Ó"
+	db	17
+	dd	3725
+	db	"Ô"
+	db	17
+	dd	3779
+	db	""
+	db	17
+	dd	1312
+	db	"Ò"
+	db	17
+	dd	2505
+	db	"Ú"
+	db	17
+	dd	3809
+	db	"Û"
+	db	17
+	dd	3823
+	db	"Ù"
+	db	17
+	dd	2520
+	db	"ı"
+	db	17
+	dd	2625
+	db	"ˆ"
+	db	17
+	dd	3298
+	db	"˜"
+	db	17
+	dd	1581
+	db	"¯"
+	db	17
+	dd	1596
+	db	"˘"
+	db	17
+	dd	1706
+	db	"˙"
+	db	17
+	dd	3809
+	db	"˚"
+	db	17
+	dd	3823
+	db	"¸"
+	db	17
+	dd	1706
+	db	"˝"
+	db	17
+	dd	1706
+	db	"˛"
+	db	17
+	dd	1706
+	db	"ˇ"
+	db	17
+	dd	1706
+	db	"Ä"
+	db	17
+	dd	1706
+	db	"Å"
+	db	17
+	dd	1581
+	db	"Ç"
+	db	17
+	dd	1596
+	db	"É"
+	db	17
+	dd	1706
+	db	"Ñ"
+	db	17
+	dd	3831
+	db	"Ö"
+	db	17
+	dd	1706
+	db	"Ü"
+	db	17
+	dd	1706
+	db	"á"
+	db	17
+	dd	2879
+	db	"à"
+	db	17
+	dd	3847
+	db	"â"
+	db	17
+	dd	3725
+	db	"ä"
+	db	17
+	dd	3744
+	db	"ã"
+	db	17
+	dd	3852
+	db	"å"
+	db	17
+	dd	3809
+	db	"ç"
+	db	17
+	dd	3823
+	db	"é"
 	db	0
 	db	22
-	db	70
+	db	74
 	db	5
 	db	38
 
-	dd	3360
+	dd	3702
 
 
-	db	20
-	dd	3368
+	db	19
+	dd	3710
 	db	0
 	db	7
-	dd	2948
-	db	71
+	dd	2923
+	db	75
 	db	5
 	db	14
 	db	10
-	dd	3360
-	db	36
-	db	72
+	dd	3702
+	db	18
+	db	76
 	db	7
 	db	67
 
 
 
-	db	20
-	dd	1537
+	db	19
+	dd	1640
 	db	0
 	db	22
-	db	73
+	db	77
 	db	8
 	db	122
 
 	dd	85
 
 
-	db	20
+	db	19
 	dd	182
-	db	20
+	db	19
 	dd	182
 	db	0
 	db	22
-	db	74
+	db	78
 	db	8
 	db	254
 
-	dd	3051
+	dd	3026
 
 
-	db	20
-	dd	3431
-	db	20
-	dd	3051
-	db	20
-	dd	3051
-	db	20
+	db	19
+	dd	3773
+	db	19
+	dd	3026
+	db	19
+	dd	3026
+	db	19
 	dd	85
 	db	0
 	db	10
-	dd	3436
+	dd	3778
 	db	45
-	db	19
-	db	75
+	db	20
+	db	79
 	db	8
 	dw	265
 
-	dd	3051
+	dd	3026
 
 
-	db	20
-	dd	3050
-	db	20
-	dd	3051
-	db	20
-	dd	3051
-	db	20
+	db	19
+	dd	3025
+	db	19
+	dd	3026
+	db	19
+	dd	3026
+	db	19
 	dd	85
 	db	0
-	db	36
-	db	76
-	db	4
-	db	29
-
-
-
-	db	20
-	dd	1242
-	db	20
-	dd	659
-	db	0
 	db	22
-	db	77
+	db	80
 	db	9
 	db	98
 
-	dd	1529
+	dd	1632
 
 
-	db	20
+	db	19
 	dd	182
 	db	0
 	db	41
-	db	78
+	db	81
 	db	10
 	db	55
 
 	dd	85
 
 
+	db	21
+	db	82
+	db	4
+	dw	1151
+
+
+
+	db	19
+	dd	85
+	db	19
+	dd	85
+	db	0
 	db	46
-	db	79
-	db	3
+	db	83
+	db	4
 	dw	600
 
 
 
 	db	22
-	db	80
+	db	84
 	db	8
 	db	159
 
 	dd	659
 
 
-	db	20
+	db	19
 	dd	85
+	db	0
+	db	4
+	dd	123
+	db	5
+	dd	97
+	db	8
 	db	0
 	db	0
 	private	debug_info_end0
@@ -8209,34 +8928,34 @@ debug_ranges1:
 	private	debug_ranges2
 debug_ranges2:
 	db	4
-	uleb128	tmp259-func_begin0
-	uleb128	tmp260-func_begin0
+	uleb128	tmp207-func_begin0
+	uleb128	tmp216-func_begin0
 	db	4
-	uleb128	tmp270-func_begin0
-	uleb128	tmp279-func_begin0
+	uleb128	tmp261-func_begin0
+	uleb128	tmp272-func_begin0
 	db	0
 	private	debug_ranges3
 debug_ranges3:
 	db	4
-	uleb128	tmp307-func_begin0
-	uleb128	tmp409-func_begin0
+	uleb128	tmp255-func_begin0
+	uleb128	tmp256-func_begin0
 	db	4
-	uleb128	tmp413-func_begin0
-	uleb128	tmp417-func_begin0
+	uleb128	tmp277-func_begin0
+	uleb128	tmp286-func_begin0
 	db	0
 	private	debug_ranges4
 debug_ranges4:
 	db	4
-	uleb128	tmp368-func_begin0
-	uleb128	tmp394-func_begin0
+	uleb128	tmp356-func_begin0
+	uleb128	tmp378-func_begin0
 	db	4
-	uleb128	tmp415-func_begin0
-	uleb128	tmp417-func_begin0
+	uleb128	tmp401-func_begin0
+	uleb128	tmp403-func_begin0
 	db	0
 	private	debug_list_header_end1
 debug_list_header_end1:
 	section	.debug_str_offsets,"",@progbits
-	dd	436
+	dd	468
 	dw	5
 	dw	0
 	private	str_offsets_base0
@@ -8310,262 +9029,286 @@ info_string21:
 	db	"themeLabelVisible", 0
 	private	info_string22
 info_string22:
-	db	"keyEdge", 0
+	db	"head", 0
 	private	info_string23
 info_string23:
-	db	"tabKeyEdge", 0
+	db	"word", 0
 	private	info_string24
 info_string24:
-	db	"var", 0
+	db	"wordLength", 0
 	private	info_string25
 info_string25:
-	db	"elapsed", 0
+	db	"line", 0
 	private	info_string26
 info_string26:
-	db	"keyMap", 0
+	db	"col", 0
 	private	info_string27
 info_string27:
-	db	"unsigned short", 0
+	db	"next", 0
 	private	info_string28
 info_string28:
-	db	"uint16_t", 0
+	db	"Node", 0
 	private	info_string29
 info_string29:
-	db	"kb_lkey_t", 0
+	db	"regenCount", 0
 	private	info_string30
 info_string30:
-	db	"tabKeyMap", 0
+	db	"keyEdge", 0
 	private	info_string31
 info_string31:
-	db	"gfx_SetColor", 0
+	db	"tabKeyEdge", 0
 	private	info_string32
 info_string32:
-	db	"gfx_FillRectangle", 0
+	db	"var", 0
 	private	info_string33
 info_string33:
-	db	"newNode", 0
+	db	"elapsed", 0
 	private	info_string34
 info_string34:
-	db	"word", 0
+	db	"keyMap", 0
 	private	info_string35
 info_string35:
-	db	"wordLength", 0
+	db	"unsigned short", 0
 	private	info_string36
 info_string36:
-	db	"line", 0
+	db	"uint16_t", 0
 	private	info_string37
 info_string37:
-	db	"col", 0
+	db	"kb_lkey_t", 0
 	private	info_string38
 info_string38:
-	db	"next", 0
+	db	"tabKeyMap", 0
 	private	info_string39
 info_string39:
-	db	"Node", 0
+	db	"setWordLimit", 0
 	private	info_string40
 info_string40:
-	db	"appendNode", 0
+	db	"gfx_SetColor", 0
 	private	info_string41
 info_string41:
-	db	"gfx_SetTextBGColor", 0
+	db	"gfx_FillRectangle", 0
 	private	info_string42
 info_string42:
-	db	"gfx_SetTextFGColor", 0
+	db	"newNode", 0
 	private	info_string43
 info_string43:
-	db	"gfx_FillCircle", 0
+	db	"appendNode", 0
 	private	info_string44
 info_string44:
-	db	"unsigned int", 0
+	db	"gfx_SetTextBGColor", 0
 	private	info_string45
 info_string45:
-	db	"uint24_t", 0
+	db	"gfx_SetTextFGColor", 0
 	private	info_string46
 info_string46:
-	db	"gfx_Line", 0
+	db	"gfx_FillCircle", 0
 	private	info_string47
 info_string47:
-	db	"gfx_FillTriangle", 0
+	db	"unsigned int", 0
 	private	info_string48
 info_string48:
-	db	"gfx_PrintStringXY", 0
+	db	"uint24_t", 0
 	private	info_string49
 info_string49:
-	db	"intCount", 0
+	db	"gfx_Line", 0
 	private	info_string50
 info_string50:
-	db	"integer", 0
+	db	"gfx_FillTriangle", 0
 	private	info_string51
 info_string51:
-	db	"gfx_SetMonospaceFont", 0
+	db	"gfx_PrintStringXY", 0
 	private	info_string52
 info_string52:
-	db	"freeAllNodes", 0
+	db	"intCount", 0
 	private	info_string53
 info_string53:
-	db	"printNodes", 0
+	db	"integer", 0
 	private	info_string54
 info_string54:
-	db	"gfx_SetTextTransparentColor", 0
+	db	"gfx_SetMonospaceFont", 0
 	private	info_string55
 info_string55:
-	db	"gfx_FillScreen", 0
+	db	"freeAllNodes", 0
 	private	info_string56
 info_string56:
-	db	"kb_Scan", 0
+	db	"printNodes", 0
 	private	info_string57
 info_string57:
-	db	"printChar", 0
+	db	"lineColMax", 0
 	private	info_string58
 info_string58:
-	db	"clock", 0
+	db	"kb_Scan", 0
 	private	info_string59
 info_string59:
-	db	"unsigned long", 0
+	db	"printChar", 0
 	private	info_string60
 info_string60:
-	db	"clock_t", 0
+	db	"clock", 0
 	private	info_string61
 info_string61:
-	db	"gfx_AllocSprite", 0
+	db	"unsigned long", 0
 	private	info_string62
 info_string62:
-	db	"width", 0
+	db	"clock_t", 0
 	private	info_string63
 info_string63:
-	db	"height", 0
+	db	"gfx_AllocSprite", 0
 	private	info_string64
 info_string64:
-	db	"data", 0
+	db	"width", 0
 	private	info_string65
 info_string65:
-	db	"gfx_sprite_t", 0
+	db	"height", 0
 	private	info_string66
 info_string66:
-	db	"size_t", 0
+	db	"data", 0
 	private	info_string67
 info_string67:
-	db	"gfx_GetSprite", 0
+	db	"gfx_sprite_t", 0
 	private	info_string68
 info_string68:
-	db	"clearNodeLine", 0
+	db	"size_t", 0
 	private	info_string69
 info_string69:
-	db	"gfx_Sprite", 0
+	db	"gfx_GetSprite", 0
 	private	info_string70
 info_string70:
-	db	"time", 0
+	db	"clearNodeLine", 0
 	private	info_string71
 info_string71:
-	db	"time_t", 0
+	db	"gfx_Sprite", 0
 	private	info_string72
 info_string72:
-	db	"srand", 0
+	db	"gfx_SetTextTransparentColor", 0
 	private	info_string73
 info_string73:
-	db	"ti_Open", 0
+	db	"gfx_FillScreen", 0
 	private	info_string74
 info_string74:
-	db	"ti_Write", 0
+	db	"time", 0
 	private	info_string75
 info_string75:
-	db	"ti_Read", 0
+	db	"time_t", 0
 	private	info_string76
 info_string76:
-	db	"lineColMax", 0
+	db	"srand", 0
 	private	info_string77
 info_string77:
-	db	"os_PutStrFull", 0
+	db	"ti_Open", 0
 	private	info_string78
 info_string78:
-	db	"os_GetCSC", 0
+	db	"ti_Write", 0
 	private	info_string79
 info_string79:
-	db	"gfx_End", 0
+	db	"ti_Read", 0
 	private	info_string80
 info_string80:
-	db	"ti_Close", 0
+	db	"os_PutStrFull", 0
 	private	info_string81
 info_string81:
-	db	"DW_ATE_unsigned_24", 0
+	db	"os_GetCSC", 0
 	private	info_string82
 info_string82:
-	db	"DW_ATE_unsigned_1", 0
+	db	"gfx_SetTextScale", 0
 	private	info_string83
 info_string83:
-	db	"generateWords", 0
+	db	"gfx_End", 0
 	private	info_string84
 info_string84:
-	db	"drawModeElement", 0
+	db	"ti_Close", 0
 	private	info_string85
 info_string85:
-	db	"drawValueElement", 0
+	db	"DW_ATE_unsigned_24", 0
 	private	info_string86
 info_string86:
-	db	"drawThemeElement", 0
+	db	"DW_ATE_unsigned_1", 0
 	private	info_string87
 info_string87:
-	db	"drawNumber", 0
+	db	"generateWords", 0
 	private	info_string88
 info_string88:
-	db	"tabNavigation", 0
+	db	"drawModeElement", 0
 	private	info_string89
 info_string89:
-	db	"drawScreen", 0
+	db	"drawValueElement", 0
 	private	info_string90
 info_string90:
-	db	"textInput", 0
+	db	"drawThemeElement", 0
 	private	info_string91
 info_string91:
-	db	"drawTab", 0
+	db	"drawNumber", 0
 	private	info_string92
 info_string92:
-	db	"main", 0
+	db	"tabNavigation", 0
 	private	info_string93
 info_string93:
-	db	"i", 0
+	db	"textInput", 0
 	private	info_string94
 info_string94:
-	db	"head", 0
+	db	"drawTab", 0
 	private	info_string95
 info_string95:
-	db	"element", 0
+	db	"drawScreen", 0
 	private	info_string96
 info_string96:
-	db	"color", 0
+	db	"main", 0
 	private	info_string97
 info_string97:
-	db	"offset", 0
+	db	"element", 0
 	private	info_string98
 info_string98:
-	db	"str", 0
+	db	"color", 0
 	private	info_string99
 info_string99:
-	db	"n", 0
+	db	"offset", 0
 	private	info_string100
 info_string100:
-	db	"secs", 0
+	db	"i", 0
 	private	info_string101
 info_string101:
-	db	"keyPressed", 0
+	db	"str", 0
 	private	info_string102
 info_string102:
-	db	"previous", 0
+	db	"n", 0
 	private	info_string103
 info_string103:
-	db	"skipOver", 0
+	db	"secs", 0
 	private	info_string104
 info_string104:
-	db	"buffer0", 0
+	db	"keyPressed", 0
 	private	info_string105
 info_string105:
-	db	"buffer1", 0
+	db	"previous", 0
 	private	info_string106
 info_string106:
-	db	"start", 0
+	db	"skipOver", 0
 	private	info_string107
 info_string107:
+	db	"start", 0
+	private	info_string108
+info_string108:
+	db	"buffer0", 0
+	private	info_string109
+info_string109:
+	db	"buffer1", 0
+	private	info_string110
+info_string110:
 	db	"now", 0
+	private	info_string111
+info_string111:
+	db	"wpmStr", 0
+	private	info_string112
+info_string112:
+	db	"accuracyStr", 0
+	private	info_string113
+info_string113:
+	db	"testType", 0
+	private	info_string114
+info_string114:
+	db	"wpm", 0
+	private	info_string115
+info_string115:
+	db	"accuracy", 0
 	section	.debug_str_offsets,"",@progbits
 	dd	info_string0
 	dd	info_string1
@@ -8675,6 +9418,14 @@ info_string107:
 	dd	info_string105
 	dd	info_string106
 	dd	info_string107
+	dd	info_string108
+	dd	info_string109
+	dd	info_string110
+	dd	info_string111
+	dd	info_string112
+	dd	info_string113
+	dd	info_string114
+	dd	info_string115
 	section	.debug_addr,"",@progbits
 	dd	debug_addr_end0-debug_addr_start0
 	private	debug_addr_start0
@@ -8736,6 +9487,8 @@ addr_table_base0:
 	dl	_timer_seconds
 	dl	_difference
 	dl	_themeLabelVisible
+	dl	_head
+	dl	_regenCount
 	dl	_.str.39
 	dl	_.str.40
 	dl	_.str.41
@@ -8748,6 +9501,13 @@ addr_table_base0:
 	dl	_.str.48
 	dl	_.str.49
 	dl	_.str.50
+	dl	_.str.51
+	dl	_.str.52
+	dl	_.str.53
+	dl	_.str.54
+	dl	_.str.55
+	dl	_.str.56
+	dl	_.str.57
 	dl	_keyEdge
 	dl	_tabKeyEdge
 	dl	_var
@@ -8755,11 +9515,11 @@ addr_table_base0:
 	dl	_keyMap
 	dl	_tabKeyMap
 	dl	func_begin0
-	dl	tmp4
-	dl	tmp2
-	dl	tmp3
+	dl	tmp5
 	dl	tmp8
 	dl	tmp9
+	dl	tmp11
+	dl	tmp12
 	dl	func_begin1
 	dl	tmp16
 	dl	tmp36
@@ -8807,120 +9567,145 @@ addr_table_base0:
 	dl	tmp175
 	dl	tmp177
 	dl	func_begin6
-	dl	tmp221
-	dl	tmp192
-	dl	tmp223
-	dl	tmp211
-	dl	tmp215
-	dl	tmp233
-	dl	tmp239
-	dl	tmp183
-	dl	tmp194
-	dl	tmp205
-	dl	tmp207
-	dl	tmp213
-	dl	tmp214
 	dl	tmp217
-	dl	tmp226
-	dl	tmp227
-	dl	tmp235
+	dl	tmp189
+	dl	tmp219
+	dl	tmp211
+	dl	tmp267
+	dl	tmp230
+	dl	tmp236
+	dl	tmp247
+	dl	tmp180
+	dl	tmp191
+	dl	tmp202
+	dl	tmp204
+	dl	tmp209
+	dl	tmp210
+	dl	tmp213
+	dl	tmp222
+	dl	tmp223
+	dl	tmp232
+	dl	tmp240
+	dl	tmp241
+	dl	tmp242
 	dl	tmp243
 	dl	tmp244
 	dl	tmp246
-	dl	tmp250
-	dl	tmp252
-	dl	tmp255
+	dl	tmp249
+	dl	tmp260
+	dl	tmp262
+	dl	tmp263
 	dl	tmp264
-	dl	tmp267
-	dl	tmp268
-	dl	tmp273
+	dl	tmp266
+	dl	tmp269
 	dl	tmp274
 	dl	tmp275
-	dl	tmp278
-	dl	func_begin7
+	dl	tmp280
+	dl	tmp281
 	dl	tmp282
-	dl	tmp284
-	dl	tmp286
-	dl	tmp288
-	dl	tmp289
-	dl	tmp291
-	dl	tmp293
-	dl	tmp294
+	dl	tmp285
+	dl	func_begin7
 	dl	tmp295
-	dl	tmp297
-	dl	tmp299
-	dl	tmp300
-	dl	tmp303
-	dl	func_begin8
-	dl	tmp310
-	dl	tmp344
+	dl	tmp332
+	dl	tmp380
+	dl	tmp293
+	dl	tmp304
 	dl	tmp308
-	dl	tmp319
-	dl	tmp328
-	dl	tmp333
-	dl	tmp339
-	dl	tmp351
-	dl	tmp361
-	dl	tmp369
+	dl	tmp320
+	dl	tmp324
+	dl	tmp327
+	dl	tmp338
+	dl	tmp348
+	dl	tmp357
+	dl	tmp360
+	dl	tmp363
+	dl	tmp364
+	dl	tmp366
+	dl	tmp367
+	dl	tmp368
+	dl	tmp370
+	dl	tmp371
 	dl	tmp372
-	dl	tmp375
 	dl	tmp376
-	dl	tmp378
-	dl	tmp379
-	dl	tmp383
-	dl	tmp386
-	dl	tmp387
-	dl	tmp388
-	dl	tmp392
-	dl	tmp393
-	dl	tmp395
+	dl	tmp377
+	dl	tmp381
+	dl	tmp394
+	dl	func_begin8
+	dl	tmp417
+	dl	tmp428
+	dl	tmp407
 	dl	tmp408
-	dl	func_begin9
-	dl	tmp431
-	dl	tmp442
-	dl	tmp421
-	dl	tmp422
-	dl	tmp423
+	dl	tmp409
+	dl	tmp410
+	dl	tmp411
+	dl	tmp412
+	dl	tmp414
+	dl	tmp415
+	dl	tmp419
 	dl	tmp424
 	dl	tmp425
 	dl	tmp426
-	dl	tmp428
-	dl	tmp429
-	dl	tmp433
-	dl	tmp438
+	dl	tmp427
+	dl	tmp430
+	dl	tmp435
+	dl	tmp437
 	dl	tmp439
-	dl	tmp440
 	dl	tmp441
-	dl	tmp444
+	dl	tmp442
+	dl	func_begin9
+	dl	tmp445
+	dl	tmp447
 	dl	tmp449
 	dl	tmp451
-	dl	tmp453
-	dl	tmp455
+	dl	tmp452
+	dl	tmp454
 	dl	tmp456
-	dl	func_begin10
-	dl	tmp477
-	dl	tmp488
+	dl	tmp457
+	dl	tmp458
 	dl	tmp460
-	dl	tmp461
 	dl	tmp462
-	dl	tmp464
-	dl	tmp466
+	dl	tmp463
+	dl	tmp465
+	dl	func_begin10
+	dl	tmp484
+	dl	tmp494
 	dl	tmp469
+	dl	tmp470
 	dl	tmp471
-	dl	tmp476
+	dl	tmp473
+	dl	tmp475
+	dl	tmp478
 	dl	tmp480
-	dl	tmp485
+	dl	tmp483
 	dl	tmp486
-	dl	tmp501
-	dl	tmp503
-	dl	tmp504
+	dl	tmp491
+	dl	tmp492
+	dl	tmp506
+	dl	tmp507
+	dl	tmp509
+	dl	tmp511
 	dl	tmp513
 	dl	tmp514
-	dl	tmp521
-	dl	tmp523
 	dl	tmp525
-	dl	tmp527
-	dl	tmp528
+	dl	tmp526
+	dl	tmp537
+	dl	tmp538
+	dl	tmp539
+	dl	tmp540
+	dl	tmp541
+	dl	tmp547
+	dl	tmp549
+	dl	tmp562
+	dl	tmp563
+	dl	tmp564
+	dl	tmp565
+	dl	tmp567
+	dl	tmp573
+	dl	tmp574
+	dl	tmp576
+	dl	tmp579
+	dl	tmp581
+	dl	tmp583
 	private	debug_addr_end0
 debug_addr_end0:
 	ident	"clang version 15.0.0 (https://github.com/CE-Programming/llvm-project 23b78267b5d376b232475d0805a937e54b61e0d0)"
@@ -8928,6 +9713,7 @@ debug_addr_end0:
 line_table_start0:
 	extern	_gfx_SetTextTransparentColor
 	extern	__Unwind_SjLj_Register
+	extern	_gfx_SetTextScale
 	extern	_malloc
 	extern	_srand
 	extern	_gfx_SetTextFGColor
@@ -8936,34 +9722,36 @@ line_table_start0:
 	extern	__sshl
 	extern	_randomWord
 	extern	_appendNode
+	extern	_resetWordsGenerated
 	extern	_themePalette
 	extern	_gfx_SetMonospaceFont
 	extern	_ti_Close
 	extern	_snprintf
 	extern	_printNodes
-	extern	__sand
 	extern	__ishl
 	extern	__ftol
 	extern	_gfx_FillTriangle
 	extern	_strlen
 	extern	__setflag
+	extern	_setWordLimit
+	extern	__sand
 	extern	_ti_Read
 	extern	_freeAllNodes
-	extern	_printf
 	extern	_gfx_FillRectangle
-	extern	_ti_Open
 	extern	_gfx_AllocSprite
+	extern	_getAccuracy
+	extern	_os_PutStrFull
+	extern	_ti_Open
 	extern	__ltof
 	extern	_gfx_Sprite
 	extern	_lineColMax
 	extern	_gfx_FillCircle
 	extern	_ceilf
-	extern	_os_GetCSC
 	extern	_free
 	extern	__fsub
 	extern	_newNode
+	extern	_os_GetCSC
 	extern	_time
-	extern	_os_PutStrFull
 	extern	__frameset
 	extern	_gfx_SetTextBGColor
 	extern	_kb_Scan
@@ -8977,6 +9765,7 @@ line_table_start0:
 	extern	__fmul
 	extern	__Unwind_SjLj_Unregister
 	extern	_gfx_FillScreen
+	extern	_finishedPrinting
 	extern	__irems
 	extern	__fdiv
 	extern	__imulu
@@ -8986,4 +9775,5 @@ line_table_start0:
 	extern	__fcmp
 	extern	__frameset0
 	extern	_clock
+	extern	_finishedTyping
 	extern	_getWordsTyped

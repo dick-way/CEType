@@ -18,11 +18,11 @@
 #include "wordlist/list.h"
 #include "constants.h"
 
-void drawScreen(Node* head);
+void drawScreen();
 
-const uint8_t theme[3][7] = {{0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06}, {0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D}, {0x0E, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14}};
+const uint8_t theme[4][7] = {{0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06}, {0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D}, {0x0E, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14}, {0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B}};
 
-const char* themeName[3] = {"Serika", "VSCode", "Terminal"};
+const char* themeName[4] = {"Serika", "VSCode", "Terminal", "Discord"};
 
 const char* keyCharacter[27] = {"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", " "};
 
@@ -75,7 +75,7 @@ const char* tabSetting[2][4] = {{"15", "30", "60", "120"}, {"10", "25", "50", "1
 
 int tabSettingValue[2][4] = {{15, 30, 60, 120}, {10, 25, 50, 100}};
 
-int tabSelection[4] = {0, 1, 1, 0};
+int tabSelection[4] = {0, 1, 1, 0};  /*  Ask Copilot  */
 
 uint8_t var;
 const char* appvar = "CEType";
@@ -90,20 +90,32 @@ float difference = 1.0f;
 
 float elapsed;
 
-int themeLabelVisible = 0;  // Bug fix
+int themeLabelVisible = 0;  /*  🩹  */
 
-void generateWords(Node** head) {
+Node* head = NULL;  /*  Global ❤️‍🩹  */
 
-/*  gfx_SetColor(theme[tabSelection[3]][0]);
-    gfx_FillRectangle(LINE_INDENT, BODY_Y, GFX_LCD_WIDTH - (2 * LINE_INDENT), (3 * MONOSPACED_SIZE) + ( 2 * LINE_SPACING));  */
+int regenCount = 0;
 
-    while (!appendNode(head, newNode(randomWord())));  /*  TODO: Only call number of times for word count  */
+void generateWords() {
 
-/*  for (int i = 0; i < 15; i++) {
+    regenCount++;  /*  This is dangerous after ~100 iterations: causes NMI reset, no idea why  */
 
-        appendNode(head, newNode(randomWord()));
+    resetWordsGenerated();
 
-    }  */
+    if (tabSelection[0] == 1) {
+
+        setWordLimit(tabSettingValue[1][tabSelection[2]]);
+
+    } else {
+
+        setWordLimit(-1);
+
+    }
+
+    gfx_SetColor(theme[tabSelection[3]][0]);
+    gfx_FillRectangle(LINE_INDENT, BODY_Y, GFX_LCD_WIDTH - (2 * LINE_INDENT), (3 * MONOSPACED_SIZE) + ( 2 * LINE_SPACING));
+
+    while (!appendNode(&head, newNode(randomWord())));
 
 }
 
@@ -224,7 +236,7 @@ void drawThemeElement(int element) {
 
     }
 
-    gfx_PrintStringXY(themeName[(tabSelection[3] + element) % 3], 54, GFX_LCD_HEIGHT - (22 + (16 * element)));
+    gfx_PrintStringXY(themeName[(tabSelection[3] + element) % 4], 54, GFX_LCD_HEIGHT - (22 + (16 * element)));
 
 }
 
@@ -262,6 +274,9 @@ void drawNumber(float elapsed) {
         char str[16];
         snprintf(str, sizeof(str), "%d", secs);
 
+    /*  real_t r0 = os_Int24ToReal(secs);
+        os_RealToStr(str, &r0, 6, 1, -1);  */
+
         gfx_SetColor(theme[tabSelection[3]][0]);
         gfx_FillRectangle(16 + (8 * intCount(secs)), 86, 16, 8);
 
@@ -274,6 +289,34 @@ void drawNumber(float elapsed) {
         char str[16];
         snprintf(str, sizeof(str), "%d/%d", (int) elapsed, tabSettingValue[1][tabSelection[2]]);
 
+    /*  real_t r0 = os_Int24ToReal((int) elapsed);
+        os_RealToStr(str0, &r0, 6, 1, -1);
+
+        real_t r1 = os_Int24ToReal(tabSettingValue[1][tabSelection[2]]);
+        os_RealToStr(str1, &r1, 6, 1, -1);
+
+        size_t i = 0;
+
+        for (size_t j = 0; str0[j] && i < sizeof(strf)-1; j++) {
+            
+            strf[i++] = str0[j];
+        
+        }
+
+        if (i < sizeof(strf)-1) {
+
+            strf[i++] = '/';
+
+        }
+
+        for (size_t j = 0; str1[j] && i < sizeof(strf)-1; j++) {
+
+            strf[i++] = str1[j];
+
+        }
+
+        strf[i] = '\0';  */
+
         gfx_PrintStringXY(str, 16, 86);
 
     /*  gfx_SetColor(theme[tabSelection[3]][0]);
@@ -285,7 +328,7 @@ void drawNumber(float elapsed) {
 
 }
 
-int tabNavigation(Node* head, int keyPressed) {
+int tabNavigation(int keyPressed) {
 
     drawModeElement(cursor[1]);
 
@@ -304,7 +347,7 @@ int tabNavigation(Node* head, int keyPressed) {
 
             int previous = cursor[1];
             
-            cursor[1] = (cursor[1] + 1) % 3;
+            cursor[1] = (cursor[1] + 1) % 4;
 
             drawThemeElement(previous);
             drawThemeElement(cursor[1]);
@@ -328,7 +371,7 @@ int tabNavigation(Node* head, int keyPressed) {
 
             int previous = cursor[1];
 
-            cursor[1] = (cursor[1] + 2) % 3;
+            cursor[1] = (cursor[1] + 3) % 4;
 
             drawThemeElement(previous);
             drawThemeElement(cursor[1]);
@@ -414,16 +457,24 @@ int tabNavigation(Node* head, int keyPressed) {
 
             drawNumber(-1);
 
-        /*  freeAllNodes(&head);
-            generateWords(&head);
-            printNodes(head, theme[tabSelection[3]]);  */  /*  TODO  */
+        /*  Regenerate  */
+            head = NULL;
+            freeAllNodes(&head);
+            generateWords();
+            printNodes(head, theme[tabSelection[3]]);
+
+            for (int i = 0; i < LINE_COUNT_MAX; i++) {
+
+                lineColMax(head, i);
+
+            }
 
         } else if (cursor[0] == 1 && cursor[1] == 2) {
 
             cursor[0] = 3;
             cursor[1] = 0;
 
-            for (int i = 0; i < 3; i++) {
+            for (int i = 0; i < 4; i++) {
 
                 drawThemeElement(i);
 
@@ -442,9 +493,17 @@ int tabNavigation(Node* head, int keyPressed) {
 
             drawNumber(-1);
         
-        /*  freeAllNodes(&head);
-            generateWords(&head);
-            printNodes(head, theme[tabSelection[3]]);  */  /*  TODO  */
+        /*  Regenerate  */
+            head = NULL;            
+            freeAllNodes(&head);
+            generateWords();
+            printNodes(head, theme[tabSelection[3]]);
+
+            for (int i = 0; i < LINE_COUNT_MAX; i++) {
+
+                lineColMax(head, i);
+
+            }
 
         } else if (cursor[0] == 3) {
 
@@ -456,14 +515,14 @@ int tabNavigation(Node* head, int keyPressed) {
 
             }
 
-            tabSelection[3] = (tabSelection[3] + cursor[1]) % 3;
+            tabSelection[3] = (tabSelection[3] + cursor[1]) % 4;
 
             cursor[0] = 1;
             cursor[1] = 2;
 
             gfx_SetColor(theme[tabSelection[3]][0]);
 
-            gfx_FillRectangle(54, GFX_LCD_HEIGHT - 54, 64, 40);
+            gfx_FillRectangle(54, GFX_LCD_HEIGHT - 70, 64, 56);
 
             themeLabelVisible = 1;
 
@@ -471,7 +530,7 @@ int tabNavigation(Node* head, int keyPressed) {
 
             if (skipOver == 0) {
                 
-                drawScreen(head);
+                drawScreen();
 
             }
 
@@ -483,11 +542,13 @@ int tabNavigation(Node* head, int keyPressed) {
 
 }
 
-void textInput(Node* head) {
+void textInput() {
 
-    clock_t start;
+    clock_t start = 0;
 
     do {
+
+        if (regenCount > 10) return;  /*  Playing it safe  */
 
         kb_Scan();
 
@@ -503,13 +564,17 @@ void textInput(Node* head) {
 
                     startedTyping = 1;
 
+                    start = clock();
+
                     if (tabSelection[0] == 0) {
 
                         timer_seconds = (float) tabSettingValue[0][tabSelection[1]];
 
-                        start = clock();
-
                         difference = 0.0f;
+
+                    } else {
+
+                        setWordLimit(tabSettingValue[1][tabSelection[2]]);
 
                     }
 
@@ -539,7 +604,7 @@ void textInput(Node* head) {
 
             if (kb_Data[7] & tabKeyMap[i] && tabKeyEdge[i] == 0 && startedTyping == 0) {
 
-                tabNavigation(head, i);
+                tabNavigation(i);
 
                 tabKeyEdge[i] = 1;
 
@@ -553,7 +618,7 @@ void textInput(Node* head) {
 
         if (kb_Data[6] & tabKeyMap[4] && tabKeyEdge[4] == 0 && startedTyping == 0) {
 
-            tabNavigation(head, 4);
+            tabNavigation(4);
 
             tabKeyEdge[4] = 1;
 
@@ -569,7 +634,7 @@ void textInput(Node* head) {
 
         }
 
-        if(getSelectionLine() == LINE_COUNT_MAX - 1) {
+        if(getSelectionLine() == LINE_COUNT_MAX - 1 && !finishedPrinting()) {
 
             gfx_sprite_t *buffer0 = gfx_MallocSprite(144, 8);
             if (!buffer0) return;
@@ -599,22 +664,26 @@ void textInput(Node* head) {
 
         }
 
-        clock_t now = clock();
-        elapsed = (float)(now - start) / CLOCKS_PER_SEC;
-        
-        if (startedTyping == 1 && tabSelection[0] == 0) {
+        if (startedTyping == 1) {
 
-            difference = timer_seconds - elapsed;
+            clock_t now = clock();
+            elapsed = (float)(now - start) / CLOCKS_PER_SEC;
 
-            drawNumber(difference);
+            if (tabSelection[0] == 0) {
 
-        } else if (startedTyping == 1 && tabSelection[0] == 1) {
+                difference = timer_seconds - elapsed;
 
-            drawNumber((float) getWordsTyped());
+                drawNumber(difference);
+
+            } else if (tabSelection[0] == 1) {
+
+                drawNumber((float) getWordsTyped());
+
+            }
 
         }
     
-    } while ((difference > 0 && tabSelection[0] == 0) || (getWordsTyped() <= tabSettingValue[1][tabSelection[2]] && tabSelection[0] == 1));  /*  TODO: Finish loop at word count  */
+    } while ((difference > 0 && tabSelection[0] == 0) || (!finishedTyping() && tabSelection[0] == 1));
 
 }
 
@@ -665,11 +734,11 @@ void drawTab() {
 
     gfx_SetColor(theme[tabSelection[3]][0]);
 
-    gfx_PrintStringXY("v0.0", GFX_LCD_WIDTH - 94, GFX_LCD_HEIGHT - 22);
+    gfx_PrintStringXY("v1.0", GFX_LCD_WIDTH - 94, GFX_LCD_HEIGHT - 22);
 
 }
 
-void drawScreen(Node* head) {
+void drawScreen() {
 
     gfx_SetTextTransparentColor(0xFF);
 
@@ -693,6 +762,86 @@ void drawScreen(Node* head) {
     drawTab();
 
     printNodes(head, theme[tabSelection[3]]);
+
+}
+
+void printResults() {
+
+    gfx_FillScreen(theme[tabSelection[3]][0]);
+
+    gfx_SetTextBGColor(theme[tabSelection[3]][0]);
+    gfx_SetTextFGColor(theme[tabSelection[3]][2]);
+
+    gfx_PrintStringXY("v1.0", GFX_LCD_WIDTH - 94, GFX_LCD_HEIGHT - 22);
+
+    int wpm = 0;
+    int accuracy = getAccuracy();
+
+    if (tabSelection[0] == 0) {
+
+        wpm = (int) (getWordsTyped() / (tabSettingValue[0][tabSelection[1]] / 60.0f));
+
+    } else {
+
+        wpm = (int) (tabSettingValue[1][tabSelection[2]] / (elapsed / 60.0f));
+
+    }
+
+    gfx_PrintStringXY("wpm", 54, 54);
+    gfx_PrintStringXY("acc", 54, 99);
+    gfx_PrintStringXY("test type", 54, 144);
+
+    gfx_PrintStringXY("charcters", 134, 144);
+
+    gfx_PrintStringXY("time", 229, 144);
+
+    char wpmStr[8];
+    char accuracyStr[8];
+
+    snprintf(wpmStr, sizeof(wpmStr), "%d", wpm);
+    snprintf(accuracyStr, sizeof(accuracyStr), "%d%%", accuracy);
+
+    gfx_SetTextBGColor(theme[tabSelection[3]][0]);
+    gfx_SetTextFGColor(theme[tabSelection[3]][1]);
+
+    char testType[16];
+
+    if (tabSelection[0] == 0) {
+
+        snprintf(testType, sizeof(testType), "timed %s", tabSetting[0][tabSelection[1]]);
+
+    } else {
+
+        snprintf(testType, sizeof(testType), "words %s", tabSetting[1][tabSelection[2]]);
+
+    }
+
+    char characters[16];
+
+    snprintf(characters, sizeof(characters), "%d/%d", getCorrect(), getTotal());
+
+    char time[8];
+
+    if (tabSelection[0] == 0) {
+
+        snprintf(time, sizeof(time), "%ss", tabSetting[0][tabSelection[1]]);
+
+    } else {
+
+        snprintf(time, sizeof(time), "%ds", (int) elapsed);
+
+    }
+
+    gfx_PrintStringXY(testType, 54, 158);
+
+    gfx_PrintStringXY(characters, 134, 158);
+
+    gfx_PrintStringXY(time, 229, 158);
+
+    gfx_SetTextScale(2, 2);
+
+    gfx_PrintStringXY(wpmStr, 54, 68);
+    gfx_PrintStringXY(accuracyStr, 54, 113);
 
 }
 
@@ -728,13 +877,11 @@ int main(void) {
 
     cursor[1] = tabSelection[0];
 
-    Node* head = NULL;
-
     gfx_Begin();
 
-    generateWords(&head);
+    generateWords();
 
-    for(int i = 0; i < LINE_COUNT_MAX; i++) {
+    for (int i = 0; i < LINE_COUNT_MAX; i++) {
 
         lineColMax(head, i);
 
@@ -750,21 +897,18 @@ int main(void) {
 
     timer_seconds = (float) tabSettingValue[n - 1][tabSelection[n]];
 
-    drawScreen(head);
+    drawScreen();
 
-    textInput(head);  /*  TODO: Create new words list appropriate for word count. Update each time in a change for mode (timed/words) or setting value change  */
+    textInput();
 
-    gfx_End();  /*  TODO: Results screen (make it so its hard to accidently quit the app when typing and are suddenly stopped)  */
-
-    if (tabSelection[0] == 0) {
-
-        printf("WPM: %d\n", (int) ((getWordsTyped() + 1) / (tabSettingValue[0][tabSelection[1]] / 60.0f)));
-
-    } else {
-
-        printf("WPM: %d\n", (int) ((getWordsTyped() + 1) / (elapsed / 60.0f)));
-
+    if (regenCount > 10) {
+        
+        gfx_End();
+        return 0;
+    
     }
+
+    printResults();
 
     do {
 
@@ -772,6 +916,7 @@ int main(void) {
 
     } while (kb_Data[6] != kb_Enter && kb_Data[6] != kb_Clear && kb_Data[1] != kb_Mode);
 
+    gfx_End();
 
     var = ti_Open(appvar, "w");
 

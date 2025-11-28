@@ -1,5 +1,5 @@
 ### Inspired By https://monkeytype.com/
 
-Minimalistic typing speed drill for the standard `TI-84 keyboard` layout
+Minimalistic, customizable typing drill for practicing and improving typing speed
 
-V 0.0 CEType
+V 1.0 CEType

@@ -34,4 +34,18 @@ void freeAllNodes(Node** head);
 
 int getWordsTyped();
 
+void setWordLimit(int lim);
+
+void resetWordsGenerated();
+
+int finishedPrinting();
+
+int finishedTyping();
+
+int getAccuracy();
+
+int getCorrect();
+
+int getTotal();
+
 #endif
